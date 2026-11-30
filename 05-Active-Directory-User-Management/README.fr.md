@@ -92,6 +92,8 @@ Get-WinEvent -ComputerName $pdc -FilterHashtable @{ LogName = 'Security'; Id = 4
 
 Ensuite, retirer ou mettre à jour le mot de passe enregistré sur l'appareil source.
 
+Le [guide des ID d'événements courants](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md#ouvertures-de-session-et-comptes) du runbook 18 liste les événements d'ouverture de session liés (4624, 4625 avec ses codes d'état, 4767 pour le déverrouillage) et montre comment lire leurs champs.
+
 ## Cas 2 — Réinitialisation du mot de passe
 
 Seulement après l'étape 0 :
