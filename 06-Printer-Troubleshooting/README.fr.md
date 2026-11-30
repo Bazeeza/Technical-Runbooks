@@ -185,7 +185,7 @@ Ou **Paramètres → Imprimantes et scanners → (imprimante) → Imprimer une p
 | Symptôme | Cause probable | Correction |
 |---|---|---|
 | La file affiche `Error`, rien ne s'imprime, les autres tâches s'accumulent | Première tâche corrompue ou bloquée | L'annuler (étape 3) ; si impossible, `Reset-PrintQueue.ps1` |
-| Le spouleur s'arrête de nouveau quelques secondes après son démarrage | Un pilote ou un processeur d'impression défectueux fait planter le service | Consulter **Observateur d'événements → Journaux des applications et des services → Microsoft → Windows → PrintService**, retirer le pilote nommé dans l'erreur |
+| Le spouleur s'arrête de nouveau quelques secondes après son démarrage | Un pilote ou un processeur d'impression défectueux fait planter le service | Consulter **Observateur d'événements → Journaux des applications et des services → Microsoft → Windows → PrintService** et les [événements de service](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md#services) 7031 et 7034, retirer le pilote nommé dans l'erreur |
 | Imprimante `Offline` sur tous les PC | L'imprimante a changé d'IP, est éteinte, ou son réseau est en panne | Page de configuration, puis `Test-NetConnection` (étape 4) |
 | Imprimante `Offline` sur un seul PC | Le port de ce PC pointe vers une ancienne IP | Corriger le port (étape 5) |
 | Caractères illisibles ou pages de symboles | Mauvais pilote (pilote PCL pour une imprimante PostScript, ou l'inverse) | Installer le bon pilote pour ce modèle |
