@@ -82,6 +82,9 @@
 | | ↳ [Outlook profiles and Cached Exchange Mode](15-Microsoft-365-Outlook-Basics/OUTLOOK-PROFILE-AND-CACHE.md) | Start in safe mode, create a clean profile, set the offline period, rebuild an `.ost` file safely | Beginner | 15–45 min |
 | | ↳ [Shared mailboxes and permissions](15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md) | Grant, verify and remove Full Access, Send As and Send on Behalf, control auto-mapping | Intermediate | 10–20 min |
 | | ↳ [`Get-OutlookClientInfo.ps1`](15-Microsoft-365-Outlook-Basics/Get-OutlookClientInfo.ps1) | Report the Outlook clients, profiles, data files and free space for the ticket, read-only | Beginner | 1 min |
+| 16 | [**DNS and DHCP Troubleshooting (Windows)**](16-DNS-and-DHCP-Troubleshooting/README.md) | Read the lease and the DNS settings, tell a client fault from a path or server fault, test resolution with `Resolve-DnsName` | Beginner–Intermediate | 10–30 min |
+| | ↳ [DHCP scopes, leases and relay](16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.md) | Check the service, a full scope, the scope options, one client's lease and the `ip helper-address` relay | Intermediate | 10–20 min |
+| | ↳ [DNS records and the domain controller locator](16-DNS-and-DHCP-Troubleshooting/DNS-RECORDS-AND-DC-LOCATOR.md) | Ask for the right record type, read the TTL, check the SRV records a domain PC needs | Beginner–Intermediate | 10 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
