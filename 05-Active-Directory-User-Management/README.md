@@ -90,6 +90,8 @@ Get-WinEvent -ComputerName $pdc -FilterHashtable @{ LogName = 'Security'; Id = 4
 
 Then remove or update the saved password on the source device.
 
+The [common event IDs guide](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#sign-ins-and-accounts) of runbook 18 lists the related sign-in events (4624, 4625 with its status codes, 4767 unlock) and shows how to read their fields.
+
 ## Case 2 — Password reset
 
 After step 0 only:

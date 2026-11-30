@@ -144,7 +144,7 @@ Un disque physique en `Warning` ou `Critical` est signalé par le disque lui-mê
 - [ ] L'utilisateur ouvre ses fichiers et le réseau fonctionne
 - [ ] La protection BitLocker est de nouveau active : `manage-bde -status C:` affiche `Protection On`
 - [ ] Le disque ne signale aucun problème d'état : `Get-DiskHealth` n'affiche aucun disque physique en `Warning` ou `Critical`
-- [ ] Aucune nouvelle erreur critique après la réparation : **Observateur d'événements → Journaux Windows → Système**, niveau *Critique* (événement 41 = arrêt inattendu)
+- [ ] Aucune nouvelle erreur critique après la réparation : **Observateur d'événements → Journaux Windows → Système**, niveau *Critique* (événement 41 = arrêt inattendu ; pour distinguer un plantage d'un redémarrage prévu, voir les [événements de redémarrage](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md#redémarrages-et-arrêts) du runbook 18)
 
 ## Informations à donner lors d'une escalade
 

@@ -206,6 +206,7 @@ copy running-config startup-config
 ## Related work
 
 - [Network command cheat sheet](../04-Network-Troubleshooting/COMMAND-CHEATSHEET.md): the Cisco `show` commands next to their Windows and Linux equivalents.
+- [17 VLAN and Trunk Troubleshooting](../17-VLAN-and-Trunk-Troubleshooting/README.md): when a VLAN of this baseline stops working, follow it from the access port to the gateway; its [trunk guide](../17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md) explains why the uplink is a static trunk with negotiation off.
 - [**Projets-Runbooks**](https://github.com/Bazeeza/Projets-Runbooks): French lab notes from the networking courses (VLANs, ACL, NAT, OSPF, router on a stick).
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>

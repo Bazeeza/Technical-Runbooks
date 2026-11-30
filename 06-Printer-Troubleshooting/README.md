@@ -183,7 +183,7 @@ Or **Settings → Printers & scanners → (printer) → Print test page**.
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Queue shows `Error`, nothing prints, other jobs pile up | First job corrupted or blocked | Cancel it (step 3); if impossible, `Reset-PrintQueue.ps1` |
-| Spooler stops again a few seconds after starting | Faulty driver or print processor crashes the service | Check **Event Viewer → Applications and Services Logs → Microsoft → Windows → PrintService**, remove the driver named in the error |
+| Spooler stops again a few seconds after starting | Faulty driver or print processor crashes the service | Check **Event Viewer → Applications and Services Logs → Microsoft → Windows → PrintService** and the [service events](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#services) 7031 and 7034, remove the driver named in the error |
 | Printer `Offline` on every PC | Printer changed IP, is off, or its network is down | Configuration page, then `Test-NetConnection` (step 4) |
 | Printer `Offline` on one PC only | Port on this PC points to an old IP | Fix the port (step 5) |
 | Garbled characters or pages of symbols | Wrong driver (PCL driver for a PostScript printer, or the reverse) | Install the right driver for this model |

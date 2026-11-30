@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Des procédures TI pas à pas, écrites pour être suivies sous pression et reproduites par n'importe quel technicien.</b><br>
-  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance
+  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance · DNS et DHCP · VLAN et liaisons trunk · Journaux d'événements
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-15-3fe0a0?style=flat-square" alt="15 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-18-3fe0a0?style=flat-square" alt="18 runbooks"/>
   <img src="https://img.shields.io/badge/Langues-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="Anglais et français"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -26,7 +26,7 @@
 | Objectif | Donner à tout technicien des procédures TI pas à pas, qu'on peut suivre sous pression et qui donnent le même résultat à chaque fois |
 | Technologies | Windows 11, Windows Server et Active Directory, PowerShell, Microsoft 365 et Exchange Online, Cisco IOS, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Niveau | Débutant à intermédiaire (indiqué pour chaque runbook dans l'[index](#runbooks)) |
-| Contenu | 15 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
+| Contenu | 18 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
 | Statut | Maintenu : version 1.0.0 publiée le 2026-11-02, changements suivants dans le [journal des modifications](CHANGELOG.fr.md) |
 | Lire en premier | [04 Dépannage réseau](04-Network-Troubleshooting/README.fr.md), le runbook auquel la plupart des autres se rattachent |
 
@@ -82,6 +82,13 @@
 | | ↳ [Profils Outlook et mode Exchange mis en cache](15-Microsoft-365-Outlook-Basics/OUTLOOK-PROFILE-AND-CACHE.fr.md) | Démarrer en mode sans échec, créer un profil propre, régler la période hors connexion, reconstruire un fichier `.ost` en sécurité | Beginner | 15–45 min |
 | | ↳ [Boîtes aux lettres partagées et permissions](15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md) | Accorder, vérifier et retirer Full Access, Send As et Send on Behalf, contrôler le mappage automatique | Intermediate | 10–20 min |
 | | ↳ [`Get-OutlookClientInfo.ps1`](15-Microsoft-365-Outlook-Basics/Get-OutlookClientInfo.ps1) | Lister les clients Outlook, les profils, les fichiers de données et l'espace libre pour le billet, en lecture seule | Beginner | 1 min |
+| 16 | [**Dépannage DNS et DHCP (Windows)**](16-DNS-and-DHCP-Troubleshooting/README.fr.md) | Lire le bail et les paramètres DNS, distinguer une panne du client d'une panne du chemin ou du serveur, tester la résolution avec `Resolve-DnsName` | Beginner–Intermediate | 10–30 min |
+| | ↳ [Étendues DHCP, baux et relais](16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.fr.md) | Vérifier le service, une étendue pleine, les options de l'étendue, le bail d'un client et le relais `ip helper-address` | Intermediate | 10–20 min |
+| | ↳ [Enregistrements DNS et localisateur de contrôleur de domaine](16-DNS-and-DHCP-Troubleshooting/DNS-RECORDS-AND-DC-LOCATOR.fr.md) | Demander le bon type d'enregistrement, lire le TTL, vérifier les enregistrements SRV dont un PC du domaine a besoin | Beginner–Intermediate | 10 min |
+| 17 | [**Dépannage des VLAN et des liaisons trunk (Cisco IOS)**](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) | Suivre un VLAN du port d'accès jusqu'à la passerelle, trouver le maillon manquant, le corriger sans couper la liaison trunk | Intermediate | 10–30 min |
+| | ↳ [Négociation des liaisons trunk et VLAN natif](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) | Prévoir le résultat de DTP, corriger un VLAN natif différent aux deux extrémités, configurer une liaison trunk statique | Intermediate | 10–20 min |
+| 18 | [**L'Observateur d'événements de Windows pour le soutien technique**](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) | Partir de l'heure du symptôme pour trouver le bon événement, filtrer avec `Get-WinEvent`, joindre au billet seulement les événements utiles | Beginner | 10–20 min |
+| | ↳ [ID d'événements courants pour le soutien technique](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md) | Distinguer un redémarrage prévu d'un plantage, lire les plantages d'applications et les événements de services, de disques, de réseau et d'ouverture de session | Beginner–Intermediate | 5–15 min |
 
 Les **niveaux** correspondent au badge en haut de chaque document. **Beginner** (débutant) : soutien de premier niveau, sans droits d'administrateur au-delà du poste. **Beginner–Intermediate** : les premières étapes relèvent du premier niveau, les suivantes demandent des droits d'administrateur ou des connaissances plus poussées. **Intermediate** (intermédiaire) : administration d'un serveur, d'un équipement réseau ou d'un locataire (*tenant*).
 
@@ -115,25 +122,33 @@ flowchart LR
     R07 -.->|appel frauduleux, mêmes réflexes| R14
     R02 --> R15
     R04 -.->|Outlook hors connexion| R15
+    R04 -->|pas de bail ou pas de nom| R16[16 DNS et DHCP]
+    R04 -->|passerelle injoignable| R17[17 VLAN et liaisons trunk]
+    R11 -->|conception des trunks et VLAN| R17
+    R17 -.->|port dans le mauvais VLAN| R16
+    R16 -.->|contrôleur de domaine introuvable| R05
+    R18[18 Observateur d'événements] -.->|redémarrage, plantage, service| R01
+    R18 -.->|source du verrouillage| R05
+    R07 -.->|sert à exécuter| R18
 
     classDef workstation fill:#070d1c,stroke:#3fe0a0,color:#3fe0a0
     classDef network fill:#070d1c,stroke:#2b9dff,color:#2b9dff
     classDef server fill:#070d1c,stroke:#ffb454,color:#ffb454
     classDef identity fill:#070d1c,stroke:#c792ea,color:#c792ea
-    class R01,R02,R03,R06,R07 workstation
-    class R04,R08,R09,R10,R11 network
+    class R01,R02,R03,R06,R07,R18 workstation
+    class R04,R08,R09,R10,R11,R16,R17 network
     class R12,R13 server
     class R05,R14,R15 identity
 ```
 
 | Couleur | Domaine | Runbooks |
 |---|---|---|
-| Vert `#3fe0a0` | Poste de travail et soutien aux utilisateurs | 01, 02, 03, 06, 07 |
-| Bleu `#2b9dff` | Réseau, câblage et téléphonie | 04, 08, 09, 10, 11 |
+| Vert `#3fe0a0` | Poste de travail et soutien aux utilisateurs | 01, 02, 03, 06, 07, 18 |
+| Bleu `#2b9dff` | Réseau, câblage et téléphonie | 04, 08, 09, 10, 11, 16, 17 |
 | Orange `#ffb454` | Serveurs et protection des données | 12, 13 |
 | Violet `#c792ea` | Identité, courriel et sécurité | 05, 14, 15 |
 
-Un nouveau poste suit la chaîne de gauche à droite : réglages du firmware, système d'exploitation, applications, vérification du réseau, compte utilisateur. Les imprimantes viennent en dernier, souvent déployées par stratégie de groupe, et l'assistance à distance est la façon dont la plupart de ces procédures sont réalisées depuis le soutien TI. Le câblage et le Wi-Fi se trouvent sous le runbook réseau : quand l'étape 1 du runbook 04 ne trouve aucun lien, ce sont eux qu'on consulte ensuite. La configuration de base du commutateur définit les ports d'accès et les VLAN dont dépend chaque appareil filaire, y compris les téléphones IP du runbook 10. Côté serveurs, le runbook 12 durcit un serveur Linux avant qu'il n'héberge quoi que ce soit, et le runbook 13 garantit que chaque machine de la chaîne, poste ou serveur, a une sauvegarde qui a vraiment été restaurée. Côté utilisateurs, le runbook 15 couvre le compte Microsoft 365, la MFA et Outlook dont chaque nouveau poste a besoin, et le runbook 14 réutilise les mêmes centres d'administration quand un mot de passe a été volé par un courriel d'hameçonnage.
+Un nouveau poste suit la chaîne de gauche à droite : réglages du firmware, système d'exploitation, applications, vérification du réseau, compte utilisateur. Les imprimantes viennent en dernier, souvent déployées par stratégie de groupe, et l'assistance à distance est la façon dont la plupart de ces procédures sont réalisées depuis le soutien TI. Le câblage et le Wi-Fi se trouvent sous le runbook réseau : quand l'étape 1 du runbook 04 ne trouve aucun lien, ce sont eux qu'on consulte ensuite. La configuration de base du commutateur définit les ports d'accès et les VLAN dont dépend chaque appareil filaire, y compris les téléphones IP du runbook 10. Côté serveurs, le runbook 12 durcit un serveur Linux avant qu'il n'héberge quoi que ce soit, et le runbook 13 garantit que chaque machine de la chaîne, poste ou serveur, a une sauvegarde qui a vraiment été restaurée. Côté utilisateurs, le runbook 15 couvre le compte Microsoft 365, la MFA et Outlook dont chaque nouveau poste a besoin, et le runbook 14 réutilise les mêmes centres d'administration quand un mot de passe a été volé par un courriel d'hameçonnage. Les runbooks 16 et 17 vont un niveau plus loin que le runbook 04 quand il s'arrête au DHCP, au DNS ou à la passerelle, et le runbook 18 est l'étape de collecte de preuves que tous les autres peuvent utiliser : les journaux d'événements disent quand et pourquoi un PC a redémarré, un programme a planté ou un compte a été verrouillé.
 
 ---
 
@@ -180,6 +195,9 @@ Technical-Runbooks/
 ├── 13-Backup-and-Restore/                   3-2-1, sauvegardes Windows et restic, Test-RestoredFiles.ps1
 ├── 14-Phishing-Report-and-First-Response/   signaler, contenir, lire les en-têtes, Get-EmailHeaderSummary.ps1
 ├── 15-Microsoft-365-Outlook-Basics/         vérifications du compte, profils Outlook, boîtes partagées
+├── 16-DNS-and-DHCP-Troubleshooting/         bail et client DNS, étendues DHCP et relais, enregistrements DNS
+├── 17-VLAN-and-Trunk-Troubleshooting/       du port d'accès à la passerelle, négociation trunk, VLAN natif
+├── 18-Windows-Event-Viewer-for-Help-Desk/   filtrage avec Get-WinEvent, ID d'événements courants
 ├── archive/                                 anciennes notes d'étude tirées de sources externes, créditées
 ├── docs/                                    guide de style de la documentation (anglais et français)
 ├── scripts/                                 Test-ReadmePair.ps1 et ses tests Pester (tests/)
@@ -193,7 +211,7 @@ Technical-Runbooks/
 └── README.fr.md                             version française (ce fichier)
 ```
 
-Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 15 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
+Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 18 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
 
 | Dossier | README |
 |---|---|
@@ -212,6 +230,9 @@ Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 1
 | `13-Backup-and-Restore/` | [README.fr.md](13-Backup-and-Restore/README.fr.md) |
 | `14-Phishing-Report-and-First-Response/` | [README.fr.md](14-Phishing-Report-and-First-Response/README.fr.md) |
 | `15-Microsoft-365-Outlook-Basics/` | [README.fr.md](15-Microsoft-365-Outlook-Basics/README.fr.md) |
+| `16-DNS-and-DHCP-Troubleshooting/` | [README.fr.md](16-DNS-and-DHCP-Troubleshooting/README.fr.md) |
+| `17-VLAN-and-Trunk-Troubleshooting/` | [README.fr.md](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) |
+| `18-Windows-Event-Viewer-for-Help-Desk/` | [README.fr.md](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) |
 | `archive/` | [README.fr.md](archive/README.fr.md) |
 
 ---

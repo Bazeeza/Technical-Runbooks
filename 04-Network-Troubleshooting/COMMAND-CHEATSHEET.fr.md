@@ -40,8 +40,9 @@ Garder une seule page ouverte pendant un diagnostic au lieu de chercher la synta
 | Afficher les trunks et les VLAN autorisés | — | — | `show interfaces trunk` |
 | Afficher les ports bloqués et la raison | — | — | `show interfaces status err-disabled` |
 | Afficher la puissance PoE par port | — | — | `show power inline` |
+| Afficher le relais DHCP d'un VLAN | — | — | `show ip interface Vlan10 \| include Helper` |
 
-La configuration derrière ces commandes Cisco est expliquée dans [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.fr.md).
+La configuration derrière ces commandes Cisco est expliquée dans [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.fr.md). Suivre un VLAN du port d'accès jusqu'à la passerelle avec ces commandes est le sujet de [17 Dépannage des VLAN et des liaisons trunk](../17-VLAN-and-Trunk-Troubleshooting/README.fr.md).
 
 ## Connectivité
 
@@ -62,6 +63,10 @@ La configuration derrière ces commandes Cisco est expliquée dans [11 Cisco Swi
 | Demander un type d'enregistrement | `Resolve-DnsName example.com -Type MX` | `dig example.com MX` |
 | Vider le cache DNS | `ipconfig /flushdns` | `sudo resolvectl flush-caches` |
 | Afficher les serveurs DNS utilisés | `Get-DnsClientServerAddress` | `resolvectl status` |
+| Interroger seulement le serveur DNS, sans le fichier hosts ni le cache | `Resolve-DnsName example.com -DnsOnly -NoHostsFile` | `dig example.com` |
+| Recherche inversée (PTR) | `Resolve-DnsName 192.0.2.10` | `dig -x 192.0.2.10` |
+
+Le sens de chaque réponse, et l'ordre dans lequel lancer ces commandes, sont expliqués dans [16 Dépannage DNS et DHCP](../16-DNS-and-DHCP-Troubleshooting/README.fr.md).
 
 ## Sessions et ports
 

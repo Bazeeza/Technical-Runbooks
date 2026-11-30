@@ -27,6 +27,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - French versions of runbooks 08 (cabling and termination, cable testing, patch panels and labeling) and 09 (Wi-Fi troubleshooting and the wireless network report).
 - French versions of runbook 13 (backup and restore, Windows backups, Linux backups with restic).
 - French versions of runbooks 14 (phishing report, first response checklist, reading e-mail headers) and 15 (Microsoft 365 and Outlook, Outlook profiles and Cached Exchange Mode, shared mailboxes). Every runbook now has a French version.
+- 16 DNS and DHCP Troubleshooting (Windows), in English and French: client lease and DNS settings, client / path / server isolation, `Resolve-DnsName` with `-DnsOnly -NoHostsFile`, resolver cache and `hosts` file, stale records; a guide to DHCP scopes, options, leases and the `ip helper-address` relay; a guide to DNS record types, TTL and the SRV records of the domain controller locator.
+- 17 VLAN and Trunk Troubleshooting (Cisco IOS), in English and French: the VLAN followed from the access port to the SVI, the four blocks of `show interfaces trunk`, inactive VLANs, and the `allowed vlan add` warning; a guide to DTP modes, native VLAN mismatches and a static trunk.
+- 18 Windows Event Viewer for Help Desk, in English and French: time window, Administrative Events, filters, `Get-WinEvent -FilterHashtable`, event XML fields and filtered exports with `wevtutil epl`; a guide to common event IDs for restarts, crashes, services, disks, network and sign-ins.
+- README index, connection diagram, structure and error report form list runbooks 16 to 18.
 
 ### Changed
 

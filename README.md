@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Step-by-step IT procedures, written to be followed under pressure and reproduced by any technician.</b><br>
-  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support
+  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support · DNS and DHCP · VLANs and trunks · Event logs
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-15-3fe0a0?style=flat-square" alt="15 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-18-3fe0a0?style=flat-square" alt="18 runbooks"/>
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="English and French"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -26,7 +26,7 @@
 | Goal | Give any technician step-by-step IT procedures that can be followed under pressure and give the same result every time |
 | Technologies | Windows 11, Windows Server and Active Directory, PowerShell, Microsoft 365 and Exchange Online, Cisco IOS, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Level | Beginner to Intermediate (given for each runbook in the [index](#runbooks)) |
-| Contents | 15 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
+| Contents | 18 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
 | Status | Maintained: version 1.0.0 released on 2026-11-02, later changes in the [changelog](CHANGELOG.md) |
 | Start here | [04 Network Troubleshooting](04-Network-Troubleshooting/README.md), the runbook most of the others connect to |
 
@@ -82,6 +82,13 @@
 | | ↳ [Outlook profiles and Cached Exchange Mode](15-Microsoft-365-Outlook-Basics/OUTLOOK-PROFILE-AND-CACHE.md) | Start in safe mode, create a clean profile, set the offline period, rebuild an `.ost` file safely | Beginner | 15–45 min |
 | | ↳ [Shared mailboxes and permissions](15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md) | Grant, verify and remove Full Access, Send As and Send on Behalf, control auto-mapping | Intermediate | 10–20 min |
 | | ↳ [`Get-OutlookClientInfo.ps1`](15-Microsoft-365-Outlook-Basics/Get-OutlookClientInfo.ps1) | Report the Outlook clients, profiles, data files and free space for the ticket, read-only | Beginner | 1 min |
+| 16 | [**DNS and DHCP Troubleshooting (Windows)**](16-DNS-and-DHCP-Troubleshooting/README.md) | Read the lease and the DNS settings, tell a client fault from a path or server fault, test resolution with `Resolve-DnsName` | Beginner–Intermediate | 10–30 min |
+| | ↳ [DHCP scopes, leases and relay](16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.md) | Check the service, a full scope, the scope options, one client's lease and the `ip helper-address` relay | Intermediate | 10–20 min |
+| | ↳ [DNS records and the domain controller locator](16-DNS-and-DHCP-Troubleshooting/DNS-RECORDS-AND-DC-LOCATOR.md) | Ask for the right record type, read the TTL, check the SRV records a domain PC needs | Beginner–Intermediate | 10 min |
+| 17 | [**VLAN and Trunk Troubleshooting (Cisco IOS)**](17-VLAN-and-Trunk-Troubleshooting/README.md) | Follow a VLAN from the access port to the gateway, find the missing link, fix it without cutting the trunk | Intermediate | 10–30 min |
+| | ↳ [Trunk negotiation and the native VLAN](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md) | Predict the DTP result, fix a native VLAN mismatch, configure a static trunk | Intermediate | 10–20 min |
+| 18 | [**Windows Event Viewer for Help Desk**](18-Windows-Event-Viewer-for-Help-Desk/README.md) | Go from the time of the symptom to the right event, filter with `Get-WinEvent`, attach only the useful events to the ticket | Beginner | 10–20 min |
+| | ↳ [Common event IDs for the help desk](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md) | Tell a planned restart from a crash, read application crashes, service, disk, network and sign-in events | Beginner–Intermediate | 5–15 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
@@ -115,25 +122,33 @@ flowchart LR
     R07 -.->|scam call, same reflexes| R14
     R02 --> R15
     R04 -.->|Outlook offline| R15
+    R04 -->|no lease or no name| R16[16 DNS and DHCP]
+    R04 -->|gateway unreachable| R17[17 VLAN and trunk]
+    R11 -->|trunk and VLAN design| R17
+    R17 -.->|port in the wrong VLAN| R16
+    R16 -.->|domain controller not found| R05
+    R18[18 Event Viewer] -.->|restart, crash, service| R01
+    R18 -.->|lockout source| R05
+    R07 -.->|used to run| R18
 
     classDef workstation fill:#070d1c,stroke:#3fe0a0,color:#3fe0a0
     classDef network fill:#070d1c,stroke:#2b9dff,color:#2b9dff
     classDef server fill:#070d1c,stroke:#ffb454,color:#ffb454
     classDef identity fill:#070d1c,stroke:#c792ea,color:#c792ea
-    class R01,R02,R03,R06,R07 workstation
-    class R04,R08,R09,R10,R11 network
+    class R01,R02,R03,R06,R07,R18 workstation
+    class R04,R08,R09,R10,R11,R16,R17 network
     class R12,R13 server
     class R05,R14,R15 identity
 ```
 
 | Colour | Area | Runbooks |
 |---|---|---|
-| Green `#3fe0a0` | Workstation and user support | 01, 02, 03, 06, 07 |
-| Blue `#2b9dff` | Network, cabling and telephony | 04, 08, 09, 10, 11 |
+| Green `#3fe0a0` | Workstation and user support | 01, 02, 03, 06, 07, 18 |
+| Blue `#2b9dff` | Network, cabling and telephony | 04, 08, 09, 10, 11, 16, 17 |
 | Orange `#ffb454` | Servers and data protection | 12, 13 |
 | Purple `#c792ea` | Identity, e-mail and security | 05, 14, 15 |
 
-A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail.
+A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail. Runbooks 16 and 17 go one level deeper than runbook 04 when it stops at DHCP, DNS or the gateway, and runbook 18 is the evidence step that any of the others can call on: the event logs say when and why a PC restarted, a program crashed or an account was locked.
 
 ---
 
@@ -180,6 +195,9 @@ Technical-Runbooks/
 ├── 13-Backup-and-Restore/                   3-2-1, Windows and restic backups, Test-RestoredFiles.ps1
 ├── 14-Phishing-Report-and-First-Response/   report, contain, read headers, Get-EmailHeaderSummary.ps1
 ├── 15-Microsoft-365-Outlook-Basics/         account checks, Outlook profiles, shared mailboxes
+├── 16-DNS-and-DHCP-Troubleshooting/         lease and DNS client checks, DHCP scopes and relay, DNS records
+├── 17-VLAN-and-Trunk-Troubleshooting/       access port to gateway, trunk negotiation, native VLAN
+├── 18-Windows-Event-Viewer-for-Help-Desk/   filtering with Get-WinEvent, common event IDs
 ├── archive/                                 early study notes from external sources, credited
 ├── docs/                                    documentation style guide (English and French)
 ├── scripts/                                 Test-ReadmePair.ps1 and its Pester tests (tests/)
@@ -193,7 +211,7 @@ Technical-Runbooks/
 └── README.fr.md                             French version
 ```
 
-Every translated `.md` file has its `.fr.md` twin in the same folder: the 15 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
+Every translated `.md` file has its `.fr.md` twin in the same folder: the 18 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
 
 | Folder | README |
 |---|---|
@@ -212,6 +230,9 @@ Every translated `.md` file has its `.fr.md` twin in the same folder: the 15 run
 | `13-Backup-and-Restore/` | [README.md](13-Backup-and-Restore/README.md) |
 | `14-Phishing-Report-and-First-Response/` | [README.md](14-Phishing-Report-and-First-Response/README.md) |
 | `15-Microsoft-365-Outlook-Basics/` | [README.md](15-Microsoft-365-Outlook-Basics/README.md) |
+| `16-DNS-and-DHCP-Troubleshooting/` | [README.md](16-DNS-and-DHCP-Troubleshooting/README.md) |
+| `17-VLAN-and-Trunk-Troubleshooting/` | [README.md](17-VLAN-and-Trunk-Troubleshooting/README.md) |
+| `18-Windows-Event-Viewer-for-Help-Desk/` | [README.md](18-Windows-Event-Viewer-for-Help-Desk/README.md) |
 | `archive/` | [README.md](archive/README.md) |
 
 ---
