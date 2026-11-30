@@ -140,7 +140,7 @@ A physical disk in `Warning` or `Critical` is reported by the drive itself (`Hea
 - [ ] The user opens their files and the network works
 - [ ] BitLocker protection is on again: `manage-bde -status C:` shows `Protection On`
 - [ ] The drive reports no health problem: `Get-DiskHealth` shows no physical disk in `Warning` or `Critical`
-- [ ] No new critical error after the repair: **Event Viewer → Windows Logs → System**, level *Critical* (event 41 = unexpected shutdown)
+- [ ] No new critical error after the repair: **Event Viewer → Windows Logs → System**, level *Critical* (event 41 = unexpected shutdown; to tell a crash from a planned restart, see the [restart events](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#restarts-and-shutdowns) of runbook 18)
 
 ## Information to give when escalating
 
