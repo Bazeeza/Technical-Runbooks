@@ -119,8 +119,8 @@ Dans l'Observateur d'événements, l'onglet **General** (Général) affiche le m
 Dans PowerShell, les mêmes champs se trouvent dans le XML de l'événement :
 
 ```powershell
-$event = Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } -MaxEvents 1
-([xml]$event.ToXml()).Event.EventData.Data | Format-Table Name, '#text'
+$evt = Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } -MaxEvents 1
+([xml]$evt.ToXml()).Event.EventData.Data | Format-Table Name, '#text'
 ```
 
 **Résultat attendu :** un tableau de champs nommés. Par exemple, un événement Kernel-Power 41 a un champ `BugcheckCode` : une valeur autre que 0 veut dire qu'un écran bleu (erreur d'arrêt) s'est produit avant le redémarrage. Le [guide des ID d'événements courants](COMMON-EVENT-IDS.fr.md) indique ce qu'il faut lire pour les événements que le soutien technique rencontre le plus souvent.
@@ -130,7 +130,7 @@ $event = Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } -MaxEven
 Coller les événements utiles sous forme de texte (heure, source, ID, message) plutôt qu'une capture d'écran de toute la fenêtre. Quand le niveau suivant a besoin du journal complet, exporter seulement la partie filtrée :
 
 - **Observateur d'événements :** avec le filtre appliqué, **Save Filtered Log File As...** (Enregistrer le fichier journal filtré sous), format `.evtx` ;
-- **Ligne de commande**, par exemple les événements Critical et Error du journal System :
+- **Ligne de commande**, par exemple les événements Critical et Error du journal System (le dossier de destination doit déjà exister, `wevtutil` ne le crée pas) :
 
 ```cmd
 wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)]]"

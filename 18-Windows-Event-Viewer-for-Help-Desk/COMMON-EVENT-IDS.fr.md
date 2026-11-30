@@ -95,7 +95,7 @@ Journal System. Ces événements annoncent un disque défaillant **avant** qu'il
 | `disk` | 51 | Warning | Une erreur a été détectée sur le périphérique pendant une opération de pagination |
 | `disk` | 153 | Warning | Une opération d'entrée/sortie a été relancée |
 
-Plusieurs de ces événements en quelques jours, sur le même numéro de disque, constituent un avertissement matériel. Vérifier l'état du disque avec `Get-DiskHealth` comme le décrit le [guide de dépannage « le PC ne démarre pas »](../01-PC-Boot-Process-and-BIOS-UEFI/TROUBLESHOOTING.fr.md).
+Plusieurs de ces événements en quelques jours, sur le même numéro de disque, constituent un avertissement matériel. Vérifier l'état du disque avec `Get-DiskHealth` du module Helpdesk Toolkit (ce n'est pas une commande intégrée à Windows), comme le décrit le [guide de dépannage « le PC ne démarre pas »](../01-PC-Boot-Process-and-BIOS-UEFI/TROUBLESHOOTING.fr.md).
 
 ## Réseau
 

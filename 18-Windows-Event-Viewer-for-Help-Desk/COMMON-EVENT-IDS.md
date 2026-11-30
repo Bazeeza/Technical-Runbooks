@@ -95,7 +95,7 @@ System log. These events announce a failing drive **before** it fails completely
 | `disk` | 51 | Warning | An error was detected on the device during a paging operation |
 | `disk` | 153 | Warning | An input/output operation was retried |
 
-Several of these in a few days, on the same disk number, is a hardware warning. Check the drive health with `Get-DiskHealth` as described in the [no-boot troubleshooting guide](../01-PC-Boot-Process-and-BIOS-UEFI/TROUBLESHOOTING.md).
+Several of these in a few days, on the same disk number, is a hardware warning. Check the drive health with `Get-DiskHealth` from the Helpdesk Toolkit module (not a built-in Windows command), as described in the [no-boot troubleshooting guide](../01-PC-Boot-Process-and-BIOS-UEFI/TROUBLESHOOTING.md).
 
 ## Network
 

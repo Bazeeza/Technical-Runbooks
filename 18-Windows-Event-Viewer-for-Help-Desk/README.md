@@ -119,8 +119,8 @@ In Event Viewer, the **General** tab shows the message. The **Details** tab, in 
 In PowerShell, the same fields are in the XML of the event:
 
 ```powershell
-$event = Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } -MaxEvents 1
-([xml]$event.ToXml()).Event.EventData.Data | Format-Table Name, '#text'
+$evt = Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } -MaxEvents 1
+([xml]$evt.ToXml()).Event.EventData.Data | Format-Table Name, '#text'
 ```
 
 **Expected result:** a table of named fields. For example, a Kernel-Power 41 event has a `BugcheckCode` field: a value other than 0 means a blue screen (stop error) happened before the restart. The [common event IDs guide](COMMON-EVENT-IDS.md) lists what to read for the events a help desk meets most often.
@@ -130,7 +130,7 @@ $event = Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41 } -MaxEven
 Paste the useful events as text (time, source, ID, message) rather than a screenshot of the whole window. When the next level needs the full log, export only the filtered part:
 
 - **Event Viewer:** with the filter applied, **Save Filtered Log File As...**, format `.evtx`;
-- **Command line**, for example the Critical and Error events of the System log:
+- **Command line**, for example the Critical and Error events of the System log (the target folder must already exist, `wevtutil` does not create it):
 
 ```cmd
 wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)]]"
