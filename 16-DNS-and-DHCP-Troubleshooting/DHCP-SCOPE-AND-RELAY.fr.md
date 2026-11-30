@@ -55,7 +55,7 @@ Get-DhcpServerv4ScopeStatistics -ComputerName dhcp01 |
 
 | Ce que vous voyez | Signification |
 |---|---|
-| `State` vaut `Inactive` | L'étendue existe mais ne distribue rien, souvent après une maintenance |
+| `State` ne vaut pas `Active` | L'étendue existe mais ne distribue rien, souvent après une maintenance |
 | `PercentageInUse` proche de 100 | L'étendue est épuisée : les nouveaux appareils ne reçoivent pas d'adresse, ceux qui ont déjà un bail le gardent jusqu'à son expiration |
 | Aucune étendue avec le `ScopeId` du VLAN | Le serveur n'a pas de plage pour ce sous-réseau : la requête arrive mais ne peut pas recevoir de réponse |
 

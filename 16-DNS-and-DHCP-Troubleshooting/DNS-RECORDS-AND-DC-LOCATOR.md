@@ -58,7 +58,7 @@ Resolve-DnsName corp.example.com -Type MX
 | **Type** | The record type actually returned |
 | **TTL** | How many seconds this answer may stay in caches |
 | **Section** | `Answer` for the records asked, `Additional` for extra records the server added |
-| **IPAddress** / **NameHost** | The address (A, AAAA) or the name (CNAME, PTR, MX) |
+| **IPAddress** / **NameHost** / **NameExchange** | The address (A, AAAA), the name (CNAME, PTR) or the mail server (MX) |
 
 **Expected result:** the record type you asked for, with the expected value. An error that says the name does not exist (`DNS name does not exist`) is a clear answer from the server: the record is missing, the problem is not the network.
 

@@ -58,7 +58,7 @@ Resolve-DnsName corp.example.com -Type MX
 | **Type** | Le type d'enregistrement réellement renvoyé |
 | **TTL** | Combien de secondes cette réponse peut rester dans les caches |
 | **Section** | `Answer` pour les enregistrements demandés, `Additional` pour les enregistrements supplémentaires ajoutés par le serveur |
-| **IPAddress** / **NameHost** | L'adresse (A, AAAA) ou le nom (CNAME, PTR, MX) |
+| **IPAddress** / **NameHost** / **NameExchange** | L'adresse (A, AAAA), le nom (CNAME, PTR) ou le serveur de messagerie (MX) |
 
 **Résultat attendu :** le type d'enregistrement demandé, avec la valeur attendue. Une erreur qui indique que le nom n'existe pas (`DNS name does not exist`) est une réponse claire du serveur : l'enregistrement manque, le problème ne vient pas du réseau.
 

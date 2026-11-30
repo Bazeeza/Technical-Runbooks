@@ -55,7 +55,7 @@ Get-DhcpServerv4ScopeStatistics -ComputerName dhcp01 |
 
 | What you see | Meaning |
 |---|---|
-| `State` is `Inactive` | The scope exists but hands out nothing, often after maintenance |
+| `State` is not `Active` | The scope exists but hands out nothing, often after maintenance |
 | `PercentageInUse` close to 100 | The scope is exhausted: new devices get no address, devices that already have a lease keep it until it expires |
 | No scope with the VLAN's `ScopeId` | The server has no range for this subnet: the request arrives but cannot be answered |
 
