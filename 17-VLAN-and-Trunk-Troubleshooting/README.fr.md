@@ -96,7 +96,7 @@ show vlan brief
 show interfaces trunk
 ```
 
-La sortie contient quatre blocs. Lisez-les dans l'ordre pour le port montant :
+La sortie contient quatre blocs. Les lire dans l'ordre pour le port montant :
 
 | Bloc | Ce qu'il faut vérifier |
 |---|---|
@@ -109,7 +109,7 @@ La sortie contient quatre blocs. Lisez-les dans l'ordre pour le port montant :
 
 ## Étape 4 — Comparer avec l'autre extrémité
 
-Une liaison trunk a deux extrémités, et les deux doivent concorder. Trouvez le voisin et refaites l'étape 3 sur celui-ci :
+Une liaison trunk a deux extrémités, et les deux doivent concorder. Trouver le voisin et refaire l'étape 3 sur celui-ci :
 
 ```text
 show cdp neighbors GigabitEthernet1/0/25 detail
@@ -131,14 +131,14 @@ show ip interface Vlan10
 
 ## Étape 6 — Corriger le maillon rompu (équipe réseau)
 
-Enregistrez l'état actuel de l'interface dans le billet **avant** toute modification :
+Enregistrer l'état actuel de l'interface dans le billet **avant** toute modification :
 
 ```text
 show running-config interface GigabitEthernet1/0/7
 show running-config interface GigabitEthernet1/0/25
 ```
 
-Appliquez ensuite seulement la correction qui correspond au constat :
+Appliquer ensuite seulement la correction qui correspond au constat :
 
 | Constat | Correction |
 |---|---|
@@ -148,7 +148,7 @@ Appliquez ensuite seulement la correction qui correspond au constat :
 | VLAN natif différent entre les deux extrémités | `switchport trunk native vlan 998` sur l'extrémité erronée, selon la norme du site |
 
 > [!WARNING]
-> `switchport trunk allowed vlan 10` **sans** `add` remplace toute la liste par le seul VLAN 10 : tous les autres VLAN, y compris le VLAN de gestion du commutateur, sont coupés d'un coup. Utilisez toujours `add` ou `remove` sur une liaison trunk en service, et lisez le résultat avec `show interfaces trunk` avant de partir.
+> `switchport trunk allowed vlan 10` **sans** `add` remplace toute la liste par le seul VLAN 10 : tous les autres VLAN, y compris le VLAN de gestion du commutateur, sont coupés d'un coup. Toujours utiliser `add` ou `remove` sur une liaison trunk en service, et lire le résultat avec `show interfaces trunk` avant de partir.
 
 **Résultat attendu :** après la correction, les étapes 1 à 5 réussissent, et le PC obtient une adresse dans son VLAN après `ipconfig /renew`.
 
@@ -172,7 +172,7 @@ Appliquez ensuite seulement la correction qui correspond au constat :
 | Un VLAN entier échoue sur un commutateur, les autres VLAN fonctionnent | VLAN absent de la liste des VLAN autorisés du port montant | Étape 3 aux deux extrémités, puis `allowed vlan add` |
 | Tous les VLAN échouent sur un commutateur après une modification | Liste des VLAN autorisés remplacée sans `add`, ou liaison trunk transformée en port d'accès | Restaurer depuis la console la configuration de l'interface enregistrée |
 | `%CDP-4-NATIVE_VLAN_MISMATCH` dans le journal | VLAN natif différent aux deux extrémités | Aligner les deux extrémités sur la norme du site |
-| VLAN autorisé mais absent du bloc de transmission | Le spanning tree bloque le port pour ce VLAN, ou élagage VTP | `show spanning-tree vlan 10`, escalader la question de conception |
+| VLAN autorisé mais absent du bloc de transmission | Le spanning tree bloque le port pour ce VLAN, ou élagage VTP | `show spanning-tree vlan 10`, faire une escalade de la question de conception |
 | Le téléphone IP fonctionne, pas le PC derrière lui | VLAN voix correct, VLAN de données erroné sur le port | Étape 2 : lire à la fois `Access Mode VLAN` et `Voice VLAN` |
 
 ## Retour arrière
@@ -194,7 +194,7 @@ Actions déjà faites                  :
 
 ## Travaux liés
 
-- Avant : [04 Dépannage réseau](../04-Network-Troubleshooting/README.fr.md), étape 3, où un ping de la passerelle en échec mène ici
+- Avant : [04 Dépannage réseau](../04-Network-Troubleshooting/README.fr.md), étape 3, où un ping vers la passerelle qui échoue mène ici
 - [Négociation des liaisons trunk et VLAN natif](TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) : pourquoi une liaison trunk ne monte pas, modes DTP, incohérences de VLAN natif
 - [11 Configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md) : comment les ports d'accès et la liaison trunk restreinte sont configurés au départ
 - [16 Dépannage DNS et DHCP](../16-DNS-and-DHCP-Troubleshooting/README.fr.md) : un port dans le mauvais VLAN est une cause courante d'un mauvais bail DHCP

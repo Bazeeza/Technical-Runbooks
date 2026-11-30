@@ -46,7 +46,7 @@ show interfaces GigabitEthernet1/0/25 switchport
 | **Negotiation of Trunking** | `On` quand des trames DTP sont envoyées, `Off` avec `switchport nonegotiate` ou `switchport mode access` |
 | **Trunking Native Mode VLAN** | Le VLAN natif de cette extrémité |
 
-**Résultat attendu :** sur une liaison montante qui fonctionne, **Operational Mode** est `trunk` sur les deux commutateurs et **Trunking Native Mode VLAN** est identique des deux côtés. Notez le mode administratif de chaque extrémité pour l'étape 2.
+**Résultat attendu :** sur une liaison montante qui fonctionne, **Operational Mode** est `trunk` sur les deux commutateurs et **Trunking Native Mode VLAN** est identique des deux côtés. Noter le mode administratif de chaque extrémité pour l'étape 2.
 
 ## Étape 2 — Prévoir le résultat de DTP
 
@@ -64,7 +64,7 @@ Deux cas surprennent :
 - **`dynamic auto` aux deux extrémités ne forme jamais de liaison trunk.** Chaque extrémité attend que l'autre le demande. Deux commutateurs neufs raccordés avec leurs réglages par défaut peuvent donc se retrouver avec un simple lien d'accès dans le VLAN 1.
 - **`trunk` face à `access`** donne un lien qui fonctionne à moitié : l'extrémité trunk étiquette les trames, l'extrémité accès n'attend pas d'étiquettes. Seul le trafic d'un VLAN passe, ce qui est plus difficile à diagnostiquer qu'un lien qui ne fonctionne pas du tout.
 
-Le mode par défaut d'un port dépend du modèle et de la version du logiciel : lisez-le avec l'étape 1 plutôt que de le supposer.
+Le mode par défaut d'un port dépend du modèle et de la version du logiciel : le lire avec l'étape 1 plutôt que de le supposer.
 
 > [!NOTE]
 > DTP n'existe que sur les commutateurs Cisco, et un port configuré avec `switchport nonegotiate` n'envoie aucune trame DTP. Face au commutateur d'un autre fabricant, ou à un port dont la négociation est désactivée, seul un `switchport mode trunk` statique aux deux extrémités forme la liaison trunk.
@@ -103,7 +103,7 @@ end
 show interfaces trunk
 ```
 
-Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Catalyst 3560 ou 3750), `switchport mode trunk` est refusé tant que l'encapsulation n'est pas définie : ajoutez d'abord `switchport trunk encapsulation dot1q`. Sur les modèles qui ne prennent en charge que 802.1Q, la commande n'existe pas et n'est pas nécessaire.
+Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Catalyst 3560 ou 3750), `switchport mode trunk` est refusé tant que l'encapsulation n'est pas définie : ajouter d'abord `switchport trunk encapsulation dot1q`. Sur les modèles qui ne prennent en charge que 802.1Q, la commande n'existe pas et n'est pas nécessaire.
 
 | Ligne | Pourquoi |
 |---|---|
@@ -113,7 +113,7 @@ Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Ca
 | `switchport trunk allowed vlan 10,20,99` | Seuls les VLAN dont ce commutateur a besoin traversent le lien |
 
 > [!WARNING]
-> La forme complète `allowed vlan 10,20,99` est destinée à une **nouvelle** liaison trunk. Sur une liaison trunk en service, une liste sans `add` remplace la liste existante et peut couper des VLAN encore utilisés : utilisez `switchport trunk allowed vlan add <vlan>` (voir l'[étape 6 du runbook](README.fr.md#étape-6--corriger-le-maillon-rompu-équipe-réseau)).
+> La forme complète `allowed vlan 10,20,99` est destinée à une **nouvelle** liaison trunk. Sur une liaison trunk en service, une liste sans `add` remplace la liste existante et peut couper des VLAN encore utilisés : utiliser `switchport trunk allowed vlan add <vlan>` (voir l'[étape 6 du runbook](README.fr.md#étape-6--corriger-le-maillon-rompu-équipe-réseau)).
 
 **Résultat attendu :** `show interfaces trunk` sur les deux commutateurs affiche le port `trunking`, l'encapsulation `802.1q`, le VLAN natif 998 et les mêmes VLAN autorisés. `show interfaces Gi1/0/25 switchport` affiche `Negotiation of Trunking: Off`.
 
@@ -140,7 +140,7 @@ Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Ca
 
 ## Retour arrière
 
-Avant toute modification, copiez dans le billet la sortie de `show running-config interface <port>` des **deux** extrémités. Pour annuler, réappliquez ces lignes sur les mêmes interfaces. Si la modification a coupé la session SSH, connectez-vous à la console et restaurez les lignes enregistrées ; tant que rien n'a été enregistré avec `copy running-config startup-config`, un `reload` depuis la console revient à la configuration enregistrée, au prix d'une interruption pour tous les utilisateurs de ce commutateur.
+Avant toute modification, copier dans le billet la sortie de `show running-config interface <port>` des **deux** extrémités. Pour annuler, réappliquer ces lignes sur les mêmes interfaces. Si la modification a coupé la session SSH, se connecter à la console et restaurer les lignes enregistrées ; tant que rien n'a été enregistré avec `copy running-config startup-config`, un `reload` depuis la console revient à la configuration enregistrée, au prix d'une interruption pour tous les utilisateurs de ce commutateur.
 
 ---
 
