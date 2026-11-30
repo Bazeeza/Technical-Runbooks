@@ -85,6 +85,8 @@
 | 16 | [**DNS and DHCP Troubleshooting (Windows)**](16-DNS-and-DHCP-Troubleshooting/README.md) | Read the lease and the DNS settings, tell a client fault from a path or server fault, test resolution with `Resolve-DnsName` | Beginner–Intermediate | 10–30 min |
 | | ↳ [DHCP scopes, leases and relay](16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.md) | Check the service, a full scope, the scope options, one client's lease and the `ip helper-address` relay | Intermediate | 10–20 min |
 | | ↳ [DNS records and the domain controller locator](16-DNS-and-DHCP-Troubleshooting/DNS-RECORDS-AND-DC-LOCATOR.md) | Ask for the right record type, read the TTL, check the SRV records a domain PC needs | Beginner–Intermediate | 10 min |
+| 17 | [**VLAN and Trunk Troubleshooting (Cisco IOS)**](17-VLAN-and-Trunk-Troubleshooting/README.md) | Follow a VLAN from the access port to the gateway, find the missing link, fix it without cutting the trunk | Intermediate | 10–30 min |
+| | ↳ [Trunk negotiation and the native VLAN](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md) | Predict the DTP result, fix a native VLAN mismatch, configure a static trunk | Intermediate | 10–20 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
