@@ -28,7 +28,7 @@ Steps 2 and 5 of [04 Network Troubleshooting](../04-Network-Troubleshooting/READ
 
 - [ ] Access to the workstation (on site or with [remote support](../07-Remote-Support/README.md)), PowerShell, administrator rights for the repair commands
 - [ ] The expected values, if known: subnet and gateway of the user's VLAN, internal DNS servers, internal domain name
-- [ ] For steps 6 and 7 only: read access to the DHCP or DNS server (RSAT tools or a session on the server)
+- [ ] For step 7 and the [scope and relay guide](DHCP-SCOPE-AND-RELAY.md) only: read access to the DHCP or DNS server (RSAT tools or a session on the server)
 
 ---
 
