@@ -100,6 +100,8 @@ ipconfig /renew
 
 Still `169.254`? The DHCP request does not reach the server: switch port in the wrong VLAN, DHCP scope full, missing DHCP relay (`ip helper-address` on the router), or DHCP server down. **Escalate to the network team** with this information.
 
+To tell these causes apart before escalating, follow [16 DNS and DHCP Troubleshooting](../16-DNS-and-DHCP-Troubleshooting/README.md), steps 1 to 3.
+
 ## Step 3 — Local network: can the PC reach its gateway?
 
 ```cmd
@@ -107,6 +109,8 @@ ping 192.168.10.1
 ```
 
 Replace with the gateway from step 2. Replies (`Reply from ...`) prove that the local network works. Timeouts mean a VLAN, switch or gateway problem. (Some gateways block ping: confirm with a second PC on the same network.)
+
+A VLAN problem is followed from the access port to the gateway in [17 VLAN and Trunk Troubleshooting](../17-VLAN-and-Trunk-Troubleshooting/README.md).
 
 ## Step 4 — Beyond the network: is the Internet reachable by IP?
 
@@ -131,6 +135,8 @@ nslookup www.microsoft.com 1.1.1.1
 ```
 
 The second command asks a public DNS server directly. If it works, the configured DNS server is the problem: escalate. On a corporate network, internal names (e.g. `intranet.corp.example.com`) only resolve with the internal DNS servers.
+
+To find whether the answer comes from DNS, the cache or the `hosts` file, follow steps 4 to 7 of [16 DNS and DHCP Troubleshooting](../16-DNS-and-DHCP-Troubleshooting/README.md).
 
 ## Step 6 — Service: is the port open?
 

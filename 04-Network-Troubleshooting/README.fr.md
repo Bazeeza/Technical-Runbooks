@@ -100,6 +100,8 @@ ipconfig /renew
 
 Toujours `169.254` ? La requête DHCP n'atteint pas le serveur : port du commutateur dans le mauvais VLAN, étendue DHCP pleine, relais DHCP manquant (`ip helper-address` sur le routeur) ou serveur DHCP en panne. **Faire une escalade à l'équipe réseau** avec ces informations.
 
+Pour distinguer ces causes avant l'escalade, suivre les étapes 1 à 3 de [16 Dépannage DNS et DHCP](../16-DNS-and-DHCP-Troubleshooting/README.fr.md).
+
 ## Étape 3 — Réseau local : le PC joint-il sa passerelle ?
 
 ```cmd
@@ -107,6 +109,8 @@ ping 192.168.10.1
 ```
 
 Remplacez par la passerelle trouvée à l'étape 2. Des réponses (`Reply from ...`) prouvent que le réseau local fonctionne. Des délais dépassés indiquent un problème de VLAN, de commutateur ou de passerelle. (Certaines passerelles bloquent le ping : confirmer avec un deuxième PC sur le même réseau.)
+
+Un problème de VLAN se suit du port d'accès jusqu'à la passerelle dans [17 Dépannage des VLAN et des liaisons trunk](../17-VLAN-and-Trunk-Troubleshooting/README.fr.md).
 
 ## Étape 4 — Au-delà du réseau : Internet est-il joignable par adresse IP ?
 
@@ -131,6 +135,8 @@ nslookup www.microsoft.com 1.1.1.1
 ```
 
 La deuxième commande interroge directement un serveur DNS public. Si elle fonctionne, c'est le serveur DNS configuré qui pose problème : faire une escalade. Sur un réseau d'entreprise, les noms internes (par ex. `intranet.corp.example.com`) ne se résolvent qu'avec les serveurs DNS internes.
+
+Pour savoir si la réponse vient du DNS, du cache ou du fichier `hosts`, suivre les étapes 4 à 7 de [16 Dépannage DNS et DHCP](../16-DNS-and-DHCP-Troubleshooting/README.fr.md).
 
 ## Étape 6 — Service : le port est-il ouvert ?
 
