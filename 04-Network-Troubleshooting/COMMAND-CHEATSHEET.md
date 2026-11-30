@@ -40,8 +40,9 @@ Keep one page open during a diagnosis instead of searching for syntax. Use it wi
 | Show trunks and allowed VLANs | — | — | `show interfaces trunk` |
 | Show blocked ports and the reason | — | — | `show interfaces status err-disabled` |
 | Show PoE power per port | — | — | `show power inline` |
+| Show the DHCP relay of a VLAN | — | — | `show ip interface Vlan10 \| include Helper` |
 
-The configuration behind these Cisco commands is explained in [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.md).
+The configuration behind these Cisco commands is explained in [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.md). Following a VLAN from the access port to the gateway with them is the subject of [17 VLAN and Trunk Troubleshooting](../17-VLAN-and-Trunk-Troubleshooting/README.md).
 
 ## Connectivity
 
@@ -62,6 +63,10 @@ The configuration behind these Cisco commands is explained in [11 Cisco Switch B
 | Query a record type | `Resolve-DnsName example.com -Type MX` | `dig example.com MX` |
 | Clear the DNS cache | `ipconfig /flushdns` | `sudo resolvectl flush-caches` |
 | Show DNS servers in use | `Get-DnsClientServerAddress` | `resolvectl status` |
+| Query the DNS server only, without the hosts file or the cache | `Resolve-DnsName example.com -DnsOnly -NoHostsFile` | `dig example.com` |
+| Reverse lookup (PTR) | `Resolve-DnsName 192.0.2.10` | `dig -x 192.0.2.10` |
+
+The meaning of each answer, and the order in which to run these commands, is explained in [16 DNS and DHCP Troubleshooting](../16-DNS-and-DHCP-Troubleshooting/README.md).
 
 ## Sessions and ports
 
