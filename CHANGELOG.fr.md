@@ -27,6 +27,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 - Versions françaises des runbooks 08 (câblage et terminaison, test des câbles, panneaux de brassage et étiquetage) et 09 (dépannage Wi-Fi et rapport de réseau sans fil).
 - Versions françaises du runbook 13 (sauvegarde et restauration, sauvegardes Windows, sauvegardes Linux avec restic).
 - Versions françaises des runbooks 14 (signalement d'hameçonnage, liste de vérification de première intervention, lecture des en-têtes) et 15 (Microsoft 365 et Outlook, profils Outlook et mode mis en cache, boîtes aux lettres partagées). Chaque runbook a maintenant sa version française.
+- 16 Dépannage DNS et DHCP (Windows), en anglais et en français : bail et paramètres DNS du client, distinction client / chemin / serveur, `Resolve-DnsName` avec `-DnsOnly -NoHostsFile`, cache du résolveur et fichier `hosts`, enregistrements périmés ; un guide des étendues DHCP, des options, des baux et du relais `ip helper-address` ; un guide des types d'enregistrements DNS, du TTL et des enregistrements SRV du localisateur de contrôleur de domaine.
+- 17 Dépannage des VLAN et des liaisons trunk (Cisco IOS), en anglais et en français : le VLAN suivi du port d'accès jusqu'à la SVI, les quatre blocs de `show interfaces trunk`, les VLAN inactifs et l'avertissement sur `allowed vlan add` ; un guide des modes DTP, des VLAN natifs différents et d'une liaison trunk statique.
+- 18 L'Observateur d'événements de Windows pour le soutien technique, en anglais et en français : plage horaire, événements d'administration, filtres, `Get-WinEvent -FilterHashtable`, champs XML des événements et exports filtrés avec `wevtutil epl` ; un guide des ID d'événements courants pour les redémarrages, les plantages, les services, les disques, le réseau et les ouvertures de session.
+- L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent les runbooks 16 à 18.
 
 ### Modifié
 
