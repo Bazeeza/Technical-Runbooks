@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Des procédures TI pas à pas, écrites pour être suivies sous pression et reproduites par n'importe quel technicien.</b><br>
-  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance
+  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance · DNS et DHCP · VLAN et liaisons trunk · Journaux d'événements
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-15-3fe0a0?style=flat-square" alt="15 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-18-3fe0a0?style=flat-square" alt="18 runbooks"/>
   <img src="https://img.shields.io/badge/Langues-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="Anglais et français"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -26,7 +26,7 @@
 | Objectif | Donner à tout technicien des procédures TI pas à pas, qu'on peut suivre sous pression et qui donnent le même résultat à chaque fois |
 | Technologies | Windows 11, Windows Server et Active Directory, PowerShell, Microsoft 365 et Exchange Online, Cisco IOS, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Niveau | Débutant à intermédiaire (indiqué pour chaque runbook dans l'[index](#runbooks)) |
-| Contenu | 15 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
+| Contenu | 18 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
 | Statut | Maintenu : version 1.0.0 publiée le 2026-11-02, changements suivants dans le [journal des modifications](CHANGELOG.fr.md) |
 | Lire en premier | [04 Dépannage réseau](04-Network-Troubleshooting/README.fr.md), le runbook auquel la plupart des autres se rattachent |
 
@@ -87,8 +87,8 @@
 | | ↳ [Enregistrements DNS et localisateur de contrôleur de domaine](16-DNS-and-DHCP-Troubleshooting/DNS-RECORDS-AND-DC-LOCATOR.fr.md) | Demander le bon type d'enregistrement, lire le TTL, vérifier les enregistrements SRV dont un PC du domaine a besoin | Beginner–Intermediate | 10 min |
 | 17 | [**Dépannage des VLAN et des liaisons trunk (Cisco IOS)**](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) | Suivre un VLAN du port d'accès jusqu'à la passerelle, trouver le maillon manquant, le corriger sans couper la liaison trunk | Intermediate | 10–30 min |
 | | ↳ [Négociation des liaisons trunk et VLAN natif](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) | Prévoir le résultat de DTP, corriger un VLAN natif différent aux deux extrémités, configurer une liaison trunk statique | Intermediate | 10–20 min |
-| 18 | [**L'Observateur d'événements Windows pour le soutien TI**](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) | Partir de l'heure du symptôme pour trouver le bon événement, filtrer avec `Get-WinEvent`, joindre au billet seulement les événements utiles | Beginner | 10–20 min |
-| | ↳ [Identifiants d'événements courants pour le soutien TI](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md) | Distinguer un redémarrage prévu d'un plantage, lire les plantages d'applications et les événements de services, de disques, de réseau et d'ouverture de session | Beginner–Intermediate | 5–15 min |
+| 18 | [**L'Observateur d'événements de Windows pour le soutien technique**](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) | Partir de l'heure du symptôme pour trouver le bon événement, filtrer avec `Get-WinEvent`, joindre au billet seulement les événements utiles | Beginner | 10–20 min |
+| | ↳ [ID d'événements courants pour le soutien technique](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md) | Distinguer un redémarrage prévu d'un plantage, lire les plantages d'applications et les événements de services, de disques, de réseau et d'ouverture de session | Beginner–Intermediate | 5–15 min |
 
 Les **niveaux** correspondent au badge en haut de chaque document. **Beginner** (débutant) : soutien de premier niveau, sans droits d'administrateur au-delà du poste. **Beginner–Intermediate** : les premières étapes relèvent du premier niveau, les suivantes demandent des droits d'administrateur ou des connaissances plus poussées. **Intermediate** (intermédiaire) : administration d'un serveur, d'un équipement réseau ou d'un locataire (*tenant*).
 
@@ -195,6 +195,9 @@ Technical-Runbooks/
 ├── 13-Backup-and-Restore/                   3-2-1, sauvegardes Windows et restic, Test-RestoredFiles.ps1
 ├── 14-Phishing-Report-and-First-Response/   signaler, contenir, lire les en-têtes, Get-EmailHeaderSummary.ps1
 ├── 15-Microsoft-365-Outlook-Basics/         vérifications du compte, profils Outlook, boîtes partagées
+├── 16-DNS-and-DHCP-Troubleshooting/         bail et client DNS, étendues DHCP et relais, enregistrements DNS
+├── 17-VLAN-and-Trunk-Troubleshooting/       du port d'accès à la passerelle, négociation trunk, VLAN natif
+├── 18-Windows-Event-Viewer-for-Help-Desk/   filtrage avec Get-WinEvent, ID d'événements courants
 ├── archive/                                 anciennes notes d'étude tirées de sources externes, créditées
 ├── docs/                                    guide de style de la documentation (anglais et français)
 ├── scripts/                                 Test-ReadmePair.ps1 et ses tests Pester (tests/)
@@ -208,7 +211,7 @@ Technical-Runbooks/
 └── README.fr.md                             version française (ce fichier)
 ```
 
-Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 15 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
+Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 18 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
 
 | Dossier | README |
 |---|---|
@@ -227,6 +230,9 @@ Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 1
 | `13-Backup-and-Restore/` | [README.fr.md](13-Backup-and-Restore/README.fr.md) |
 | `14-Phishing-Report-and-First-Response/` | [README.fr.md](14-Phishing-Report-and-First-Response/README.fr.md) |
 | `15-Microsoft-365-Outlook-Basics/` | [README.fr.md](15-Microsoft-365-Outlook-Basics/README.fr.md) |
+| `16-DNS-and-DHCP-Troubleshooting/` | [README.fr.md](16-DNS-and-DHCP-Troubleshooting/README.fr.md) |
+| `17-VLAN-and-Trunk-Troubleshooting/` | [README.fr.md](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) |
+| `18-Windows-Event-Viewer-for-Help-Desk/` | [README.fr.md](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) |
 | `archive/` | [README.fr.md](archive/README.fr.md) |
 
 ---
