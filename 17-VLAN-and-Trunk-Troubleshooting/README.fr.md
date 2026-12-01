@@ -199,6 +199,7 @@ Actions déjà faites                  :
 - [11 Configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md) : comment les ports d'accès et la liaison trunk restreinte sont configurés au départ
 - [16 Dépannage DNS et DHCP](../16-DNS-and-DHCP-Troubleshooting/README.fr.md) : un port dans le mauvais VLAN est une cause courante d'un mauvais bail DHCP
 - [10 Dépannage des téléphones VoIP / SIP](../10-VoIP-SIP-Phone-Troubleshooting/README.fr.md) : le VLAN voix sur le même port d'accès
+- [20 Notions de base sur la fibre optique](../20-Fiber-Optic-Basics/README.fr.md) : quand la liaison trunk est une liaison montante en fibre en panne ou instable, avant de regarder les VLAN
 
 ---
 

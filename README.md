@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Step-by-step IT procedures, written to be followed under pressure and reproduced by any technician.</b><br>
-  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support · DNS and DHCP · VLANs and trunks · Event logs
+  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support · DNS and DHCP · VLANs and trunks · Event logs · BitLocker · Fiber optics · IP phone provisioning
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-18-3fe0a0?style=flat-square" alt="18 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-21-3fe0a0?style=flat-square" alt="21 runbooks"/>
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="English and French"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -24,9 +24,9 @@
 | Item | Details |
 |---|---|
 | Goal | Give any technician step-by-step IT procedures that can be followed under pressure and give the same result every time |
-| Technologies | Windows 11, Windows Server and Active Directory, PowerShell, Microsoft 365 and Exchange Online, Cisco IOS, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
+| Technologies | Windows 11, Windows Server and Active Directory, PowerShell, BitLocker with Microsoft Entra ID and Intune, Microsoft 365 and Exchange Online, Cisco IOS, fiber optics and SFP transceivers, DHCP options for IP phones, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Level | Beginner to Intermediate (given for each runbook in the [index](#runbooks)) |
-| Contents | 18 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
+| Contents | 21 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
 | Status | Maintained: version 1.0.0 released on 2026-11-02, later changes in the [changelog](CHANGELOG.md) |
 | Start here | [04 Network Troubleshooting](04-Network-Troubleshooting/README.md), the runbook most of the others connect to |
 
@@ -89,6 +89,12 @@
 | | ↳ [Trunk negotiation and the native VLAN](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md) | Predict the DTP result, fix a native VLAN mismatch, configure a static trunk | Intermediate | 10–20 min |
 | 18 | [**Windows Event Viewer for Help Desk**](18-Windows-Event-Viewer-for-Help-Desk/README.md) | Go from the time of the symptom to the right event, filter with `Get-WinEvent`, attach only the useful events to the ticket | Beginner | 10–20 min |
 | | ↳ [Common event IDs for the help desk](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md) | Tell a planned restart from a crash, read application crashes, service, disk, network and sign-in events | Beginner–Intermediate | 5–15 min |
+| 19 | [**BitLocker Recovery Procedure**](19-BitLocker-Recovery/README.md) | Verify the caller, find the key that matches the key ID on the screen, give it safely, find the cause and replace the used key | Beginner–Intermediate | 10–20 min |
+| | ↳ [Key protectors, backup and rotation](19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md) | List the protectors of a drive, prove the key is backed up, suspend before firmware work, replace a recovery password | Intermediate | 10–15 min |
+| 20 | [**Fiber Optic Basics: Connectors, Testing and Cleaning**](20-Fiber-Optic-Basics/README.md) | Recognize fiber, connector and transceiver types, read optical power on the switch, inspect and clean, fix polarity | Beginner–Intermediate | 15–45 min |
+| | ↳ [Loss budget and testing](20-Fiber-Optic-Basics/LOSS-BUDGET-AND-TESTING.md) | Calculate the loss a link may have, measure it with a light source and power meter, estimate it from the switch | Intermediate | 15–30 min |
+| 21 | [**IP Phone Provisioning Checklist**](21-IP-Phone-Provisioning/README.md) | Prepare the PBX account, provisioning file, switch port and voice DHCP scope, follow the first boot, test calls and record the phone | Intermediate | 15–30 min per phone |
+| | ↳ [DHCP options for IP phones](21-IP-Phone-Provisioning/DHCP-OPTIONS-FOR-PHONES.md) | Read and set options 66, 150 and 42 on Windows DHCP and Cisco IOS, prove a phone received them | Intermediate | 10–20 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
@@ -130,25 +136,33 @@ flowchart LR
     R18[18 Event Viewer] -.->|restart, crash, service| R01
     R18 -.->|lockout source| R05
     R07 -.->|used to run| R18
+    R01 -.->|firmware change| R19[19 BitLocker recovery]
+    R19 -.->|key lost, data only in backup| R13
+    R18 -.->|BitLocker events| R19
+    R08 -->|fiber uplinks| R20[20 Fiber optic basics]
+    R20 -->|uplink up| R17
+    R11 -->|voice ports| R21[21 IP phone provisioning]
+    R16 -->|voice scope options| R21
+    R21 -.->|phone stops working| R10
 
     classDef workstation fill:#070d1c,stroke:#3fe0a0,color:#3fe0a0
     classDef network fill:#070d1c,stroke:#2b9dff,color:#2b9dff
     classDef server fill:#070d1c,stroke:#ffb454,color:#ffb454
     classDef identity fill:#070d1c,stroke:#c792ea,color:#c792ea
     class R01,R02,R03,R06,R07,R18 workstation
-    class R04,R08,R09,R10,R11,R16,R17 network
+    class R04,R08,R09,R10,R11,R16,R17,R20,R21 network
     class R12,R13 server
-    class R05,R14,R15 identity
+    class R05,R14,R15,R19 identity
 ```
 
 | Colour | Area | Runbooks |
 |---|---|---|
 | Green `#3fe0a0` | Workstation and user support | 01, 02, 03, 06, 07, 18 |
-| Blue `#2b9dff` | Network, cabling and telephony | 04, 08, 09, 10, 11, 16, 17 |
+| Blue `#2b9dff` | Network, cabling and telephony | 04, 08, 09, 10, 11, 16, 17, 20, 21 |
 | Orange `#ffb454` | Servers and data protection | 12, 13 |
-| Purple `#c792ea` | Identity, e-mail and security | 05, 14, 15 |
+| Purple `#c792ea` | Identity, e-mail and security | 05, 14, 15, 19 |
 
-A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail. Runbooks 16 and 17 go one level deeper than runbook 04 when it stops at DHCP, DNS or the gateway, and runbook 18 is the evidence step that any of the others can call on: the event logs say when and why a PC restarted, a program crashed or an account was locked.
+A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail. Runbooks 16 and 17 go one level deeper than runbook 04 when it stops at DHCP, DNS or the gateway, and runbook 18 is the evidence step that any of the others can call on: the event logs say when and why a PC restarted, a program crashed or an account was locked. Runbook 19 takes over when a firmware change makes the PC ask for its BitLocker key, runbook 20 goes below the copper cabling to the fiber uplinks, and runbook 21 prepares a new IP phone before it ever reaches runbook 10.
 
 ---
 
@@ -198,6 +212,9 @@ Technical-Runbooks/
 ├── 16-DNS-and-DHCP-Troubleshooting/         lease and DNS client checks, DHCP scopes and relay, DNS records
 ├── 17-VLAN-and-Trunk-Troubleshooting/       access port to gateway, trunk negotiation, native VLAN
 ├── 18-Windows-Event-Viewer-for-Help-Desk/   filtering with Get-WinEvent, common event IDs
+├── 19-BitLocker-Recovery/                   recovery key by key ID, key protectors, backup and rotation
+├── 20-Fiber-Optic-Basics/                   fiber and connector types, cleaning, polarity, loss budget
+├── 21-IP-Phone-Provisioning/                phone boot sequence, provisioning checklist, DHCP options
 ├── archive/                                 early study notes from external sources, credited
 ├── docs/                                    documentation style guide (English and French)
 ├── scripts/                                 Test-ReadmePair.ps1 and its Pester tests (tests/)
@@ -211,7 +228,7 @@ Technical-Runbooks/
 └── README.fr.md                             French version
 ```
 
-Every translated `.md` file has its `.fr.md` twin in the same folder: the 18 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
+Every translated `.md` file has its `.fr.md` twin in the same folder: the 21 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
 
 | Folder | README |
 |---|---|
@@ -233,6 +250,9 @@ Every translated `.md` file has its `.fr.md` twin in the same folder: the 18 run
 | `16-DNS-and-DHCP-Troubleshooting/` | [README.md](16-DNS-and-DHCP-Troubleshooting/README.md) |
 | `17-VLAN-and-Trunk-Troubleshooting/` | [README.md](17-VLAN-and-Trunk-Troubleshooting/README.md) |
 | `18-Windows-Event-Viewer-for-Help-Desk/` | [README.md](18-Windows-Event-Viewer-for-Help-Desk/README.md) |
+| `19-BitLocker-Recovery/` | [README.md](19-BitLocker-Recovery/README.md) |
+| `20-Fiber-Optic-Basics/` | [README.md](20-Fiber-Optic-Basics/README.md) |
+| `21-IP-Phone-Provisioning/` | [README.md](21-IP-Phone-Provisioning/README.md) |
 | `archive/` | [README.md](archive/README.md) |
 
 ---

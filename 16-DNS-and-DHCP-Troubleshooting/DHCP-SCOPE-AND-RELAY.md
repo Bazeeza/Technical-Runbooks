@@ -76,7 +76,7 @@ The first command lists the options of the scope, the second the options set for
 | 6 | DNS Servers | The internal DNS servers, never a public resolver on a domain network |
 | 15 | DNS Domain Name | The internal domain, for example `corp.example.com`: it becomes the connection suffix of step 4 of the runbook |
 
-**Expected result:** the values match what the PCs receive in `ipconfig /all`. A wrong option 3 gives "an address but no Internet", a wrong option 6 gives "Internet but no internal names".
+**Expected result:** the values match what the PCs receive in `ipconfig /all`. A wrong option 3 gives "an address but no Internet", a wrong option 6 gives "Internet but no internal names". The scope of a voice VLAN usually has more options, for the provisioning server and the time of the IP phones: see [DHCP options for IP phones](../21-IP-Phone-Provisioning/DHCP-OPTIONS-FOR-PHONES.md).
 
 ## Step 4 — What happened to this client?
 

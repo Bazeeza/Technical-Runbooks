@@ -162,6 +162,11 @@ Terminez l'autre extrémité avec le **même schéma**. Glissez le manchon sur l
 
 Une mauvaise terminaison RJ45 ne se répare pas : coupez la fiche juste derrière et refaites la terminaison. Laissez pour cela un peu de mou aux deux extrémités des câbles installés.
 
+## Travaux liés
+
+- [Tester un câble en cuivre et lire les défauts du schéma de câblage](CABLE-TESTING.fr.md) et [panneaux de brassage et étiquetage](PATCH-PANEL-AND-LABELING.fr.md) : les guides complémentaires de ce runbook
+- [20 Notions de base sur la fibre optique](../20-Fiber-Optic-Basics/README.fr.md) : les liaisons montantes en fibre entre les commutateurs, les baies et les bâtiments, avec leurs propres connecteurs, tests et nettoyage
+
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>

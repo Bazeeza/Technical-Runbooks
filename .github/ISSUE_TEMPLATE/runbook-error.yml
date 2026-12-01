@@ -32,6 +32,9 @@ body:
         - 16 DNS and DHCP Troubleshooting (Windows)
         - 17 VLAN and Trunk Troubleshooting (Cisco IOS)
         - 18 Windows Event Viewer for Help Desk
+        - 19 BitLocker Recovery Procedure
+        - 20 Fiber Optic Basics
+        - 21 IP Phone Provisioning Checklist
         - TEMPLATE.md or README
         - Other
     validations:

@@ -76,7 +76,7 @@ La première commande liste les options de l'étendue, la deuxième les options 
 | 6 | DNS Servers | Les serveurs DNS internes, jamais un résolveur public sur un réseau de domaine |
 | 15 | DNS Domain Name | Le domaine interne, par exemple `corp.example.com` : il devient le suffixe de connexion de l'étape 4 du runbook |
 
-**Résultat attendu :** les valeurs correspondent à ce que les PC reçoivent dans `ipconfig /all`. Une option 3 erronée donne « une adresse mais pas d'Internet », une option 6 erronée donne « Internet mais pas de noms internes ».
+**Résultat attendu :** les valeurs correspondent à ce que les PC reçoivent dans `ipconfig /all`. Une option 3 erronée donne « une adresse mais pas d'Internet », une option 6 erronée donne « Internet mais pas de noms internes ». L'étendue d'un VLAN voix a généralement d'autres options, pour le serveur de provisionnement et l'heure des téléphones IP : voir [Options DHCP pour les téléphones IP](../21-IP-Phone-Provisioning/DHCP-OPTIONS-FOR-PHONES.fr.md).
 
 ## Étape 4 — Qu'est-il arrivé à ce client ?
 

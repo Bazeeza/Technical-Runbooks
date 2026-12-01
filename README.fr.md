@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Des procédures TI pas à pas, écrites pour être suivies sous pression et reproduites par n'importe quel technicien.</b><br>
-  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance · DNS et DHCP · VLAN et liaisons trunk · Journaux d'événements
+  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance · DNS et DHCP · VLAN et liaisons trunk · Journaux d'événements · BitLocker · Fibre optique · Provisionnement des téléphones IP
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-18-3fe0a0?style=flat-square" alt="18 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-21-3fe0a0?style=flat-square" alt="21 runbooks"/>
   <img src="https://img.shields.io/badge/Langues-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="Anglais et français"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -24,9 +24,9 @@
 | Élément | Contenu |
 |---|---|
 | Objectif | Donner à tout technicien des procédures TI pas à pas, qu'on peut suivre sous pression et qui donnent le même résultat à chaque fois |
-| Technologies | Windows 11, Windows Server et Active Directory, PowerShell, Microsoft 365 et Exchange Online, Cisco IOS, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
+| Technologies | Windows 11, Windows Server et Active Directory, PowerShell, BitLocker avec Microsoft Entra ID et Intune, Microsoft 365 et Exchange Online, Cisco IOS, fibre optique et modules SFP, options DHCP pour téléphones IP, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Niveau | Débutant à intermédiaire (indiqué pour chaque runbook dans l'[index](#runbooks)) |
-| Contenu | 18 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
+| Contenu | 21 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
 | Statut | Maintenu : version 1.0.0 publiée le 2026-11-02, changements suivants dans le [journal des modifications](CHANGELOG.fr.md) |
 | Lire en premier | [04 Dépannage réseau](04-Network-Troubleshooting/README.fr.md), le runbook auquel la plupart des autres se rattachent |
 
@@ -89,6 +89,12 @@
 | | ↳ [Négociation des liaisons trunk et VLAN natif](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) | Prévoir le résultat de DTP, corriger un VLAN natif différent aux deux extrémités, configurer une liaison trunk statique | Intermediate | 10–20 min |
 | 18 | [**L'Observateur d'événements de Windows pour le soutien technique**](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) | Partir de l'heure du symptôme pour trouver le bon événement, filtrer avec `Get-WinEvent`, joindre au billet seulement les événements utiles | Beginner | 10–20 min |
 | | ↳ [ID d'événements courants pour le soutien technique](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md) | Distinguer un redémarrage prévu d'un plantage, lire les plantages d'applications et les événements de services, de disques, de réseau et d'ouverture de session | Beginner–Intermediate | 5–15 min |
+| 19 | [**Procédure de récupération BitLocker**](19-BitLocker-Recovery/README.fr.md) | Vérifier l'appelant, trouver la clé qui correspond à l'ID affiché à l'écran, la transmettre de façon sécuritaire, trouver la cause et remplacer la clé utilisée | Beginner–Intermediate | 10–20 min |
+| | ↳ [Protecteurs de clé, sauvegarde et remplacement](19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.fr.md) | Lister les protecteurs d'un disque, prouver que la clé est sauvegardée, suspendre la protection avant des travaux sur le firmware, remplacer un mot de passe de récupération | Intermediate | 10–15 min |
+| 20 | [**Notions de base sur la fibre optique : connecteurs, tests et nettoyage**](20-Fiber-Optic-Basics/README.fr.md) | Reconnaître les types de fibres, de connecteurs et de modules optiques, lire la puissance optique sur le commutateur, inspecter et nettoyer, corriger la polarité | Beginner–Intermediate | 15–45 min |
+| | ↳ [Bilan de perte et tests](20-Fiber-Optic-Basics/LOSS-BUDGET-AND-TESTING.fr.md) | Calculer la perte permise d'un lien, la mesurer avec une source lumineuse et un photomètre, l'estimer à partir du commutateur | Intermediate | 15–30 min |
+| 21 | [**Liste de contrôle pour le provisionnement d'un téléphone IP**](21-IP-Phone-Provisioning/README.fr.md) | Préparer le compte dans le PBX, le fichier de provisionnement, le port du commutateur et l'étendue DHCP voix, suivre le premier démarrage, tester les appels et consigner le téléphone | Intermediate | 15–30 min par téléphone |
+| | ↳ [Options DHCP pour les téléphones IP](21-IP-Phone-Provisioning/DHCP-OPTIONS-FOR-PHONES.fr.md) | Lire et régler les options 66, 150 et 42 sur un serveur DHCP Windows et sur Cisco IOS, prouver qu'un téléphone les a reçues | Intermediate | 10–20 min |
 
 Les **niveaux** correspondent au badge en haut de chaque document. **Beginner** (débutant) : soutien de premier niveau, sans droits d'administrateur au-delà du poste. **Beginner–Intermediate** : les premières étapes relèvent du premier niveau, les suivantes demandent des droits d'administrateur ou des connaissances plus poussées. **Intermediate** (intermédiaire) : administration d'un serveur, d'un équipement réseau ou d'un locataire (*tenant*).
 
@@ -130,25 +136,33 @@ flowchart LR
     R18[18 Observateur d'événements] -.->|redémarrage, plantage, service| R01
     R18 -.->|source du verrouillage| R05
     R07 -.->|sert à exécuter| R18
+    R01 -.->|changement de firmware| R19[19 Récupération BitLocker]
+    R19 -.->|clé perdue, données seulement en sauvegarde| R13
+    R18 -.->|événements BitLocker| R19
+    R08 -->|liaisons montantes en fibre| R20[20 Notions de base sur la fibre]
+    R20 -->|liaison montante active| R17
+    R11 -->|ports voix| R21[21 Provisionnement des téléphones IP]
+    R16 -->|options de l'étendue voix| R21
+    R21 -.->|le téléphone cesse de fonctionner| R10
 
     classDef workstation fill:#070d1c,stroke:#3fe0a0,color:#3fe0a0
     classDef network fill:#070d1c,stroke:#2b9dff,color:#2b9dff
     classDef server fill:#070d1c,stroke:#ffb454,color:#ffb454
     classDef identity fill:#070d1c,stroke:#c792ea,color:#c792ea
     class R01,R02,R03,R06,R07,R18 workstation
-    class R04,R08,R09,R10,R11,R16,R17 network
+    class R04,R08,R09,R10,R11,R16,R17,R20,R21 network
     class R12,R13 server
-    class R05,R14,R15 identity
+    class R05,R14,R15,R19 identity
 ```
 
 | Couleur | Domaine | Runbooks |
 |---|---|---|
 | Vert `#3fe0a0` | Poste de travail et soutien aux utilisateurs | 01, 02, 03, 06, 07, 18 |
-| Bleu `#2b9dff` | Réseau, câblage et téléphonie | 04, 08, 09, 10, 11, 16, 17 |
+| Bleu `#2b9dff` | Réseau, câblage et téléphonie | 04, 08, 09, 10, 11, 16, 17, 20, 21 |
 | Orange `#ffb454` | Serveurs et protection des données | 12, 13 |
-| Violet `#c792ea` | Identité, courriel et sécurité | 05, 14, 15 |
+| Violet `#c792ea` | Identité, courriel et sécurité | 05, 14, 15, 19 |
 
-Un nouveau poste suit la chaîne de gauche à droite : réglages du firmware, système d'exploitation, applications, vérification du réseau, compte utilisateur. Les imprimantes viennent en dernier, souvent déployées par stratégie de groupe, et l'assistance à distance est la façon dont la plupart de ces procédures sont réalisées depuis le soutien TI. Le câblage et le Wi-Fi se trouvent sous le runbook réseau : quand l'étape 1 du runbook 04 ne trouve aucun lien, ce sont eux qu'on consulte ensuite. La configuration de base du commutateur définit les ports d'accès et les VLAN dont dépend chaque appareil filaire, y compris les téléphones IP du runbook 10. Côté serveurs, le runbook 12 durcit un serveur Linux avant qu'il n'héberge quoi que ce soit, et le runbook 13 garantit que chaque machine de la chaîne, poste ou serveur, a une sauvegarde qui a vraiment été restaurée. Côté utilisateurs, le runbook 15 couvre le compte Microsoft 365, la MFA et Outlook dont chaque nouveau poste a besoin, et le runbook 14 réutilise les mêmes centres d'administration quand un mot de passe a été volé par un courriel d'hameçonnage. Les runbooks 16 et 17 vont un niveau plus loin que le runbook 04 quand il s'arrête au DHCP, au DNS ou à la passerelle, et le runbook 18 est l'étape de collecte de preuves que tous les autres peuvent utiliser : les journaux d'événements disent quand et pourquoi un PC a redémarré, un programme a planté ou un compte a été verrouillé.
+Un nouveau poste suit la chaîne de gauche à droite : réglages du firmware, système d'exploitation, applications, vérification du réseau, compte utilisateur. Les imprimantes viennent en dernier, souvent déployées par stratégie de groupe, et l'assistance à distance est la façon dont la plupart de ces procédures sont réalisées depuis le soutien TI. Le câblage et le Wi-Fi se trouvent sous le runbook réseau : quand l'étape 1 du runbook 04 ne trouve aucun lien, ce sont eux qu'on consulte ensuite. La configuration de base du commutateur définit les ports d'accès et les VLAN dont dépend chaque appareil filaire, y compris les téléphones IP du runbook 10. Côté serveurs, le runbook 12 durcit un serveur Linux avant qu'il n'héberge quoi que ce soit, et le runbook 13 garantit que chaque machine de la chaîne, poste ou serveur, a une sauvegarde qui a vraiment été restaurée. Côté utilisateurs, le runbook 15 couvre le compte Microsoft 365, la MFA et Outlook dont chaque nouveau poste a besoin, et le runbook 14 réutilise les mêmes centres d'administration quand un mot de passe a été volé par un courriel d'hameçonnage. Les runbooks 16 et 17 vont un niveau plus loin que le runbook 04 quand il s'arrête au DHCP, au DNS ou à la passerelle, et le runbook 18 est l'étape de collecte de preuves que tous les autres peuvent utiliser : les journaux d'événements disent quand et pourquoi un PC a redémarré, un programme a planté ou un compte a été verrouillé. Le runbook 19 prend le relais quand un changement de firmware fait demander la clé BitLocker, le runbook 20 descend sous le câblage en cuivre jusqu'aux liaisons montantes en fibre, et le runbook 21 prépare un nouveau téléphone IP avant qu'il arrive au runbook 10.
 
 ---
 
@@ -198,6 +212,9 @@ Technical-Runbooks/
 ├── 16-DNS-and-DHCP-Troubleshooting/         bail et client DNS, étendues DHCP et relais, enregistrements DNS
 ├── 17-VLAN-and-Trunk-Troubleshooting/       du port d'accès à la passerelle, négociation trunk, VLAN natif
 ├── 18-Windows-Event-Viewer-for-Help-Desk/   filtrage avec Get-WinEvent, ID d'événements courants
+├── 19-BitLocker-Recovery/                   clé de récupération par ID de clé, protecteurs, sauvegarde et remplacement
+├── 20-Fiber-Optic-Basics/                   types de fibres et de connecteurs, nettoyage, polarité, bilan de perte
+├── 21-IP-Phone-Provisioning/                démarrage du téléphone, liste de provisionnement, options DHCP
 ├── archive/                                 anciennes notes d'étude tirées de sources externes, créditées
 ├── docs/                                    guide de style de la documentation (anglais et français)
 ├── scripts/                                 Test-ReadmePair.ps1 et ses tests Pester (tests/)
@@ -211,7 +228,7 @@ Technical-Runbooks/
 └── README.fr.md                             version française (ce fichier)
 ```
 
-Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 18 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
+Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 21 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
 
 | Dossier | README |
 |---|---|
@@ -233,6 +250,9 @@ Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 1
 | `16-DNS-and-DHCP-Troubleshooting/` | [README.fr.md](16-DNS-and-DHCP-Troubleshooting/README.fr.md) |
 | `17-VLAN-and-Trunk-Troubleshooting/` | [README.fr.md](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) |
 | `18-Windows-Event-Viewer-for-Help-Desk/` | [README.fr.md](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) |
+| `19-BitLocker-Recovery/` | [README.fr.md](19-BitLocker-Recovery/README.fr.md) |
+| `20-Fiber-Optic-Basics/` | [README.fr.md](20-Fiber-Optic-Basics/README.fr.md) |
+| `21-IP-Phone-Provisioning/` | [README.fr.md](21-IP-Phone-Provisioning/README.fr.md) |
 | `archive/` | [README.fr.md](archive/README.fr.md) |
 
 ---

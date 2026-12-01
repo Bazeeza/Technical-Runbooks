@@ -115,7 +115,7 @@ bcdboot C:\Windows
 
 Les commentaires signifient, dans l'ordre : vérifier et réparer le système de fichiers ; réparer les fichiers système de Windows (mode hors ligne) ; recréer les fichiers de démarrage sur la partition EFI à partir de l'installation de Windows.
 
-Si BitLocker est activé, WinRE demande la **clé de récupération** (48 chiffres). Elle est généralement stockée dans l'Active Directory ou l'Entra ID de l'organisation, ou dans le compte Microsoft de l'utilisateur (aka.ms/myrecoverykey).
+Si BitLocker est activé, WinRE demande la **clé de récupération** (48 chiffres). Elle est généralement stockée dans l'Active Directory ou l'Entra ID de l'organisation, ou dans le compte Microsoft de l'utilisateur (aka.ms/myrecoverykey). Le [runbook 19](../19-BitLocker-Recovery/README.fr.md) montre comment trouver la clé qui correspond à l'ID de clé affiché à l'écran.
 
 ### Écran bleu (BSOD)
 

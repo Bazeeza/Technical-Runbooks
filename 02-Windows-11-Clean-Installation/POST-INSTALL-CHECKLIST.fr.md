@@ -83,7 +83,7 @@ Get-NetFirewallProfile | Select-Object Name, Enabled   # all must be True
 
 Le commentaire signifie : tous doivent être à `True`.
 
-- [ ] **BitLocker** activé sur le lecteur système, clé de récupération enregistrée dans AD / Entra ID (jamais seulement sur le PC lui-même) :
+- [ ] **BitLocker** activé sur le lecteur système, clé de récupération enregistrée dans AD / Entra ID (jamais seulement sur le PC lui-même ; [comment vérifier la sauvegarde](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.fr.md#vérifier-que-le-mot-de-passe-de-récupération-est-sauvegardé)) :
 
 ```powershell
 manage-bde -status C:

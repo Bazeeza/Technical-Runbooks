@@ -113,7 +113,7 @@ sfc /scannow /offbootdir=C:\ /offwindir=C:\Windows
 bcdboot C:\Windows
 ```
 
-If BitLocker is enabled, WinRE asks for the **recovery key** (48 digits). It is usually stored in the organization's Active Directory or Entra ID, or in the user's Microsoft account (aka.ms/myrecoverykey).
+If BitLocker is enabled, WinRE asks for the **recovery key** (48 digits). It is usually stored in the organization's Active Directory or Entra ID, or in the user's Microsoft account (aka.ms/myrecoverykey). [Runbook 19](../19-BitLocker-Recovery/README.md) shows how to find the key that matches the key ID on the screen.
 
 ### Blue screen (BSOD)
 
