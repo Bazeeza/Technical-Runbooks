@@ -164,7 +164,7 @@ If Secure Boot is `Off`, enable it in the firmware under **Security** or **Boot 
 |---|---|---|
 | The setup key does nothing, Windows starts normally | Fast Startup skips the keyboard window | Use option A (`shutdown /r /fw /t 0`) |
 | The USB key is not listed in the boot menu | Key created for legacy BIOS only, or USB boot disabled | Recreate the key in GPT/UEFI mode; enable USB boot in the firmware |
-| The PC asks for the BitLocker recovery key after the change | Firmware setting changed while BitLocker was active | Enter the 48-digit key, then suspend BitLocker before the next change |
+| The PC asks for the BitLocker recovery key after the change | Firmware setting changed while BitLocker was active | Enter the 48-digit key, then suspend BitLocker before the next change; to find the right key and give it safely, see [runbook 19](../19-BitLocker-Recovery/README.md) |
 | `Confirm-SecureBootUEFI` returns `False` | UEFI mode, but Secure Boot is off | Turn Secure Boot on in the firmware (step 4) |
 | `Confirm-SecureBootUEFI` returns an error | Legacy BIOS mode, or a PC without UEFI | Convert the disk with `mbr2gpt` before switching to UEFI (see the caution in step 4) |
 | The PC does not start at all | Power, POST, disk or Windows fault | Follow the [no-boot troubleshooting guide](TROUBLESHOOTING.md) |

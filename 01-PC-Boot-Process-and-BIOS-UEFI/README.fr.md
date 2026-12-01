@@ -170,7 +170,7 @@ Si Secure Boot est `Off`, activez-le dans le firmware sous **Security** ou **Boo
 |---|---|---|
 | La touche de configuration ne fait rien, Windows démarre normalement | Le démarrage rapide saute la fenêtre du clavier | Utiliser l'option A (`shutdown /r /fw /t 0`) |
 | La clé USB n'apparaît pas dans le menu de démarrage | Clé créée seulement pour le BIOS hérité, ou démarrage USB désactivé | Recréer la clé en mode GPT/UEFI ; activer le démarrage USB dans le firmware |
-| Le PC demande la clé de récupération BitLocker après le changement | Réglage du firmware modifié alors que BitLocker était actif | Saisir la clé de 48 chiffres, puis suspendre BitLocker avant le prochain changement |
+| Le PC demande la clé de récupération BitLocker après le changement | Réglage du firmware modifié alors que BitLocker était actif | Saisir la clé de 48 chiffres, puis suspendre BitLocker avant le prochain changement ; pour trouver la bonne clé et la transmettre de façon sécuritaire, voir le [runbook 19](../19-BitLocker-Recovery/README.fr.md) |
 | `Confirm-SecureBootUEFI` renvoie `False` | Mode UEFI, mais Secure Boot désactivé | Activer Secure Boot dans le firmware (étape 4) |
 | `Confirm-SecureBootUEFI` renvoie une erreur | Mode BIOS hérité, ou PC sans UEFI | Convertir le disque avec `mbr2gpt` avant de passer en UEFI (voir la mise en garde de l'étape 4) |
 | Le PC ne démarre pas du tout | Panne d'alimentation, de POST, de disque ou de Windows | Suivre le [guide de dépannage « le PC ne démarre pas »](TROUBLESHOOTING.fr.md) |
