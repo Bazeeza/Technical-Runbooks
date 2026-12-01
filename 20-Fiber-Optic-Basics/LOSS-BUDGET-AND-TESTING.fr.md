@@ -13,7 +13,7 @@
 | **Référent** | La quantité de lumière qu'un lien en fibre peut perdre, et la façon de mesurer ce qu'il perd réellement. |
 | **Émetteur** | **bazeeza** |
 | **Message** | Calculer le bilan de perte d'un lien à partir de sa longueur, de ses raccordements et de ses épissures, le comparer aux modules optiques, mesurer la perte avec une source lumineuse et un photomètre, et utiliser les mesures optiques du commutateur comme estimation rapide. |
-| **Récepteur** | Techniciens terrain et techniciens réseau, étudiants en télécommunication. |
+| **Récepteur** | Techniciens terrain et techniciens réseau, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS XE · source lumineuse et photomètre |
 | **Référence** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |

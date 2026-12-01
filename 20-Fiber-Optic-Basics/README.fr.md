@@ -13,7 +13,7 @@
 | **Référent** | Les liens en fibre entre les commutateurs, les baies et les bâtiments : reconnaître les types de fibre et de connecteurs, et remettre en service un lien en fibre en panne ou instable. |
 | **Émetteur** | **bazeeza** |
 | **Message** | Identifier la fibre, les connecteurs et les modules optiques aux deux extrémités, lire la puissance optique sur le commutateur, inspecter et nettoyer chaque connecteur avant d'accuser quoi que ce soit d'autre, vérifier la polarité, et faire une escalade avec des mesures. |
-| **Récepteur** | Techniciens terrain et techniciens réseau, étudiants en télécommunication. |
+| **Récepteur** | Techniciens terrain et techniciens réseau, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS XE · microscope d'inspection de fibre, localisateur visuel de défaut, source lumineuse et photomètre |
 | **Référence** | [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
