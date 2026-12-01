@@ -91,6 +91,8 @@
 | | ↳ [Common event IDs for the help desk](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md) | Tell a planned restart from a crash, read application crashes, service, disk, network and sign-in events | Beginner–Intermediate | 5–15 min |
 | 19 | [**BitLocker Recovery Procedure**](19-BitLocker-Recovery/README.md) | Verify the caller, find the key that matches the key ID on the screen, give it safely, find the cause and replace the used key | Beginner–Intermediate | 10–20 min |
 | | ↳ [Key protectors, backup and rotation](19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md) | List the protectors of a drive, prove the key is backed up, suspend before firmware work, replace a recovery password | Intermediate | 10–15 min |
+| 20 | [**Fiber Optic Basics: Connectors, Testing and Cleaning**](20-Fiber-Optic-Basics/README.md) | Recognize fiber, connector and transceiver types, read optical power on the switch, inspect and clean, fix polarity | Beginner–Intermediate | 15–45 min |
+| | ↳ [Loss budget and testing](20-Fiber-Optic-Basics/LOSS-BUDGET-AND-TESTING.md) | Calculate the loss a link may have, measure it with a light source and power meter, estimate it from the switch | Intermediate | 15–30 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
