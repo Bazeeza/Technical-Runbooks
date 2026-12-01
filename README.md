@@ -93,6 +93,8 @@
 | | ↳ [Key protectors, backup and rotation](19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md) | List the protectors of a drive, prove the key is backed up, suspend before firmware work, replace a recovery password | Intermediate | 10–15 min |
 | 20 | [**Fiber Optic Basics: Connectors, Testing and Cleaning**](20-Fiber-Optic-Basics/README.md) | Recognize fiber, connector and transceiver types, read optical power on the switch, inspect and clean, fix polarity | Beginner–Intermediate | 15–45 min |
 | | ↳ [Loss budget and testing](20-Fiber-Optic-Basics/LOSS-BUDGET-AND-TESTING.md) | Calculate the loss a link may have, measure it with a light source and power meter, estimate it from the switch | Intermediate | 15–30 min |
+| 21 | [**IP Phone Provisioning Checklist**](21-IP-Phone-Provisioning/README.md) | Prepare the PBX account, provisioning file, switch port and voice DHCP scope, follow the first boot, test calls and record the phone | Intermediate | 15–30 min per phone |
+| | ↳ [DHCP options for IP phones](21-IP-Phone-Provisioning/DHCP-OPTIONS-FOR-PHONES.md) | Read and set options 66, 150 and 42 on Windows DHCP and Cisco IOS, prove a phone received them | Intermediate | 10–20 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
