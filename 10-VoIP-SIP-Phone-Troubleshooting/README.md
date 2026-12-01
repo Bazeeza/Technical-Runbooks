@@ -29,6 +29,8 @@ Companion files:
 - [Reading a SIP call](SIP-CALL-FLOW.md): registration and call sequence diagrams, SDP fields, SIP response codes, Asterisk CLI.
 - [Voice network readiness](VOICE-NETWORK-READINESS.md): codecs and bandwidth, DSCP marking, voice VLAN, PoE budget.
 
+A **new** phone that has never worked is a provisioning job rather than a fault: follow [21 IP Phone Provisioning Checklist](../21-IP-Phone-Provisioning/README.md) first.
+
 ## Prerequisites
 
 - [ ] The user's extension number, phone model and location (jack label)

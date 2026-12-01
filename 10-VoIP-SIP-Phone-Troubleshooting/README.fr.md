@@ -29,6 +29,8 @@ Fichiers complémentaires :
 - [Lire un appel SIP](SIP-CALL-FLOW.fr.md) : diagrammes de séquence de l'enregistrement et de l'appel, champs SDP, codes de réponse SIP, CLI Asterisk.
 - [Préparation du réseau pour la voix](VOICE-NETWORK-READINESS.fr.md) : codecs et bande passante, marquage DSCP, VLAN voix, budget PoE.
 
+Un téléphone **neuf** qui n'a jamais fonctionné relève du provisionnement plutôt que du dépannage : suivre d'abord la [21 Liste de contrôle pour le provisionnement d'un téléphone IP](../21-IP-Phone-Provisioning/README.fr.md).
+
 ## Prérequis
 
 - [ ] Le numéro de poste de l'utilisateur, le modèle du téléphone et son emplacement (étiquette de la prise)
