@@ -1,0 +1,170 @@
+# Key Protectors, Backup and Rotation
+
+[![Français](https://img.shields.io/badge/Langue-Français-3fe0a0?style=for-the-badge)](KEY-PROTECTORS-AND-BACKUP.fr.md)
+[![English](https://img.shields.io/badge/Language-English-2b9dff?style=for-the-badge)](KEY-PROTECTORS-AND-BACKUP.md)
+
+![Level](https://img.shields.io/badge/Level-Intermediate-ffb454?style=flat-square)
+![Time](https://img.shields.io/badge/Time-10%E2%80%9315%20min-2b9dff?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%20PowerShell-0078D6?style=flat-square)
+![Reviewed](https://img.shields.io/badge/Last%20reviewed-2026--12-555?style=flat-square)
+
+| Element | Content |
+|---|---|
+| **Referent** | The key protectors of a BitLocker drive: which ones exist, where the recovery password is backed up, and how to keep the recovery screen away during planned work. |
+| **Sender** | **bazeeza** |
+| **Message** | List the protectors of a drive, prove that its recovery password is backed up, suspend protection for a planned firmware change, and replace a recovery password that has been read out loud. |
+| **Receiver** | Help desk technicians with administrator rights on workstations, IT students. |
+| **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
+| **Code** | English, technical writing · `manage-bde`, PowerShell `BitLocker` module |
+| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
+
+---
+
+## Objective
+
+The [recovery procedure](README.md) works only if the key was backed up **before** the problem, and the best recovery is the one that never happens. This guide covers the work done while the PC still starts: check the backup, suspend protection before planned changes, and replace a key that is no longer secret. All commands need an **elevated** PowerShell (Run as administrator).
+
+Back to the main runbook: [19 BitLocker Recovery Procedure](README.md).
+
+## Prerequisites
+
+- [ ] Administrator rights on the PC, in an elevated PowerShell
+- [ ] Read access to the key location of the organization (Microsoft Entra ID, Intune or AD DS), to confirm each backup
+- [ ] For a key replacement: a ticket that says why the key is replaced
+
+---
+
+## What a key protector is
+
+The data on the drive is encrypted with one key. That key is itself locked by one or more **key protectors**: each protector is a different way to unlock the same drive.
+
+| Protector type (PowerShell name) | How it unlocks | Typical use |
+|---|---|---|
+| `Tpm` | The TPM releases the key at startup if the boot chain is unchanged | Default on business laptops and desktops |
+| `TpmPin` | The TPM plus a PIN typed at startup | Higher-security devices |
+| `RecoveryPassword` | The 48-digit numerical password typed on the recovery screen | The help desk way back in |
+| `ExternalKey` | A key file on a USB drive | Rare on managed PCs |
+
+A drive can have several `RecoveryPassword` protectors, each with its own **ID**. That ID is what the recovery screen shows, and what the help desk searches for.
+
+## List the protectors of a drive
+
+```powershell
+manage-bde -protectors -get C:
+```
+
+**Expected result:** one block per protector, with its type and its `ID` between braces.
+
+The same list in PowerShell, without printing the passwords themselves:
+
+```powershell
+(Get-BitLockerVolume -MountPoint C:).KeyProtector |
+    Select-Object KeyProtectorId, KeyProtectorType
+```
+
+> [!WARNING]
+> `manage-bde -protectors -get` and the `RecoveryPassword` property of `Get-BitLockerVolume` print the full 48-digit password on the screen. Do not run them while sharing the screen with the user, and never paste their output in a ticket: copy the **ID** only.
+
+## Check that the recovery password is backed up
+
+1. Note the ID of the `RecoveryPassword` protector from the previous step.
+2. Open the device in the key location of the organization ([where keys are stored](README.md#step-2--find-the-key-that-matches-the-id)) and look for a key with the **same ID**.
+3. If it is missing, back it up from the PC:
+
+```powershell
+$rp = (Get-BitLockerVolume -MountPoint C:).KeyProtector |
+    Where-Object KeyProtectorType -eq 'RecoveryPassword'
+
+# PCs joined to Microsoft Entra ID
+BackupToAAD-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $rp[0].KeyProtectorId
+
+# PCs joined to an Active Directory domain that back up keys to AD DS
+Backup-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $rp[0].KeyProtectorId
+```
+
+Run only the line that matches how the PC is joined. If the drive has several recovery passwords, repeat for each ID that is missing.
+
+**Expected result:** after a refresh, the key with that ID appears under the device in the admin center or on the **BitLocker Recovery** tab of the computer object.
+
+## Suspend before planned firmware work
+
+A firmware (BIOS / UEFI) update or a change of boot settings is exactly what makes the TPM refuse to release the key. Suspending protection leaves the drive **encrypted**, but stores the key in clear on the drive until protection resumes, so the TPM checks are skipped for the next restarts.
+
+```powershell
+Suspend-BitLocker -MountPoint C: -RebootCount 1
+```
+
+`-RebootCount` is the number of restarts after which protection resumes by itself, from 0 to 15; `0` means "until someone runs `Resume-BitLocker`". Use the smallest number the work needs: a firmware update that restarts twice needs `2`.
+
+After the work, check that protection is back:
+
+```powershell
+manage-bde -status C:
+# If it still says Protection Off after the planned restarts:
+Resume-BitLocker -MountPoint C:
+```
+
+**Expected result:** `Protection Status: Protection On`.
+
+> [!NOTE]
+> Firmware updates delivered by a device management tool or by the manufacturer's update utility often suspend BitLocker themselves. A manual firmware change in the setup screens, or a boot from a USB key, does not: those are the cases where this step is needed.
+
+## Replace a recovery password after use
+
+A recovery password read over the phone is known to at least two people. Replace it so that the old one no longer unlocks the drive. Some organizations do this automatically with a policy that rotates the recovery password after it has been used; check that first, and do this by hand only when it is not the case.
+
+The order matters: **add and back up the new password before removing the old one**, so the drive is never left without a backed-up way back in.
+
+```powershell
+# 1. Note the ID of the old recovery password
+$old = (Get-BitLockerVolume -MountPoint C:).KeyProtector |
+    Where-Object KeyProtectorType -eq 'RecoveryPassword'
+$old | Select-Object KeyProtectorId
+
+# 2. Add a new recovery password (Windows generates it)
+Add-BitLockerKeyProtector -MountPoint C: -RecoveryPasswordProtector
+
+# 3. Find the new one and back it up (use the line that matches the join type)
+$new = (Get-BitLockerVolume -MountPoint C:).KeyProtector |
+    Where-Object { $_.KeyProtectorType -eq 'RecoveryPassword' -and
+                   $old.KeyProtectorId -notcontains $_.KeyProtectorId }
+BackupToAAD-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $new.KeyProtectorId
+# Backup-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $new.KeyProtectorId
+```
+
+4. Confirm in the admin center that the **new** ID is listed under the device.
+5. Only then remove the old one, with the ID noted in step 1:
+
+```powershell
+Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1}'
+```
+
+**Expected result:** `manage-bde -protectors -get C:` lists a single `Numerical Password` with the new ID, and that ID is in the key location.
+
+---
+
+## Verification
+
+- [ ] Every `RecoveryPassword` ID of the drive is found in the key location of the organization
+- [ ] After planned work, `manage-bde -status C:` shows `Protection On`
+- [ ] After a replacement, the old ID is gone from the drive and the new ID is backed up
+- [ ] No ticket, chat or e-mail contains a 48-digit password
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| `BackupToAAD-BitLockerKeyProtector` fails | The PC is not joined to Microsoft Entra ID, or has no connection to it | Check the join state with `dsregcmd /status`; use the AD DS backup if the PC is domain-joined |
+| `Backup-BitLockerKeyProtector` fails | Key backup to AD DS is not allowed by policy, or no domain controller is reachable | Escalate to the team that manages the BitLocker policy; check the network with [runbook 04](../04-Network-Troubleshooting/README.md) |
+| Protection stays `Off` after the planned restarts | Suspended with `-RebootCount 0`, or more restarts were planned than happened | `Resume-BitLocker -MountPoint C:` |
+| The recovery screen appeared even though BitLocker was suspended | The restart count ran out before the firmware change, or the change was made at a later restart | Recover with the [main runbook](README.md), then suspend with a higher count next time |
+
+## Rollback
+
+- **Suspend:** `Resume-BitLocker -MountPoint C:` turns protection back on at once.
+- **Added recovery password:** remove it with `Remove-BitLockerKeyProtector` and its ID, as long as another backed-up recovery password remains.
+- **Removed recovery password:** cannot be undone. That is why it is removed last, after the new one is confirmed in the key location.
+
+---
+
+<sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
