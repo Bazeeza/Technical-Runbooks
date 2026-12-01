@@ -199,6 +199,7 @@ Actions already done          :
 - [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.md): how the access ports and the restricted trunk are configured in the first place
 - [16 DNS and DHCP Troubleshooting](../16-DNS-and-DHCP-Troubleshooting/README.md): a port in the wrong VLAN is a common cause of a wrong DHCP lease
 - [10 VoIP / SIP Phone Troubleshooting](../10-VoIP-SIP-Phone-Troubleshooting/README.md): the voice VLAN on the same access port
+- [20 Fiber Optic Basics](../20-Fiber-Optic-Basics/README.md): when the trunk is a fiber uplink that is down or flapping, before looking at VLANs
 
 ---
 
