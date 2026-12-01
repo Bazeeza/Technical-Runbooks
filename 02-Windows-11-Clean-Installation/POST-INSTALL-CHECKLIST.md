@@ -77,7 +77,7 @@ Get-CimInstance Win32_BIOS | Select-Object SerialNumber
 Get-NetFirewallProfile | Select-Object Name, Enabled   # all must be True
 ```
 
-- [ ] **BitLocker** enabled on the system drive, recovery key saved to AD / Entra ID (never only on the PC itself):
+- [ ] **BitLocker** enabled on the system drive, recovery key saved to AD / Entra ID (never only on the PC itself; [how to check the backup](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md#check-that-the-recovery-password-is-backed-up)):
 
 ```powershell
 manage-bde -status C:
