@@ -85,7 +85,7 @@ Use the location your organization uses. Search by device name, then compare the
 
 Viewing a key is recorded in the audit logs of Microsoft Entra ID. That is expected: it proves who read which key, and when.
 
-**Expected result:** a 48-digit key whose ID starts with the same characters as the ID on the screen.
+**Expected result:** a 48-digit key whose ID matches the ID on the screen. The screen may show only the first characters of the ID: they must be identical to the start of the key's ID.
 
 ## Step 3 — Give the key safely
 
@@ -154,11 +154,11 @@ A key that was read out loud is no longer secret. Some organizations replace it 
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| The key is refused | Key from another device or an older key: the ID does not match | Compare the key ID on the screen with the ID of the key, character by character |
+| The key is refused | Key from another device or an older key: the ID does not match | Compare the key ID on the screen with the start of the key's ID, character by character |
 | The recovery screen comes back at every start | The cause is still present: boot order, a USB device, a firmware setting | Step 6; remove the USB device or dock and restart; restore the firmware setting |
 | Recovery on many PCs on the same day | A firmware update was deployed without suspending BitLocker | Escalate to the team that deployed it; see [suspend before planned work](KEY-PROTECTORS-AND-BACKUP.md#suspend-before-planned-firmware-work) |
 | The keyboard does not work on the recovery screen | The pre-boot screen has no driver for that keyboard or dock | Use the laptop's built-in keyboard, or a wired USB keyboard; the function keys F1 to F10 also type digits |
-| `ProtectionStatus` is `Off` after the start | BitLocker was suspended (by a person or an update) and has not resumed yet | Check whether a restart count is pending; resume it with the companion guide |
+| `ProtectionStatus` is `Off` after the start | BitLocker was suspended (by a person or an update) and has not resumed yet | If protection is still off after the planned restarts, run `Resume-BitLocker -MountPoint C:` ([companion guide](KEY-PROTECTORS-AND-BACKUP.md#suspend-before-planned-firmware-work)) |
 
 ## Rollback
 
