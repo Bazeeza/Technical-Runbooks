@@ -133,7 +133,7 @@ BackupToAAD-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $new.KeyProtect
 ```
 
 4. Confirm in the admin center that the **new** ID is listed under the device.
-5. Only then remove the old one, with the ID noted in step 1:
+5. Only then remove the old ones: run the command once for **each** ID listed in step 1 (a drive can have more than one old recovery password):
 
 ```powershell
 Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1}'

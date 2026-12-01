@@ -139,7 +139,7 @@ BackupToAAD-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $new.KeyProtect
 Les commentaires signifient : 1. noter l'ID de l'ancien mot de passe de récupération ; 2. ajouter un nouveau mot de passe de récupération (Windows le génère) ; 3. trouver le nouveau et le sauvegarder (utiliser la ligne qui correspond au type de jonction). La dernière ligne, en commentaire, est la variante AD DS.
 
 4. Confirmer dans le centre d'administration que le **nouvel** ID figure sous l'appareil.
-5. Seulement alors, retirer l'ancien, avec l'ID noté à l'étape 1 :
+5. Seulement alors, retirer les anciens : lancer la commande une fois pour **chaque** ID listé à l'étape 1 (un disque peut avoir plus d'un ancien mot de passe de récupération) :
 
 ```powershell
 Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1}'
