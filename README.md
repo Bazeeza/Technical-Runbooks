@@ -89,6 +89,8 @@
 | | ↳ [Trunk negotiation and the native VLAN](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md) | Predict the DTP result, fix a native VLAN mismatch, configure a static trunk | Intermediate | 10–20 min |
 | 18 | [**Windows Event Viewer for Help Desk**](18-Windows-Event-Viewer-for-Help-Desk/README.md) | Go from the time of the symptom to the right event, filter with `Get-WinEvent`, attach only the useful events to the ticket | Beginner | 10–20 min |
 | | ↳ [Common event IDs for the help desk](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md) | Tell a planned restart from a crash, read application crashes, service, disk, network and sign-in events | Beginner–Intermediate | 5–15 min |
+| 19 | [**BitLocker Recovery Procedure**](19-BitLocker-Recovery/README.md) | Verify the caller, find the key that matches the key ID on the screen, give it safely, find the cause and replace the used key | Beginner–Intermediate | 10–20 min |
+| | ↳ [Key protectors, backup and rotation](19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md) | List the protectors of a drive, prove the key is backed up, suspend before firmware work, replace a recovery password | Intermediate | 10–15 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
