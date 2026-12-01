@@ -134,25 +134,33 @@ flowchart LR
     R18[18 Observateur d'événements] -.->|redémarrage, plantage, service| R01
     R18 -.->|source du verrouillage| R05
     R07 -.->|sert à exécuter| R18
+    R01 -.->|changement de firmware| R19[19 Récupération BitLocker]
+    R19 -.->|clé perdue, données seulement en sauvegarde| R13
+    R18 -.->|événements BitLocker| R19
+    R08 -->|liaisons montantes en fibre| R20[20 Notions de base sur la fibre]
+    R20 -->|liaison montante active| R17
+    R11 -->|ports voix| R21[21 Provisionnement des téléphones IP]
+    R16 -->|options de l'étendue voix| R21
+    R21 -.->|le téléphone cesse de fonctionner| R10
 
     classDef workstation fill:#070d1c,stroke:#3fe0a0,color:#3fe0a0
     classDef network fill:#070d1c,stroke:#2b9dff,color:#2b9dff
     classDef server fill:#070d1c,stroke:#ffb454,color:#ffb454
     classDef identity fill:#070d1c,stroke:#c792ea,color:#c792ea
     class R01,R02,R03,R06,R07,R18 workstation
-    class R04,R08,R09,R10,R11,R16,R17 network
+    class R04,R08,R09,R10,R11,R16,R17,R20,R21 network
     class R12,R13 server
-    class R05,R14,R15 identity
+    class R05,R14,R15,R19 identity
 ```
 
 | Couleur | Domaine | Runbooks |
 |---|---|---|
 | Vert `#3fe0a0` | Poste de travail et soutien aux utilisateurs | 01, 02, 03, 06, 07, 18 |
-| Bleu `#2b9dff` | Réseau, câblage et téléphonie | 04, 08, 09, 10, 11, 16, 17 |
+| Bleu `#2b9dff` | Réseau, câblage et téléphonie | 04, 08, 09, 10, 11, 16, 17, 20, 21 |
 | Orange `#ffb454` | Serveurs et protection des données | 12, 13 |
-| Violet `#c792ea` | Identité, courriel et sécurité | 05, 14, 15 |
+| Violet `#c792ea` | Identité, courriel et sécurité | 05, 14, 15, 19 |
 
-Un nouveau poste suit la chaîne de gauche à droite : réglages du firmware, système d'exploitation, applications, vérification du réseau, compte utilisateur. Les imprimantes viennent en dernier, souvent déployées par stratégie de groupe, et l'assistance à distance est la façon dont la plupart de ces procédures sont réalisées depuis le soutien TI. Le câblage et le Wi-Fi se trouvent sous le runbook réseau : quand l'étape 1 du runbook 04 ne trouve aucun lien, ce sont eux qu'on consulte ensuite. La configuration de base du commutateur définit les ports d'accès et les VLAN dont dépend chaque appareil filaire, y compris les téléphones IP du runbook 10. Côté serveurs, le runbook 12 durcit un serveur Linux avant qu'il n'héberge quoi que ce soit, et le runbook 13 garantit que chaque machine de la chaîne, poste ou serveur, a une sauvegarde qui a vraiment été restaurée. Côté utilisateurs, le runbook 15 couvre le compte Microsoft 365, la MFA et Outlook dont chaque nouveau poste a besoin, et le runbook 14 réutilise les mêmes centres d'administration quand un mot de passe a été volé par un courriel d'hameçonnage. Les runbooks 16 et 17 vont un niveau plus loin que le runbook 04 quand il s'arrête au DHCP, au DNS ou à la passerelle, et le runbook 18 est l'étape de collecte de preuves que tous les autres peuvent utiliser : les journaux d'événements disent quand et pourquoi un PC a redémarré, un programme a planté ou un compte a été verrouillé.
+Un nouveau poste suit la chaîne de gauche à droite : réglages du firmware, système d'exploitation, applications, vérification du réseau, compte utilisateur. Les imprimantes viennent en dernier, souvent déployées par stratégie de groupe, et l'assistance à distance est la façon dont la plupart de ces procédures sont réalisées depuis le soutien TI. Le câblage et le Wi-Fi se trouvent sous le runbook réseau : quand l'étape 1 du runbook 04 ne trouve aucun lien, ce sont eux qu'on consulte ensuite. La configuration de base du commutateur définit les ports d'accès et les VLAN dont dépend chaque appareil filaire, y compris les téléphones IP du runbook 10. Côté serveurs, le runbook 12 durcit un serveur Linux avant qu'il n'héberge quoi que ce soit, et le runbook 13 garantit que chaque machine de la chaîne, poste ou serveur, a une sauvegarde qui a vraiment été restaurée. Côté utilisateurs, le runbook 15 couvre le compte Microsoft 365, la MFA et Outlook dont chaque nouveau poste a besoin, et le runbook 14 réutilise les mêmes centres d'administration quand un mot de passe a été volé par un courriel d'hameçonnage. Les runbooks 16 et 17 vont un niveau plus loin que le runbook 04 quand il s'arrête au DHCP, au DNS ou à la passerelle, et le runbook 18 est l'étape de collecte de preuves que tous les autres peuvent utiliser : les journaux d'événements disent quand et pourquoi un PC a redémarré, un programme a planté ou un compte a été verrouillé. Le runbook 19 prend le relais quand un changement de firmware fait demander la clé BitLocker, le runbook 20 descend sous le câblage en cuivre jusqu'aux liaisons montantes en fibre, et le runbook 21 prépare un nouveau téléphone IP avant qu'il arrive au runbook 10.
 
 ---
 

@@ -134,25 +134,33 @@ flowchart LR
     R18[18 Event Viewer] -.->|restart, crash, service| R01
     R18 -.->|lockout source| R05
     R07 -.->|used to run| R18
+    R01 -.->|firmware change| R19[19 BitLocker recovery]
+    R19 -.->|key lost, data only in backup| R13
+    R18 -.->|BitLocker events| R19
+    R08 -->|fiber uplinks| R20[20 Fiber optic basics]
+    R20 -->|uplink up| R17
+    R11 -->|voice ports| R21[21 IP phone provisioning]
+    R16 -->|voice scope options| R21
+    R21 -.->|phone stops working| R10
 
     classDef workstation fill:#070d1c,stroke:#3fe0a0,color:#3fe0a0
     classDef network fill:#070d1c,stroke:#2b9dff,color:#2b9dff
     classDef server fill:#070d1c,stroke:#ffb454,color:#ffb454
     classDef identity fill:#070d1c,stroke:#c792ea,color:#c792ea
     class R01,R02,R03,R06,R07,R18 workstation
-    class R04,R08,R09,R10,R11,R16,R17 network
+    class R04,R08,R09,R10,R11,R16,R17,R20,R21 network
     class R12,R13 server
-    class R05,R14,R15 identity
+    class R05,R14,R15,R19 identity
 ```
 
 | Colour | Area | Runbooks |
 |---|---|---|
 | Green `#3fe0a0` | Workstation and user support | 01, 02, 03, 06, 07, 18 |
-| Blue `#2b9dff` | Network, cabling and telephony | 04, 08, 09, 10, 11, 16, 17 |
+| Blue `#2b9dff` | Network, cabling and telephony | 04, 08, 09, 10, 11, 16, 17, 20, 21 |
 | Orange `#ffb454` | Servers and data protection | 12, 13 |
-| Purple `#c792ea` | Identity, e-mail and security | 05, 14, 15 |
+| Purple `#c792ea` | Identity, e-mail and security | 05, 14, 15, 19 |
 
-A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail. Runbooks 16 and 17 go one level deeper than runbook 04 when it stops at DHCP, DNS or the gateway, and runbook 18 is the evidence step that any of the others can call on: the event logs say when and why a PC restarted, a program crashed or an account was locked.
+A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail. Runbooks 16 and 17 go one level deeper than runbook 04 when it stops at DHCP, DNS or the gateway, and runbook 18 is the evidence step that any of the others can call on: the event logs say when and why a PC restarted, a program crashed or an account was locked. Runbook 19 takes over when a firmware change makes the PC ask for its BitLocker key, runbook 20 goes below the copper cabling to the fiber uplinks, and runbook 21 prepares a new IP phone before it ever reaches runbook 10.
 
 ---
 
