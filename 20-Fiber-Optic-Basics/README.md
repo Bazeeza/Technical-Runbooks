@@ -76,7 +76,7 @@ The switch port does not talk to fiber directly: an optical **transceiver** (SFP
 
 | Standard | Fiber | Wavelength | Reach (per IEEE 802.3, typical cabling) |
 |---|---|---|---|
-| 1000BASE-SX | Multimode | 850 nm | Up to 550 m on 50 µm fiber |
+| 1000BASE-SX | Multimode | 850 nm | Up to 550 m on 50 µm fiber of 500 MHz·km (such as OM2) |
 | 1000BASE-LX | Single-mode | 1310 nm | Up to 5 km (10 km with many vendors' optics) |
 | 10GBASE-SR | Multimode | 850 nm | 300 m on OM3, 400 m on OM4 |
 | 10GBASE-LR | Single-mode | 1310 nm | 10 km |

@@ -128,7 +128,7 @@ The transceiver readings are less precise than a calibrated power meter. Use the
 | Result | Meaning | Next step |
 |---|---|---|
 | Loss below the budget, link up and stable | The link is good | Record the values for the next comparison |
-| Loss below the budget, link down | Not a loss problem | Polarity, transceiver type or port configuration ([runbook 20](README.md#step-4--check-polarity)) |
+| Loss below the budget, link down | Not a loss problem | Polarity ([step 4](README.md#step-4--check-polarity)), transceiver type ([step 1](README.md#step-1--identify-both-ends)) or port configuration |
 | Loss above the budget on one fiber only | One connector, splice or cord on that fiber | Inspect and clean that path again; then an OTDR to locate it |
 | Loss above the budget on both fibers | Dirty or damaged connections on the shared path, or a damaged cable | Clean every connection; then an OTDR |
 | Loss much higher at 1550 nm than at 1310 nm on single-mode | Tight bends: longer wavelengths leak more at bends | Check the cable path in the racks and trays |
