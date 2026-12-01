@@ -162,6 +162,11 @@ Label both ends with the same identifier. For patch panels and wall jacks, follo
 
 A bad RJ45 termination cannot be repaired: cut the plug off just behind it and terminate again. Keep a little slack at both ends of installed cables for this.
 
+## Related work
+
+- [Cable testing and wire map faults](CABLE-TESTING.md) and [patch panels and labeling](PATCH-PANEL-AND-LABELING.md): the companion guides of this runbook
+- [20 Fiber Optic Basics](../20-Fiber-Optic-Basics/README.md): the fiber uplinks between switches, racks and buildings, with their own connectors, tests and cleaning
+
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
