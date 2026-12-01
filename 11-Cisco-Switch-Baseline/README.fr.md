@@ -207,6 +207,8 @@ copy running-config startup-config
 
 - [Aide-mémoire des commandes réseau](../04-Network-Troubleshooting/COMMAND-CHEATSHEET.fr.md) : les commandes Cisco `show` à côté de leurs équivalents Windows et Linux.
 - [17 Dépannage des VLAN et des liaisons trunk](../17-VLAN-and-Trunk-Troubleshooting/README.fr.md) : quand un VLAN de cette configuration de base cesse de fonctionner, le suivre du port d'accès jusqu'à la passerelle ; son [guide des liaisons trunk](../17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) explique pourquoi la liaison montante est une liaison trunk statique sans négociation.
+- [21 Liste de contrôle pour le provisionnement d'un téléphone IP](../21-IP-Phone-Provisioning/README.fr.md) : ce dont un téléphone IP a besoin de ces ports utilisateurs (VLAN voix, PoE, sécurité des ports) à son premier démarrage.
+- [20 Notions de base sur la fibre optique](../20-Fiber-Optic-Basics/README.fr.md) : quand la liaison trunk montante passe par la fibre, comment lire sa puissance optique et nettoyer ses connecteurs.
 - [**Projets-Runbooks**](https://github.com/Bazeeza/Projets-Runbooks) : notes de laboratoire en français des cours de réseautique (VLAN, ACL, NAT, OSPF, router on a stick).
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
