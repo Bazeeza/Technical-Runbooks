@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Des procédures TI pas à pas, écrites pour être suivies sous pression et reproduites par n'importe quel technicien.</b><br>
-  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance · DNS et DHCP · VLAN et liaisons trunk · Journaux d'événements
+  Soutien TI · Postes de travail · Réseau · Câblage · Wi-Fi · VoIP · Commutation Cisco · Serveurs Linux · Sauvegarde · Active Directory · Microsoft 365 · Réponse à l'hameçonnage · Impression · Assistance à distance · DNS et DHCP · VLAN et liaisons trunk · Journaux d'événements · BitLocker · Fibre optique · Provisionnement des téléphones IP
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-18-3fe0a0?style=flat-square" alt="18 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-21-3fe0a0?style=flat-square" alt="21 runbooks"/>
   <img src="https://img.shields.io/badge/Langues-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="Anglais et français"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -24,9 +24,9 @@
 | Élément | Contenu |
 |---|---|
 | Objectif | Donner à tout technicien des procédures TI pas à pas, qu'on peut suivre sous pression et qui donnent le même résultat à chaque fois |
-| Technologies | Windows 11, Windows Server et Active Directory, PowerShell, Microsoft 365 et Exchange Online, Cisco IOS, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
+| Technologies | Windows 11, Windows Server et Active Directory, PowerShell, BitLocker avec Microsoft Entra ID et Intune, Microsoft 365 et Exchange Online, Cisco IOS, fibre optique et modules SFP, options DHCP pour téléphones IP, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Niveau | Débutant à intermédiaire (indiqué pour chaque runbook dans l'[index](#runbooks)) |
-| Contenu | 18 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
+| Contenu | 21 runbooks avec des guides complémentaires, des scripts PowerShell et des fichiers de configuration, un [modèle](TEMPLATE.fr.md) de runbook, un [guide de style](docs/STYLE.fr.md) et des vérifications automatiques de qualité |
 | Statut | Maintenu : version 1.0.0 publiée le 2026-11-02, changements suivants dans le [journal des modifications](CHANGELOG.fr.md) |
 | Lire en premier | [04 Dépannage réseau](04-Network-Troubleshooting/README.fr.md), le runbook auquel la plupart des autres se rattachent |
 
@@ -210,6 +210,9 @@ Technical-Runbooks/
 ├── 16-DNS-and-DHCP-Troubleshooting/         bail et client DNS, étendues DHCP et relais, enregistrements DNS
 ├── 17-VLAN-and-Trunk-Troubleshooting/       du port d'accès à la passerelle, négociation trunk, VLAN natif
 ├── 18-Windows-Event-Viewer-for-Help-Desk/   filtrage avec Get-WinEvent, ID d'événements courants
+├── 19-BitLocker-Recovery/                   clé de récupération par ID de clé, protecteurs, sauvegarde et remplacement
+├── 20-Fiber-Optic-Basics/                   types de fibres et de connecteurs, nettoyage, polarité, bilan de perte
+├── 21-IP-Phone-Provisioning/                démarrage du téléphone, liste de provisionnement, options DHCP
 ├── archive/                                 anciennes notes d'étude tirées de sources externes, créditées
 ├── docs/                                    guide de style de la documentation (anglais et français)
 ├── scripts/                                 Test-ReadmePair.ps1 et ses tests Pester (tests/)
@@ -223,7 +226,7 @@ Technical-Runbooks/
 └── README.fr.md                             version française (ce fichier)
 ```
 
-Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 18 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
+Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 21 runbooks et leurs guides complémentaires, ainsi que `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` et `archive/README.fr.md`.
 
 | Dossier | README |
 |---|---|
@@ -245,6 +248,9 @@ Chaque fichier `.md` traduit a sa jumelle `.fr.md` dans le même dossier : les 1
 | `16-DNS-and-DHCP-Troubleshooting/` | [README.fr.md](16-DNS-and-DHCP-Troubleshooting/README.fr.md) |
 | `17-VLAN-and-Trunk-Troubleshooting/` | [README.fr.md](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) |
 | `18-Windows-Event-Viewer-for-Help-Desk/` | [README.fr.md](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) |
+| `19-BitLocker-Recovery/` | [README.fr.md](19-BitLocker-Recovery/README.fr.md) |
+| `20-Fiber-Optic-Basics/` | [README.fr.md](20-Fiber-Optic-Basics/README.fr.md) |
+| `21-IP-Phone-Provisioning/` | [README.fr.md](21-IP-Phone-Provisioning/README.fr.md) |
 | `archive/` | [README.fr.md](archive/README.fr.md) |
 
 ---
