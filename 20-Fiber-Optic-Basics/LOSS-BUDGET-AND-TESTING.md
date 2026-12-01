@@ -1,0 +1,158 @@
+# Loss Budget and Testing
+
+[![Français](https://img.shields.io/badge/Langue-Français-3fe0a0?style=for-the-badge)](LOSS-BUDGET-AND-TESTING.fr.md)
+[![English](https://img.shields.io/badge/Language-English-2b9dff?style=for-the-badge)](LOSS-BUDGET-AND-TESTING.md)
+
+![Level](https://img.shields.io/badge/Level-Intermediate-ffb454?style=flat-square)
+![Time](https://img.shields.io/badge/Time-15%E2%80%9330%20min-2b9dff?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Fiber%20%7C%20Cisco%20IOS%20XE-1BA0D7?style=flat-square)
+![Reviewed](https://img.shields.io/badge/Last%20reviewed-2026--12-555?style=flat-square)
+
+| Element | Content |
+|---|---|
+| **Referent** | How much light a fiber link may lose, and how to measure what it really loses. |
+| **Sender** | **bazeeza** |
+| **Message** | Calculate the loss budget of a link from its length, connections and splices, check it against the transceivers, measure the loss with a light source and power meter, and use the switch's optical readings as a quick estimate. |
+| **Receiver** | Field and network technicians, telecommunication students. |
+| **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
+| **Code** | English, technical writing · Cisco IOS XE `show` commands · light source and power meter |
+| **Reference** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+
+---
+
+## Objective
+
+"Is this link good?" has a numeric answer. Every fiber, connection and splice loses a little light, and the sum must stay below what the cabling standard allows and what the transceivers can tolerate. This guide shows how to calculate that number before testing, so that a measurement can be read as **pass** or **fail** instead of "looks OK".
+
+Back to the main runbook: [20 Fiber Optic Basics](README.md).
+
+## Prerequisites
+
+- [ ] The link length, and the number of connections and splices on the path (from the cabling records or the labels)
+- [ ] The fiber type (OM3, OM4, OS2...) and the operating wavelength of the transceivers
+- [ ] The data sheet of the transceivers, for their power budget
+- [ ] For a measurement: a light source and a power meter for that wavelength, test reference cords of the same fiber type, inspection and cleaning tools
+
+---
+
+## Calculate a loss budget
+
+The loss budget of a link is the sum of the losses of its parts:
+
+```text
+Loss budget (dB) = fiber length (km) x fiber attenuation (dB/km)
+                 + number of connections x loss per connection (dB)
+                 + number of splices x loss per splice (dB)
+```
+
+A **connection** is one mated pair of connectors (a patch cord plugged into a panel port). Use the maximum values of the cabling standard, so that a link built to the standard always passes. The values below are the TIA-568 maximums, as listed by the Fiber Optic Association:
+
+| Component | Maximum loss |
+|---|---|
+| Multimode fiber at 850 nm | 3.5 dB/km |
+| Multimode fiber at 1300 nm | 1.5 dB/km |
+| Single-mode fiber, inside plant, at 1310 and 1550 nm | 1.0 dB/km |
+| Single-mode fiber, outside plant, at 1310 and 1550 nm | 0.5 dB/km |
+| Connection (mated connector pair) | 0.75 dB |
+| Splice | 0.3 dB |
+
+### Example 1: multimode link inside a building
+
+A 150 m OM4 link from a patch panel in one telecommunications room to a patch panel in another, tested panel to panel at 850 nm, with one connection at each end and no splice:
+
+```text
+Fiber        : 0.150 km x 3.5 dB/km = 0.53 dB
+Connections  : 2 x 0.75 dB          = 1.50 dB
+Splices      : 0                    = 0.00 dB
+Loss budget                         = 2.03 dB
+```
+
+### Example 2: single-mode link between two buildings
+
+A 2 km outside plant single-mode link at 1310 nm, with one connection at each end and two splices where the outdoor cable meets the indoor cable:
+
+```text
+Fiber        : 2.0 km x 0.5 dB/km   = 1.00 dB
+Connections  : 2 x 0.75 dB          = 1.50 dB
+Splices      : 2 x 0.3 dB           = 0.60 dB
+Loss budget                         = 3.10 dB
+```
+
+These are calculations, not measurements: the real loss of a well-built link is usually lower, because typical connector and splice losses are well under the maximums.
+
+> [!NOTE]
+> Connectors dominate short links. In example 1, the two connections are three quarters of the budget: that is why a dirty connector, which can add several dB, is enough to take a short link down while the fiber itself is fine.
+
+## Compare with the transceivers
+
+The transceivers have their own limit: the **power budget**, the difference between the weakest light the transmitter may send and the weakest light the receiver can still read. It comes from the data sheet:
+
+```text
+Power budget (dB) = minimum Tx power (dBm) - receiver sensitivity (dBm)
+```
+
+The link works when the loss of the link is **lower** than the power budget, with some margin left for ageing and future repairs. A link that is inside the cabling loss budget but uses transceivers with a smaller power budget is still a problem: check both numbers.
+
+On short single-mode links, also check the data sheet for a **maximum** receive power: a long-reach transceiver can overload the receiver at the other end of a very short fiber.
+
+## Measure the loss with a light source and power meter
+
+This is the reference test for a fiber link, used to accept new cabling and to prove a fault.
+
+1. **Inspect and clean** the test reference cords and every connector to be tested ([step 3 of the runbook](README.md#step-3--inspect-and-clean-every-connector)).
+2. **Set the reference:** connect the light source to the power meter with the reference cords, and set the meter to 0 dB (or note the reading) at the wavelength to test. The way the reference is set (with one, two or three reference cords) decides which connections are included in the result: use the method required by the cabling standard or the contractor, and **write it down** with the result.
+3. **Connect the link** between the reference cords, without unplugging the cord from the source.
+4. **Read the loss** in dB at each operating wavelength: 850 and 1300 nm on multimode, 1310 and 1550 nm on single-mode.
+5. **Compare** with the loss budget: lower is a pass, higher is a fail.
+
+**Expected result:** a loss per fiber and per wavelength, all below the budget, recorded with the date, the equipment and the reference method.
+
+## Estimate the loss from the switch
+
+When both ends have transceivers with digital optical monitoring, the switches give a quick estimate without unplugging anything:
+
+```text
+show interfaces TenGigabitEthernet1/1/1 transceiver detail
+```
+
+```text
+Estimated loss (dB) = Tx power at the far end (dBm) - Rx power at the near end (dBm)
+```
+
+Do it in both directions, one fiber at a time: switch A Tx to switch B Rx, then switch B Tx to switch A Rx. Two different losses on the two fibers of one link point to the fiber or connector with the problem.
+
+The transceiver readings are less precise than a calibrated power meter. Use them to decide where to look and to compare before and after cleaning, not to certify a link.
+
+## Read the result
+
+| Result | Meaning | Next step |
+|---|---|---|
+| Loss below the budget, link up and stable | The link is good | Record the values for the next comparison |
+| Loss below the budget, link down | Not a loss problem | Polarity, transceiver type or port configuration ([runbook 20](README.md#step-4--check-polarity)) |
+| Loss above the budget on one fiber only | One connector, splice or cord on that fiber | Inspect and clean that path again; then an OTDR to locate it |
+| Loss above the budget on both fibers | Dirty or damaged connections on the shared path, or a damaged cable | Clean every connection; then an OTDR |
+| Loss much higher at 1550 nm than at 1310 nm on single-mode | Tight bends: longer wavelengths leak more at bends | Check the cable path in the racks and trays |
+
+---
+
+## Verification
+
+- [ ] The loss budget of the link is written in the ticket or the cabling record, with the values used
+- [ ] The measured loss (or the estimate from the switch) is compared with it, per fiber and per wavelength
+- [ ] The reference method and the test equipment are recorded with any meter measurement
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| The meter shows a gain (negative loss) | The reference was set with dirty cords, or the cord was unplugged from the source after the reference | Clean the cords, set the reference again without disconnecting the source |
+| Results change each time the link is reconnected | A dirty or worn connector, often a test cord | Inspect and clean; replace worn test cords |
+| No transceiver readings on the switch | The transceiver or the platform does not support monitoring | Use a light source and power meter |
+
+## Rollback
+
+Calculations and measurements change nothing on the link. Unplugging a link to test it cuts the traffic it carries: do it in a change window and reconnect with clean connectors.
+
+---
+
+<sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
