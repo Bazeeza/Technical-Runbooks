@@ -123,10 +123,10 @@ show ip dhcp binding
 
 ```powershell
 Get-DhcpServerv4Lease -ComputerName dhcp01 -ScopeId 192.168.20.0 |
-    Where-Object ClientId -eq '00-11-22-33-44-55'
+    Where-Object ClientId -eq '00-00-5e-00-53-01'
 ```
 
-Replace `00-11-22-33-44-55` with the phone's MAC address, with dashes.
+Replace `00-00-5e-00-53-01` (a documentation MAC address) with the phone's MAC address, with dashes. If nothing is found, the phone may send a client ID that is not its MAC address: look up the lease by the IP address shown on the phone instead (`Get-DhcpServerv4Lease -ComputerName dhcp01 -IPAddress 192.168.20.51`).
 
 3. A phone that received the option but still fails to provision is now a server or file problem: the provisioning server must answer from the voice VLAN, and hold a file for that MAC address ([runbook 21, step 1](README.md#step-1--prepare-the-pbx-account-and-the-provisioning-file)).
 

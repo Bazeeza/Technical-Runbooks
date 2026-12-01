@@ -15,7 +15,7 @@
 | **Message** | Prepare everything the phone will ask for before plugging it in, follow its boot sequence step by step, and hand over a phone that registers, calls in both directions and is recorded. |
 | **Receiver** | Field and help desk technicians who deploy IP phones, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
-| **Code** | English, technical writing · Cisco IOS `show` commands, DHCP options, Asterisk CLI · examples use a generic SIP PBX and documentation addresses |
+| **Code** | English, technical writing · Cisco IOS `show` commands, DHCP options, Asterisk CLI · examples use a generic SIP PBX and private example addresses |
 | **Reference** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
 
 ---
@@ -85,7 +85,7 @@ Replace `GigabitEthernet1/0/7` with the port of the jack.
 | `switchport voice vlan` | The voice VLAN (20 in the examples) | Tells the phone which VLAN to tag its voice frames with |
 | `spanning-tree portfast` | Present | The port forwards at once, so the phone does not time out during its first DHCP request |
 | Port security | Allows at least the phone and a PC | The [baseline](../11-Cisco-Switch-Baseline/README.md) allows 3 addresses per user port for that reason |
-| PoE | `power inline` not set to `never`; the switch has budget left in `show power inline` | A phone with a colour screen or an expansion module may need PoE+ ([power table](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.md#power-over-ethernet)) |
+| PoE | No `power inline never` line on the port; the switch has budget left in `show power inline` | A phone with a colour screen or an expansion module may need PoE+ ([power table](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.md#power-over-ethernet)) |
 | CDP or LLDP | CDP on for Cisco phones; `lldp run` for phones that use LLDP-MED | Without it, the phone does not learn the voice VLAN and boots in the data VLAN |
 
 **Expected result:** the port configuration matches the [Cisco switch baseline](../11-Cisco-Switch-Baseline/README.md) user ports, and the switch has power budget for one more phone.
