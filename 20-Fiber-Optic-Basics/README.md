@@ -130,7 +130,7 @@ show interfaces TenGigabitEthernet1/1/1 transceiver detail
 | Rx with a `-` or `--` flag, Tx normal at the other end | Light arrives too weak: dirty connector, bad patch cord, tight bend or long link | Step 3 |
 | Rx at the lowest possible value (often around -40 dBm) on one or both ends | No light arrives at all: fibers swapped, wrong patch panel port, broken fiber, or the far transceiver is off | Step 3, then step 4 |
 | Rx high alarm (`++`) on a short single-mode link | Too much light: a long-reach transceiver on a very short fiber | Use the right transceiver, or an attenuator as specified by the transceiver's data sheet |
-| `Transceiver monitoring is disabled` or no DOM data | The transceiver or platform does not report DOM | Use a power meter (step 5) |
+| `Transceiver monitoring is disabled` or no DOM data | Monitoring is turned off in the switch configuration, or the transceiver or platform does not report DOM | Check the transceiver monitoring settings of the switch first; if the transceiver has no DOM, use a power meter (step 5) |
 
 > [!NOTE]
 > dBm is a power level on a logarithmic scale: 0 dBm is 1 mW, -3 dBm is half of that, -10 dBm is one tenth. A difference of 3 dB between two readings means half the light was lost. The companion guide explains how to compare readings with a [loss budget](LOSS-BUDGET-AND-TESTING.md#calculate-a-loss-budget).
