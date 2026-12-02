@@ -219,7 +219,7 @@ Registered (pjsip show contacts)      : yes / no
 Internal calls / external calls       : works / fails
 Incoming / outgoing                   : works / fails
 SIP response code or screen message   :
-Audio: none / one-way (which side) / poor
+Audio                                 : none / one-way (which side) / poor
 Time of a failed call                 :
 Other users affected                  : yes / no
 Recent change (router, move, phone)   :

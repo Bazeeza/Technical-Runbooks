@@ -224,7 +224,7 @@ Pour tout enregistrer pour le billet en une seule étape :
 ## Informations à fournir lors d'une escalade
 
 ```text
-Emplacement de l'utilisateur (bâtiment / étage / pièce) :
+Emplacement de l'utilisateur (bâtiment / étage / pièce)  :
 SSID et bande (2,4 / 5 / 6 GHz)                          :
 Canal et BSSID du point d'accès                          :
 Rssi (dBm) au poste / près du point d'accès              :
