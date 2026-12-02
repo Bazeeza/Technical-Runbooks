@@ -33,10 +33,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - 19 BitLocker Recovery Procedure, in English and French: caller verification, the key ID on the recovery screen, key locations in Microsoft Entra ID, Intune and AD DS, safe hand-over, common triggers and the BitLocker events; a guide to key protectors, key backup, `Suspend-BitLocker -RebootCount` and replacing a used recovery password.
 - 20 Fiber Optic Basics, in English and French: eye safety, fiber, connector and transceiver types, optical power read from `show interfaces transceiver detail`, inspect-clean-inspect, duplex polarity and test tools; a guide to loss budgets with two worked examples, power meter measurements and estimates from the switch.
 - 21 IP Phone Provisioning Checklist, in English and French: the boot sequence of a phone, PBX account and provisioning file, switch port with voice VLAN and PoE, voice DHCP scope, first boot, registration and call tests, inventory record; a guide to DHCP options 66, 150 and 42 on Windows DHCP and Cisco IOS.
+- 22 New Employee Workstation Onboarding, in English and French: the approved request, accounts and license with a usage location, access through role groups, workstation and desk preparation, a first-day session where the user changes the password and registers MFA (with a Temporary Access Pass when the organization uses one), and the follow-up; a guide to the request fields, role groups and the onboarding record that the departure uses as its checklist.
 - README index, connection diagram, structure and error report form list runbooks 16 to 21.
+- README index, connection diagram, structure and error report form list runbook 22.
 
 ### Changed
 
+- Markdown workflow: `Test-ReadmePair.ps1` runs with `-RequireTwin`, so a new document without its French version fails the check.
 - README: levels and area colours are plain text (the colour table gives the hex code used by the diagram) instead of emoji, which screen readers announce one by one and which render differently on each platform.
 
 ## [1.0.0] - 2026-11-02
