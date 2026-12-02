@@ -33,7 +33,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 - 19 Procédure de récupération BitLocker, en anglais et en français : vérification de l'appelant, ID de clé affiché sur l'écran de récupération, emplacements des clés dans Microsoft Entra ID, Intune et AD DS, transmission sécuritaire, déclencheurs courants et événements BitLocker ; un guide des protecteurs de clé, de la sauvegarde des clés, de `Suspend-BitLocker -RebootCount` et du remplacement d'un mot de passe de récupération utilisé.
 - 20 Notions de base sur la fibre optique, en anglais et en français : sécurité oculaire, types de fibres, de connecteurs et de modules optiques, puissance optique lue avec `show interfaces transceiver detail`, inspecter-nettoyer-inspecter, polarité des liens duplex et outils de test ; un guide des bilans de perte avec deux exemples calculés, des mesures au photomètre et des estimations à partir du commutateur.
 - 21 Liste de contrôle pour le provisionnement d'un téléphone IP, en anglais et en français : séquence de démarrage d'un téléphone, compte dans le PBX et fichier de provisionnement, port du commutateur avec VLAN voix et PoE, étendue DHCP voix, premier démarrage, tests d'enregistrement et d'appels, fiche d'inventaire ; un guide des options DHCP 66, 150 et 42 sur un serveur DHCP Windows et sur Cisco IOS.
-- L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent les runbooks 16 à 18.
+- L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent les runbooks 16 à 21.
 
 ### Modifié
 
