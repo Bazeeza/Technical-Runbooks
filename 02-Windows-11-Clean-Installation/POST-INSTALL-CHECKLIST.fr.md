@@ -94,6 +94,8 @@ manage-bde -status C:
 
 ## 5. Applications et configuration de l'utilisateur
 
+Pour un PC préparé pour un nouvel employé, les éléments de cette section qui concernent l'utilisateur (boîte aux lettres, MFA, imprimantes) se font avec lui pendant la séance du premier jour du [runbook 22](../22-New-Employee-Workstation-Onboarding/README.fr.md#étape-6--mener-la-séance-du-premier-jour).
+
 - [ ] Installer les applications standard : voir le [runbook 03 — Déploiement de logiciels](../03-Software-Deployment/README.fr.md).
 - [ ] Imprimantes, lecteurs réseau et VPN selon le service de l'utilisateur (imprimantes déployées par stratégie de groupe : voir le [runbook 06](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.fr.md)).
 - [ ] Outlook ouvre la boîte aux lettres de l'utilisateur et la MFA est enregistrée : voir le [runbook 15 — Notions de base de Microsoft 365 et d'Outlook](../15-Microsoft-365-Outlook-Basics/README.fr.md).
