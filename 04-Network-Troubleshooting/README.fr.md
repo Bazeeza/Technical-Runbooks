@@ -226,17 +226,15 @@ Les commentaires indiquent le résultat attendu ; `one or more addresses` signif
 ## Informations à fournir lors d'une escalade
 
 ```text
-User / PC / location       :
-Wired, Wi-Fi or VPN         :
-Link speed / Wi-Fi Rssi     : e.g. "1 Gbps" or "-72 dBm on 5 GHz"
-Scope                       : this PC only / several users / whole site
-Last successful step        : e.g. "Ping gateway OK, ping 1.1.1.1 fails"
-ipconfig /all output        : (attached)
-tracert output              : (attached)
-Actions already done        :
+Utilisateur / PC / emplacement   :
+Filaire, Wi-Fi ou RPV            :
+Vitesse du lien / Rssi Wi-Fi     : p. ex. « 1 Gbps » ou « -72 dBm sur 5 GHz »
+Portée                           : ce PC seulement / plusieurs utilisateurs / tout le site
+Dernière étape réussie           : p. ex. « ping de la passerelle OK, ping 1.1.1.1 échoue »
+Sortie de ipconfig /all          : (en pièce jointe)
+Sortie de tracert                : (en pièce jointe)
+Actions déjà faites              :
 ```
-
-Les champs signifient, dans l'ordre : utilisateur / PC / emplacement ; filaire, Wi-Fi ou RPV ; vitesse du lien / signal Wi-Fi ; portée (ce PC seulement / plusieurs utilisateurs / tout le site) ; dernière étape réussie ; sortie de `ipconfig /all` (en pièce jointe) ; sortie de `tracert` (en pièce jointe) ; actions déjà faites.
 
 Plutôt que des captures d'écran, la commande `Export-HelpdeskReport` du [Helpdesk Toolkit](https://github.com/Bazeeza/helpdesk-toolkit) écrit les six étapes, le diagnostic et la configuration de la carte dans un seul fichier HTML à joindre au billet (vérifications en lecture seule, aucun script dans le fichier) :
 
