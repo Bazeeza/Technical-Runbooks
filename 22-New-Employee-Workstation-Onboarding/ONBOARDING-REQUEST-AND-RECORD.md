@@ -35,7 +35,7 @@ The request is written by HR or the manager and approved before any account is c
 | Title and department | Accountant, Finance | Title shown in the address book; the department chooses the role groups |
 | Manager | Sam Lee | Approves the request and the access, receives the account information |
 | Work location | Head office, floor 3, desk 3-14 | Organizational unit, printers, network jack and phone |
-| Employment type and end date | Contract until 2027-06-30 | An account with an end date can be set to expire (`-AccountExpirationDate`) |
+| Employment type and end date | Contract until 2027-06-30 | An account with an end date can be set to expire (`-AccountExpirationDate`). The account expires at the start of the date given, so give the day after the last working day |
 | Equipment | Laptop, dock, two screens, headset, desk phone | Prepared and tested before the first day |
 | Role or access needed | Finance team: accounting application, Finance shared folder, `finance@` shared mailbox | Turned into role groups, never copied from a colleague |
 | License | The license type the role uses | Assigned in advance, so the mailbox is ready |
@@ -54,6 +54,9 @@ A role group gathers every access one job needs. The user is added to one or two
 | `GRP-Finance-Mailbox` | Full Access and Send As on the `finance@` shared mailbox | Finance employees who answer that mailbox |
 | `GRP-Reception` | Reception shared folder, `info@` shared mailbox, lobby printer | Reception employees |
 | `GRP-AllStaff` | Company intranet, common printers | Every employee |
+
+> [!NOTE]
+> A group that receives shared mailbox permissions in Exchange Online must be a mail-enabled security group. Full Access given to a group does not add the mailbox to Outlook by itself (no auto-mapping): each member adds it once, as in [shared mailboxes and permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-1--grant-full-access).
 
 ```powershell
 # Give the access of the role
@@ -105,7 +108,7 @@ Every line of the record is something the departure has to undo:
 | Account | Disabled first, deleted after the retention period | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
 | Role groups | Exported to CSV, then removed | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
 | Shared mailboxes | Permissions removed the same day | [Shared mailboxes, step 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-4--remove-access-when-it-is-no-longer-needed) |
-| License | Removed once the mailbox is handled, so it is free for the next employee | Microsoft 365 admin center › **Licenses and apps** |
+| License | Removed once the mailbox is handled (converted to a shared mailbox or kept as the retention rules say), so it is free for the next employee. A mailbox without a license is deleted after a grace period | Microsoft 365 admin center › **Licenses and apps** |
 | Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled | [Runbook 02](../02-Windows-11-Clean-Installation/README.md) |
 | Desk phone and extension | Extension disabled or reassigned by the telephony team, phone reset | [Runbook 21, rollback](../21-IP-Phone-Provisioning/README.md#rollback) |
 

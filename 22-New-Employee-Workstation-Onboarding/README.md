@@ -12,7 +12,7 @@
 |---|---|
 | **Referent** | Getting a new employee ready to work on their first day: the approved request, the accounts, the license, the access groups, the workstation, the desk and the first sign-in with the user. |
 | **Sender** | **bazeeza** |
-| **Message** | Start only from an approved request, prepare everything before the first day, give access through role groups, register MFA with the user in person, and record what was handed over so the departure can undo it. |
+| **Message** | Start only from an approved request, prepare everything before the first day, give access through role groups, register MFA together with the user, and record what was handed over so the departure can undo it. |
 | **Receiver** | Help desk and field technicians who prepare new employees, IT students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Windows PowerShell 5.1, ActiveDirectory module, Microsoft Graph PowerShell · examples use `contoso.com` and fictional users |
@@ -85,7 +85,7 @@ Connect-MgGraph -Scopes 'User.ReadWrite.All', 'Organization.Read.All'
 Update-MgUser -UserId 'jdoe@contoso.com' -UsageLocation 'CA'
 
 # Licenses the organization owns: compare ConsumedUnits with the purchased units before assigning
-Get-MgSubscribedSku | Select-Object SkuPartNumber, SkuId, ConsumedUnits, @{ Name = 'Purchased'; Expression = { $_.PrepaidUnits.Enabled } }
+Get-MgSubscribedSku -All | Select-Object SkuPartNumber, SkuId, ConsumedUnits, @{ Name = 'Purchased'; Expression = { $_.PrepaidUnits.Enabled } }
 
 # Replace SPE_E3 (Microsoft 365 E3) with the SkuPartNumber the request asks for
 $sku = Get-MgSubscribedSku -All | Where-Object SkuPartNumber -eq 'SPE_E3'
@@ -108,7 +108,7 @@ Then check the license and the mailbox with [runbook 15, step 1](../15-Microsoft
 Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 ```
 
-**Expected result:** the group list matches the role in the request, and nothing else.
+**Expected result:** the group list matches the role in the request, plus `Domain Users` that every account has, and nothing else.
 
 ## Step 4 — Prepare the workstation
 
@@ -138,11 +138,11 @@ In every case, before the PC leaves the bench:
 
 ## Step 6 — Run the first-day session
 
-Plan 20 to 30 minutes with the user, in person or by phone with [remote support](../07-Remote-Support/README.md).
+Plan 20 to 30 minutes with the user, in person when possible. For an employee who works remotely, run it by phone with [remote support](../07-Remote-Support/README.md), after the identity check the organization's procedure gives for remote staff.
 
 1. **Check the identity** as the organization's procedure says (in person with the manager, or a photo ID), **before** giving any password. Write in the ticket how identity was checked.
 2. **First sign-in.** Give the temporary password orally or in a sealed envelope, never by e-mail. The user signs in to Windows and **chooses their own password** at once.
-3. **Register MFA.** The user opens [Security info](https://mysignins.microsoft.com/security-info) and adds their methods (the Microsoft Authenticator app, then a second method if the policy allows it). If the organization uses a **Temporary Access Pass** (the method must be enabled in the Authentication methods policy), an Authentication Administrator creates it in the **Microsoft Entra admin center** › **Users** › select the user › **Authentication methods** › **Add authentication method**. Its lifetime is set by the policy (1 hour by default) and it can be one-time use. Stay with the user until the registration is finished.
+3. **Register MFA.** The user opens [Security info](https://mysignins.microsoft.com/security-info) and adds their methods (the Microsoft Authenticator app, then a second method if the policy allows it). If the organization uses a **Temporary Access Pass** (the method must be enabled in the Authentication methods policy), an Authentication Administrator creates it in the **Microsoft Entra admin center** › **Entra ID** › **Users** › select the user › **Authentication methods** › **Add authentication method**. Its lifetime is set by the policy (1 hour by default), and it can be limited to a single use. Stay with the user until the registration is finished.
 4. **Open the daily tools** with the user: Outlook (the mailbox and the shared mailboxes), Teams, OneDrive. If the organization redirects known folders to OneDrive, check that Desktop and Documents show the OneDrive sync status.
 5. **Test the desk**: print a test page, make a call from the desk phone, and receive one.
 6. **Three habits** to explain in two minutes:
