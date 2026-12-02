@@ -100,6 +100,7 @@ Mermaid rules that avoid rendering errors on GitHub:
 - Both versions have **the same sections in the same order, the same links and the same commands**. A change to one version is made to the other on the same day.
 - Anchors change with the language (`#verification` becomes `#vérification`): links to a section are checked in each version.
 - A translation is faithful: nothing is added or removed. A missing detail is fixed in both versions.
+- Fill-in forms in a `text` block (the escalation block, a test or incident record) are written by the reader, not run: their **labels and choices are translated** and their colons stay aligned, but the commands, cmdlet names and script output values they mention (`ipconfig /all`, `pjsip show contacts`, `PASSED`) stay as they are.
 
 ## 6. Privacy and accuracy
 

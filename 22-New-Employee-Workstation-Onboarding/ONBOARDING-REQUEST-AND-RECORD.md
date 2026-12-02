@@ -1,0 +1,143 @@
+# Onboarding Request, Access and Record
+
+[![Français](https://img.shields.io/badge/Langue-Français-3fe0a0?style=for-the-badge)](ONBOARDING-REQUEST-AND-RECORD.fr.md)
+[![English](https://img.shields.io/badge/Language-English-2b9dff?style=for-the-badge)](ONBOARDING-REQUEST-AND-RECORD.md)
+
+![Level](https://img.shields.io/badge/Level-Beginner-3fe0a0?style=flat-square)
+![Time](https://img.shields.io/badge/Time-10%E2%80%9315%20min-2b9dff?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-AD%20%7C%20Microsoft%20365-0078D6?style=flat-square)
+![Reviewed](https://img.shields.io/badge/Last%20reviewed-2026--12-555?style=flat-square)
+
+| Element | Content |
+|---|---|
+| **Referent** | The three documents around an onboarding: the request that starts it, the role groups that define the access, and the record that lists what was handed over. |
+| **Sender** | **bazeeza** |
+| **Message** | Collect the right information once, give access by role, and write down every account, group, license and device, so the departure removes exactly what the arrival added. |
+| **Receiver** | Help desk technicians, team leads who write onboarding requests, IT students. |
+| **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
+| **Code** | English, technical writing · Windows PowerShell 5.1, ActiveDirectory module · group names and users are fictional examples |
+| **Reference** | [Microsoft Learn: New-ADUser](https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser) · [Microsoft Learn: Add users and assign licenses](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/add-users) · [Microsoft Learn: Assign licenses with PowerShell](https://learn.microsoft.com/en-us/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell) |
+
+---
+
+## Objective
+
+Most onboarding delays come from a request that is missing one answer, and most forgotten accesses at a departure come from an arrival that was never written down. This guide gives the fields to ask for, a way to turn a job into a list of groups, and a record to fill in. It goes with [runbook 22](README.md).
+
+## The request
+
+The request is written by HR or the manager and approved before any account is created. Each field has a reason:
+
+| Field | Example | Why it is needed |
+|---|---|---|
+| Full name, as it will appear | Jane Doe | Display name, user name and e-mail address follow the site's naming rule |
+| Start date | 2027-01-11 | Everything is ready the day before; the account can stay disabled until that date |
+| Title and department | Accountant, Finance | Title shown in the address book; the department chooses the role groups |
+| Manager | Sam Lee | Approves the request and the access, receives the account information |
+| Work location | Head office, floor 3, desk 3-14 | Organizational unit, printers, network jack and phone |
+| Employment type and end date | Contract until 2027-06-30 | An account with an end date can be set to expire (`-AccountExpirationDate`). The account expires at the start of the date given, so give the day after the last working day |
+| Equipment | Laptop, dock, two screens, headset, desk phone | Prepared and tested before the first day |
+| Role or access needed | Finance team: accounting application, Finance shared folder, `finance@` shared mailbox | Turned into role groups, never copied from a colleague |
+| License | The license type the role uses | Assigned in advance, so the mailbox is ready |
+| Approved by | Name and date in the ticket | Proof that the access was requested by someone who may request it |
+
+> [!TIP]
+> Ask for the **role**, not for a person to copy. "Same access as Alex" copies every group Alex collected over the years, including the ones from a previous job.
+
+## Role groups
+
+A role group gathers every access one job needs. The user is added to one or two role groups, and the role groups are the ones that receive the rights (folders, applications, printers, shared mailboxes). Example for a small office:
+
+| Role group | Gives access to | Members |
+|---|---|---|
+| `GRP-Finance` | Finance shared folder, accounting application, Finance printer (GPO targeting) | Finance employees |
+| `GRP-Finance-Mailbox` | Full Access and Send As on the `finance@` shared mailbox | Finance employees who answer that mailbox |
+| `GRP-Reception` | Reception shared folder, `info@` shared mailbox, lobby printer | Reception employees |
+| `GRP-AllStaff` | Company intranet, common printers | Every employee |
+
+> [!NOTE]
+> A group that receives shared mailbox permissions in Exchange Online must be a mail-enabled security group. Full Access given to a group does not add the mailbox to Outlook by itself (no auto-mapping): each member adds it once, as in [shared mailboxes and permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-1--grant-full-access).
+
+```powershell
+# Give the access of the role
+Add-ADGroupMember -Identity 'GRP-Finance' -Members jdoe
+Add-ADGroupMember -Identity 'GRP-AllStaff' -Members jdoe
+
+# Who is already in the role group, to compare with the request
+Get-ADGroupMember -Identity 'GRP-Finance' | Select-Object Name, SamAccountName
+```
+
+Why groups and not direct rights:
+
+- **Consistent**: two people in the same job get the same access.
+- **Visible**: `Get-ADPrincipalGroupMembership` lists everything a user has; a right given directly on a folder does not appear there.
+- **Removable**: at the departure, removing the groups removes the access, as in [runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure).
+
+## The onboarding record
+
+Fill it in at step 7 of [runbook 22](README.md#step-7--record-and-follow-up) and attach it to the ticket. Do not write passwords, Temporary Access Passes or recovery keys in it.
+
+```text
+ONBOARDING RECORD
+User / user name                      : Jane Doe / jdoe
+Start date                            : 2027-01-11
+Request ticket / approved by          : #12345 / Sam Lee, 2027-01-04
+Account created in                    : Active Directory, synchronized / cloud only
+Organizational unit                   : OU=Users,OU=HeadOffice,DC=contoso,DC=com
+Account expires                       : never / 2027-07-01
+License (SkuPartNumber)               :
+Usage location                        : CA
+Role groups                           : GRP-Finance, GRP-Finance-Mailbox, GRP-AllStaff
+Shared mailboxes and permission       : finance@ (Full Access, Send As, through GRP-Finance-Mailbox)
+Applications installed for the role   :
+Workstation: model / asset / name     :
+BitLocker recovery password backed up : yes (AD / Entra ID)
+Desk: jack / switch port / extension  :
+Other equipment and asset numbers     :
+Identity checked on the first day by  :
+MFA registered by the user            : yes / method type
+First-week follow-up done on          :
+```
+
+## Using the record at the departure
+
+Every line of the record is something the departure has to undo:
+
+| Onboarding record line | At the departure | Where |
+|---|---|---|
+| Account | Disabled first, deleted after the retention period | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
+| Role groups | Exported to CSV, then removed | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
+| Shared mailboxes | Permissions removed the same day | [Shared mailboxes, step 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-4--remove-access-when-it-is-no-longer-needed) |
+| License | Removed once the mailbox is handled (converted to a shared mailbox or kept as the retention rules say), so it is free for the next employee. A mailbox without a license is deleted after a grace period | Microsoft 365 admin center › **Users** › **Active users** › the user › **Licenses and apps** |
+| Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled | [Runbook 02](../02-Windows-11-Clean-Installation/README.md) |
+| Desk phone and extension | Extension disabled or reassigned by the telephony team, phone reset | [Runbook 21, rollback](../21-IP-Phone-Provisioning/README.md#rollback) |
+
+---
+
+## Verification
+
+- [ ] The request has every field of the table, and the approval is in the ticket
+- [ ] The groups given match the role groups of the request, and `Get-ADPrincipalGroupMembership` shows no other group
+- [ ] The onboarding record is attached to the ticket and contains no password, pass or key
+
+## Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| The manager cannot say which groups are needed | No role groups defined for that team yet | Ask what the person must open on day one; create or document the role group with the team lead, not a one-off direct right |
+| A new employee has more access than colleagues in the same job | Groups copied from another user | Compare with `Get-ADGroupMember` on the role group; remove the extra groups and note it in the ticket |
+| A departure leaves access behind | Access given outside the groups, or not written in the record | Check the record and the folder permissions; move the right to a role group for the next person |
+
+## Rollback
+
+The record and the request are documents: nothing to undo. A group added by mistake is removed with `Remove-ADGroupMember -Identity '<group>' -Members jdoe`, and the change is noted in the ticket.
+
+## Related work
+
+- [22 New Employee Workstation Onboarding](README.md): the full sequence
+- [05 Active Directory User Management](../05-Active-Directory-User-Management/README.md): create, disable, groups
+- [Shared mailboxes and permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md): grant and remove mailbox access
+
+---
+
+<sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>

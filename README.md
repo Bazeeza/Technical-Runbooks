@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Step-by-step IT procedures, written to be followed under pressure and reproduced by any technician.</b><br>
-  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support · DNS and DHCP · VLANs and trunks · Event logs · BitLocker · Fiber optics · IP phone provisioning
+  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support · DNS and DHCP · VLANs and trunks · Event logs · BitLocker · Fiber optics · IP phone provisioning · Employee onboarding
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-21-3fe0a0?style=flat-square" alt="21 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-22-3fe0a0?style=flat-square" alt="22 runbooks"/>
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="English and French"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -26,7 +26,7 @@
 | Goal | Give any technician step-by-step IT procedures that can be followed under pressure and give the same result every time |
 | Technologies | Windows 11, Windows Server and Active Directory, PowerShell, BitLocker with Microsoft Entra ID and Intune, Microsoft 365 and Exchange Online, Cisco IOS, fiber optics and SFP transceivers, DHCP options for IP phones, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Level | Beginner to Intermediate (given for each runbook in the [index](#runbooks)) |
-| Contents | 21 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
+| Contents | 22 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
 | Status | Maintained: version 1.0.0 released on 2026-11-02, later changes in the [changelog](CHANGELOG.md) |
 | Start here | [04 Network Troubleshooting](04-Network-Troubleshooting/README.md), the runbook most of the others connect to |
 
@@ -95,6 +95,8 @@
 | | ↳ [Loss budget and testing](20-Fiber-Optic-Basics/LOSS-BUDGET-AND-TESTING.md) | Calculate the loss a link may have, measure it with a light source and power meter, estimate it from the switch | Intermediate | 15–30 min |
 | 21 | [**IP Phone Provisioning Checklist**](21-IP-Phone-Provisioning/README.md) | Prepare the PBX account, provisioning file, switch port and voice DHCP scope, follow the first boot, test calls and record the phone | Intermediate | 15–30 min per phone |
 | | ↳ [DHCP options for IP phones](21-IP-Phone-Provisioning/DHCP-OPTIONS-FOR-PHONES.md) | Read and set options 66, 150 and 42 on Windows DHCP and Cisco IOS, prove a phone received them | Intermediate | 10–20 min |
+| 22 | [**New Employee Workstation Onboarding**](22-New-Employee-Workstation-Onboarding/README.md) | Check the request, create the accounts and license, give access by role groups, prepare the PC and the desk, register MFA with the user on the first day | Beginner–Intermediate | 2–4 h over several days |
+| | ↳ [Onboarding request, access and record](22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md) | Collect the request fields, turn a job into role groups, fill in the record the departure will undo | Beginner | 10–15 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
@@ -144,12 +146,17 @@ flowchart LR
     R11 -->|voice ports| R21[21 IP phone provisioning]
     R16 -->|voice scope options| R21
     R21 -.->|phone stops working| R10
+    R02 -->|workstation ready| R22[22 New employee onboarding]
+    R05 -->|account and role groups| R22
+    R15 -->|license and MFA| R22
+    R19 -.->|recovery key backed up| R22
+    R21 -->|desk phone| R22
 
     classDef workstation fill:#070d1c,stroke:#3fe0a0,color:#3fe0a0
     classDef network fill:#070d1c,stroke:#2b9dff,color:#2b9dff
     classDef server fill:#070d1c,stroke:#ffb454,color:#ffb454
     classDef identity fill:#070d1c,stroke:#c792ea,color:#c792ea
-    class R01,R02,R03,R06,R07,R18 workstation
+    class R01,R02,R03,R06,R07,R18,R22 workstation
     class R04,R08,R09,R10,R11,R16,R17,R20,R21 network
     class R12,R13 server
     class R05,R14,R15,R19 identity
@@ -157,12 +164,12 @@ flowchart LR
 
 | Colour | Area | Runbooks |
 |---|---|---|
-| Green `#3fe0a0` | Workstation and user support | 01, 02, 03, 06, 07, 18 |
+| Green `#3fe0a0` | Workstation and user support | 01, 02, 03, 06, 07, 18, 22 |
 | Blue `#2b9dff` | Network, cabling and telephony | 04, 08, 09, 10, 11, 16, 17, 20, 21 |
 | Orange `#ffb454` | Servers and data protection | 12, 13 |
 | Purple `#c792ea` | Identity, e-mail and security | 05, 14, 15, 19 |
 
-A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail. Runbooks 16 and 17 go one level deeper than runbook 04 when it stops at DHCP, DNS or the gateway, and runbook 18 is the evidence step that any of the others can call on: the event logs say when and why a PC restarted, a program crashed or an account was locked. Runbook 19 takes over when a firmware change makes the PC ask for its BitLocker key, runbook 20 goes below the copper cabling to the fiber uplinks, and runbook 21 prepares a new IP phone before it ever reaches runbook 10.
+A new workstation follows the chain from left to right: firmware settings, operating system, applications, network check, user account. Printers come last, often deployed by Group Policy, and remote support is the way most of these procedures are carried out from the help desk. Cabling and Wi-Fi sit underneath the network runbook: when step 1 of runbook 04 finds no link, they are the next stop. The switch baseline defines the access ports and VLANs that every wired device, including the IP phones of runbook 10, depends on. On the server side, runbook 12 hardens a Linux server before it hosts anything, and runbook 13 makes sure every machine in the chain, workstation or server, has a backup that has really been restored. On the user side, runbook 15 covers the Microsoft 365 account, MFA and Outlook that every new workstation needs, and runbook 14 reuses the same admin centers when a password has been stolen by a phishing e-mail. Runbooks 16 and 17 go one level deeper than runbook 04 when it stops at DHCP, DNS or the gateway, and runbook 18 is the evidence step that any of the others can call on: the event logs say when and why a PC restarted, a program crashed or an account was locked. Runbook 19 takes over when a firmware change makes the PC ask for its BitLocker key, runbook 20 goes below the copper cabling to the fiber uplinks, and runbook 21 prepares a new IP phone before it ever reaches runbook 10. Runbook 22 puts the whole chain together for a person who arrives: it starts from an approved request, calls runbooks 05, 15, 02, 03, 19 and 21 in order, and ends with a session with the user on the first day.
 
 ---
 
@@ -215,6 +222,7 @@ Technical-Runbooks/
 ├── 19-BitLocker-Recovery/                   recovery key by key ID, key protectors, backup and rotation
 ├── 20-Fiber-Optic-Basics/                   fiber and connector types, cleaning, polarity, loss budget
 ├── 21-IP-Phone-Provisioning/                phone boot sequence, provisioning checklist, DHCP options
+├── 22-New-Employee-Workstation-Onboarding/  request, accounts and license, role groups, first-day session
 ├── archive/                                 early study notes from external sources, credited
 ├── docs/                                    documentation style guide (English and French)
 ├── scripts/                                 Test-ReadmePair.ps1 and its Pester tests (tests/)
@@ -228,7 +236,7 @@ Technical-Runbooks/
 └── README.fr.md                             French version
 ```
 
-Every translated `.md` file has its `.fr.md` twin in the same folder: the 21 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
+Every translated `.md` file has its `.fr.md` twin in the same folder: the 22 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
 
 | Folder | README |
 |---|---|
@@ -253,6 +261,7 @@ Every translated `.md` file has its `.fr.md` twin in the same folder: the 21 run
 | `19-BitLocker-Recovery/` | [README.md](19-BitLocker-Recovery/README.md) |
 | `20-Fiber-Optic-Basics/` | [README.md](20-Fiber-Optic-Basics/README.md) |
 | `21-IP-Phone-Provisioning/` | [README.md](21-IP-Phone-Provisioning/README.md) |
+| `22-New-Employee-Workstation-Onboarding/` | [README.md](22-New-Employee-Workstation-Onboarding/README.md) |
 | `archive/` | [README.md](archive/README.md) |
 
 ---
@@ -268,7 +277,7 @@ Every push and pull request is checked automatically by GitHub Actions, and exte
 | **lychee** (weekly, online) | Vendor documentation links that moved or disappeared ([workflow](.github/workflows/external-links.yml)) |
 | **PSScriptAnalyzer** | PowerShell errors and warnings, such as unapproved verbs or unused variables ([settings](PSScriptAnalyzerSettings.psd1)) |
 | **Windows PowerShell 5.1** | Scripts that would not parse in the default shell of Windows 11 |
-| **Test-ReadmePair** | Translated documents without their twin or their language buttons, and relative links to a missing file ([script](scripts/Test-ReadmePair.ps1), [style guide](docs/STYLE.md)) |
+| **Test-ReadmePair** | Documents without their French twin (`-RequireTwin`, since every document outside `archive/` is translated), documents without their language buttons, and relative links to a missing file ([script](scripts/Test-ReadmePair.ps1), [style guide](docs/STYLE.md)) |
 | **Pester** | Regressions in the repository scripts, tested on PowerShell 7 and Windows PowerShell 5.1 ([tests](scripts/tests/Test-ReadmePair.Tests.ps1)) |
 
 ## Contributing

@@ -36,6 +36,19 @@ Reinstall Windows 11 on a workstation (new disk, malware, corrupted system, chan
 - [ ] Network drivers for the target PC, on a second USB key (in case Windows does not detect the network card)
 - [ ] BitLocker recovery key, if the disk is encrypted and data must be read first
 
+The seven steps, and the point after which the old system is gone:
+
+```mermaid
+flowchart LR
+    B[Backup verified] --> S1[Step 1<br/>compatibility]
+    S1 --> S2[Step 2<br/>USB key]
+    S2 --> S3[Step 3<br/>boot on the key]
+    S3 --> S4[Step 4<br/>installer]
+    S4 --> S5[Step 5<br/>prepare the disk:<br/>data erased]
+    S5 --> S6[Step 6<br/>OOBE]
+    S6 --> S7[Step 7<br/>post-installation<br/>checklist]
+```
+
 ---
 
 ## Step 1 — Check hardware compatibility

@@ -39,6 +39,20 @@ Import-Module ActiveDirectory
 
 > In the examples, the user is `jdoe` and the domain is `corp.example.com`. Replace with real values.
 
+The four cases follow the life of an account, and every change goes through step 0 first:
+
+```mermaid
+flowchart LR
+    REQ[Approved request] --> C3[Case 3: create,<br/>add role groups]
+    C3 --> ACT[Active account]
+    ACT -->|too many wrong passwords| C1[Case 1: unlock,<br/>find the source]
+    ACT -->|password forgotten| C2[Case 2: reset<br/>after step 0]
+    C1 --> ACT
+    C2 --> ACT
+    ACT -->|employee leaves| C4[Case 4: disable, export<br/>and remove groups, move]
+    C4 -->|after the retention period| DEL[Deleted]
+```
+
 ---
 
 ## Step 0 — Verify the caller's identity (mandatory)
@@ -136,9 +150,13 @@ Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 - Use groups by role (`GRP-Finance`), so access is consistent and easy to remove.
 - Grant the minimum needed: no administrator group "just in case".
 
+For the whole onboarding (license, workstation, desk, first-day session with the MFA registration), follow [runbook 22](../22-New-Employee-Workstation-Onboarding/README.md); its [role groups](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md#role-groups) give an example of groups by job.
+
 ## Case 4 — Employee departure
 
 Disable first, delete later: a disabled account can be restored if needed, a deleted one is much harder to recover.
+
+If the arrival was recorded with runbook 22, its [onboarding record](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md#using-the-record-at-the-departure) lists the accounts, groups, mailboxes, license and devices to undo.
 
 ```powershell
 $date = Get-Date -Format 'yyyy-MM-dd'

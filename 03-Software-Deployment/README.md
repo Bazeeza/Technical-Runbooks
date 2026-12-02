@@ -31,6 +31,21 @@ Clicking "Next, Next, Finish" on twenty PCs is slow and produces different resul
 - [ ] The list of approved software: only install what the organization allows
 - [ ] Internet access, or access to the internal software share for MSI files
 
+Which method to use:
+
+```mermaid
+flowchart TD
+    S{Software approved<br/>by the organization?} -->|No| STOP[Do not install:<br/>ask for approval]
+    S -->|Yes| W{Package in winget?}
+    W -->|Yes| M1[Method 1: winget]
+    W -->|No| F{Installer type}
+    F -->|.msi file| M2[Method 2: msiexec<br/>with a log]
+    F -->|.exe file| EXE[EXE installers:<br/>silent switch from the vendor]
+    M1 --> V[Verify, then record<br/>in the ticket]
+    M2 --> V
+    EXE --> V
+```
+
 ---
 
 ## Method 1 — winget (preferred)

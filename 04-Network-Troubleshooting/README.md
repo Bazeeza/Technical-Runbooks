@@ -222,7 +222,7 @@ Test-NetConnection www.microsoft.com -Port 443      # TcpTestSucceeded : True
 ## Information to give when escalating
 
 ```text
-User / PC / location       :
+User / PC / location        :
 Wired, Wi-Fi or VPN         :
 Link speed / Wi-Fi Rssi     : e.g. "1 Gbps" or "-72 dBm on 5 GHz"
 Scope                       : this PC only / several users / whole site

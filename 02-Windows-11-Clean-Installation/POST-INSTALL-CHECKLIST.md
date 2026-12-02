@@ -88,6 +88,8 @@ manage-bde -status C:
 
 ## 5. Applications and user setup
 
+For a PC prepared for a new employee, the user items of this section (mailbox, MFA, printers) are done with the user during the first-day session of [runbook 22](../22-New-Employee-Workstation-Onboarding/README.md#step-6--run-the-first-day-session).
+
 - [ ] Install the standard applications: see [runbook 03 — Software Deployment](../03-Software-Deployment/README.md).
 - [ ] Printers, mapped drives and VPN as required by the user's department (printers deployed by Group Policy: see [runbook 06](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.md)).
 - [ ] Outlook opens the user's mailbox and MFA is registered: see [runbook 15 — Microsoft 365 and Outlook Basics](../15-Microsoft-365-Outlook-Basics/README.md).

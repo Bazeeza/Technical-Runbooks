@@ -1,0 +1,145 @@
+# Demande d'accueil, accès et fiche
+
+[![Français](https://img.shields.io/badge/Langue-Français-3fe0a0?style=for-the-badge)](ONBOARDING-REQUEST-AND-RECORD.fr.md)
+[![English](https://img.shields.io/badge/Language-English-2b9dff?style=for-the-badge)](ONBOARDING-REQUEST-AND-RECORD.md)
+
+![Level](https://img.shields.io/badge/Level-Beginner-3fe0a0?style=flat-square)
+![Time](https://img.shields.io/badge/Time-10%E2%80%9315%20min-2b9dff?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-AD%20%7C%20Microsoft%20365-0078D6?style=flat-square)
+![Reviewed](https://img.shields.io/badge/Last%20reviewed-2026--12-555?style=flat-square)
+
+| Élément | Contenu |
+|---|---|
+| **Référent** | Les trois documents autour d'un accueil : la demande qui le déclenche, les groupes de rôle qui définissent les accès, et la fiche qui liste ce qui a été remis. |
+| **Émetteur** | **bazeeza** |
+| **Message** | Recueillir les bonnes informations une seule fois, donner les accès selon le rôle, et noter chaque compte, groupe, licence et appareil, pour que le départ retire exactement ce que l'arrivée a ajouté. |
+| **Récepteur** | Techniciens de soutien, chefs d'équipe qui rédigent les demandes d'accueil, étudiants en TI. |
+| **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
+| **Code** | Français, rédaction technique (traduction de l'original anglais) · Windows PowerShell 5.1, module ActiveDirectory · les noms de groupes et les utilisateurs sont des exemples fictifs |
+| **Référence** | [Microsoft Learn: New-ADUser](https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser) · [Microsoft Learn: Add users and assign licenses](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/add-users) · [Microsoft Learn: Assign licenses with PowerShell](https://learn.microsoft.com/en-us/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell) |
+
+---
+
+## Objectif
+
+La plupart des retards d'accueil viennent d'une demande à laquelle il manque une réponse, et la plupart des accès oubliés au départ viennent d'une arrivée qui n'a jamais été consignée. Ce guide donne les champs à demander, une façon de traduire un poste en liste de groupes, et une fiche à remplir. Il accompagne le [runbook 22](README.fr.md).
+
+## La demande
+
+La demande est rédigée par les RH ou le gestionnaire, et approuvée avant la création de tout compte. Chaque champ a sa raison d'être :
+
+| Champ | Exemple | Pourquoi il est nécessaire |
+|---|---|---|
+| Nom complet, tel qu'il apparaîtra | Jane Doe | Le nom d'affichage, le nom d'utilisateur et l'adresse de courriel suivent la règle de nommage du site |
+| Date d'entrée en fonction | 2027-01-11 | Tout est prêt la veille ; le compte peut rester désactivé jusqu'à cette date |
+| Titre et service | Comptable, Finances | Titre affiché dans le carnet d'adresses ; le service détermine les groupes de rôle |
+| Gestionnaire | Sam Lee | Approuve la demande et les accès, reçoit les informations du compte |
+| Lieu de travail | Siège social, 3e étage, bureau 3-14 | Unité d'organisation, imprimantes, prise réseau et téléphone |
+| Type d'emploi et date de fin | Contrat jusqu'au 2027-06-30 | Un compte qui a une date de fin peut être configuré pour expirer (`-AccountExpirationDate`). Le compte expire au début de la date donnée : indiquez le lendemain du dernier jour de travail |
+| Matériel | Ordinateur portable, station d'accueil, deux écrans, casque d'écoute, téléphone de bureau | Préparé et testé avant le premier jour |
+| Rôle ou accès nécessaires | Équipe des finances : application comptable, dossier partagé Finances, boîte aux lettres partagée `finance@` | Traduits en groupes de rôle, jamais copiés d'un collègue |
+| Licence | Le type de licence qu'utilise le rôle | Attribuée à l'avance, pour que la boîte aux lettres soit prête |
+| Approuvé par | Nom et date dans le billet | Preuve que l'accès a été demandé par une personne autorisée à le demander |
+
+> [!TIP]
+> Demandez le **rôle**, pas une personne à copier. « Mêmes accès qu'Alex » copie tous les groupes qu'Alex a accumulés au fil des ans, y compris ceux d'un ancien poste.
+
+## Groupes de rôle
+
+Un groupe de rôle regroupe tous les accès dont un poste a besoin. L'utilisateur est ajouté à un ou deux groupes de rôle, et ce sont les groupes de rôle qui reçoivent les droits (dossiers, applications, imprimantes, boîtes aux lettres partagées). Exemple pour un petit bureau :
+
+| Groupe de rôle | Donne accès à | Membres |
+|---|---|---|
+| `GRP-Finance` | Dossier partagé Finances, application comptable, imprimante des Finances (ciblage par GPO) | Employés des Finances |
+| `GRP-Finance-Mailbox` | Full Access et Send As sur la boîte aux lettres partagée `finance@` | Employés des Finances qui répondent à cette boîte aux lettres |
+| `GRP-Reception` | Dossier partagé de la réception, boîte aux lettres partagée `info@`, imprimante du hall d'entrée | Employés de la réception |
+| `GRP-AllStaff` | Intranet de l'entreprise, imprimantes communes | Tous les employés |
+
+> [!NOTE]
+> Un groupe qui reçoit des permissions sur une boîte aux lettres partagée dans Exchange Online doit être un groupe de sécurité à extension messagerie. Full Access accordé à un groupe n'ajoute pas la boîte aux lettres dans Outlook automatiquement (pas de mappage automatique) : chaque membre l'ajoute une fois, comme dans [Boîtes aux lettres partagées et permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-1--accorder-full-access).
+
+```powershell
+# Give the access of the role
+Add-ADGroupMember -Identity 'GRP-Finance' -Members jdoe
+Add-ADGroupMember -Identity 'GRP-AllStaff' -Members jdoe
+
+# Who is already in the role group, to compare with the request
+Get-ADGroupMember -Identity 'GRP-Finance' | Select-Object Name, SamAccountName
+```
+
+Les commentaires signifient : donner les accès du rôle ; qui fait déjà partie du groupe de rôle, pour comparer avec la demande.
+
+Pourquoi des groupes et non des droits directs :
+
+- **Cohérent** : deux personnes qui occupent le même poste reçoivent les mêmes accès.
+- **Visible** : `Get-ADPrincipalGroupMembership` liste tout ce qu'un utilisateur possède ; un droit accordé directement sur un dossier n'y apparaît pas.
+- **Révocable** : au départ, retirer les groupes retire les accès, comme dans le [runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé).
+
+## La fiche d'accueil
+
+Remplissez-la à l'étape 7 du [runbook 22](README.fr.md#étape-7--consigner-et-faire-le-suivi) et joignez-la au billet. N'y inscrivez ni mot de passe, ni passe d'accès temporaire (Temporary Access Pass), ni clé de récupération.
+
+```text
+FICHE D'ACCUEIL
+Utilisateur / nom d'utilisateur                   : Jane Doe / jdoe
+Date d'entrée en fonction                         : 2027-01-11
+Billet de demande / approuvé par                  : #12345 / Sam Lee, 2027-01-04
+Compte créé dans                                  : Active Directory, synchronisé / infonuagique seulement
+Unité d'organisation                              : OU=Users,OU=HeadOffice,DC=contoso,DC=com
+Expiration du compte                              : jamais / 2027-07-01
+Licence (SkuPartNumber)                           :
+Emplacement d'utilisation                         : CA
+Groupes de rôle                                   : GRP-Finance, GRP-Finance-Mailbox, GRP-AllStaff
+Boîtes aux lettres partagées et permission        : finance@ (Full Access, Send As, par GRP-Finance-Mailbox)
+Applications installées pour le rôle              :
+Poste de travail : modèle / inventaire / nom      :
+Mot de passe de récupération BitLocker sauvegardé : oui (AD / Entra ID)
+Bureau : prise / port du commutateur / poste      :
+Autre matériel et numéros d'inventaire            :
+Identité vérifiée le premier jour par             :
+MFA inscrite par l'utilisateur                    : oui / type de méthode
+Suivi de la première semaine fait le              :
+```
+
+## Utiliser la fiche au départ
+
+Chaque ligne de la fiche est une chose que le départ doit défaire :
+
+| Ligne de la fiche d'accueil | Au départ | Où |
+|---|---|---|
+| Compte | Désactivé d'abord, supprimé après la période de conservation | [Runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé) |
+| Groupes de rôle | Exportés en CSV, puis retirés | [Runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé) |
+| Boîtes aux lettres partagées | Permissions retirées le jour même | [Boîtes aux lettres partagées, étape 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-4--retirer-laccès-quand-il-nest-plus-nécessaire) |
+| Licence | Retirée une fois la boîte aux lettres traitée (convertie en boîte aux lettres partagée ou conservée selon les règles de rétention), pour qu'elle soit libre pour le prochain employé. Une boîte aux lettres sans licence est supprimée après une période de grâce | Centre d'administration Microsoft 365 › **Users** › **Active users** › l'utilisateur › **Licenses and apps** |
+| Poste de travail et matériel | Retournés, vérifiés d'après les numéros d'inventaire, données traitées selon la procédure de départ, puis réinstallés | [Runbook 02](../02-Windows-11-Clean-Installation/README.fr.md) |
+| Téléphone de bureau et poste | Poste désactivé ou réattribué par l'équipe téléphonie, téléphone réinitialisé | [Runbook 21, retour arrière](../21-IP-Phone-Provisioning/README.fr.md#retour-arrière) |
+
+---
+
+## Vérification
+
+- [ ] La demande contient tous les champs du tableau, et l'approbation se trouve dans le billet
+- [ ] Les groupes accordés correspondent aux groupes de rôle de la demande, et `Get-ADPrincipalGroupMembership` n'affiche aucun autre groupe
+- [ ] La fiche d'accueil est jointe au billet et ne contient aucun mot de passe, aucun passe ni aucune clé
+
+## Dépannage
+
+| Symptôme | Cause probable | Correction |
+|---|---|---|
+| Le gestionnaire ne sait pas dire quels groupes sont nécessaires | Aucun groupe de rôle n'est encore défini pour cette équipe | Demander ce que la personne doit ouvrir le premier jour ; créer ou documenter le groupe de rôle avec le chef d'équipe, plutôt qu'un droit direct ponctuel |
+| Un nouvel employé a plus d'accès que ses collègues qui occupent le même poste | Groupes copiés d'un autre utilisateur | Comparer avec `Get-ADGroupMember` sur le groupe de rôle ; retirer les groupes en trop et le noter dans le billet |
+| Un départ laisse des accès derrière lui | Accès accordé en dehors des groupes, ou non inscrit dans la fiche | Vérifier la fiche et les permissions du dossier ; déplacer le droit vers un groupe de rôle pour la prochaine personne |
+
+## Retour arrière
+
+La fiche et la demande sont des documents : il n'y a rien à défaire. Un groupe ajouté par erreur est retiré avec `Remove-ADGroupMember -Identity '<group>' -Members jdoe`, et le changement est noté dans le billet.
+
+## Travaux liés
+
+- [22 Accueil d'un nouvel employé et préparation de son poste de travail](README.fr.md) : la séquence complète
+- [05 Gestion des comptes d'utilisateurs Active Directory](../05-Active-Directory-User-Management/README.fr.md) : créer, désactiver, groupes
+- [Boîtes aux lettres partagées et permissions de boîte aux lettres](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md) : accorder et retirer l'accès à une boîte aux lettres
+
+---
+
+<sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>

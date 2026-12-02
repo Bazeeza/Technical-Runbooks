@@ -224,18 +224,16 @@ Pour tout enregistrer pour le billet en une seule étape :
 ## Informations à fournir lors d'une escalade
 
 ```text
-User location (building / floor / room) :
-SSID and band (2.4 / 5 / 6 GHz)          :
-Channel and AP BSSID                     :
-Rssi (dBm) at the desk / near the AP     :
-Radio type and driver version            :
-Other users affected                     : yes / no
-Time of the drops                        :
-Wireless report and diagnostics folder   : (attached)
-Actions already done                     :
+Emplacement de l'utilisateur (bâtiment / étage / pièce)  :
+SSID et bande (2,4 / 5 / 6 GHz)                          :
+Canal et BSSID du point d'accès                          :
+Rssi (dBm) au poste / près du point d'accès              :
+Type de radio et version du pilote                       :
+Autres utilisateurs touchés                              : oui / non
+Heure des coupures                                       :
+Rapport sans fil et dossier de diagnostics               : (en pièce jointe)
+Actions déjà faites                                      :
 ```
-
-Les champs signifient, dans l'ordre : emplacement de l'utilisateur (bâtiment / étage / pièce) ; SSID et bande ; canal et BSSID du point d'accès ; Rssi au poste / près du point d'accès ; type de radio et version du pilote ; autres utilisateurs touchés (oui / non) ; heure des coupures ; rapport sans fil et dossier de diagnostics (joints) ; actions déjà faites.
 
 > [!NOTE]
 > Le dossier de diagnostics contient des noms de réseaux et des adresses matérielles. Joignez-le au billet seulement, jamais à un forum public.

@@ -33,10 +33,15 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 - 19 Procédure de récupération BitLocker, en anglais et en français : vérification de l'appelant, ID de clé affiché sur l'écran de récupération, emplacements des clés dans Microsoft Entra ID, Intune et AD DS, transmission sécuritaire, déclencheurs courants et événements BitLocker ; un guide des protecteurs de clé, de la sauvegarde des clés, de `Suspend-BitLocker -RebootCount` et du remplacement d'un mot de passe de récupération utilisé.
 - 20 Notions de base sur la fibre optique, en anglais et en français : sécurité oculaire, types de fibres, de connecteurs et de modules optiques, puissance optique lue avec `show interfaces transceiver detail`, inspecter-nettoyer-inspecter, polarité des liens duplex et outils de test ; un guide des bilans de perte avec deux exemples calculés, des mesures au photomètre et des estimations à partir du commutateur.
 - 21 Liste de contrôle pour le provisionnement d'un téléphone IP, en anglais et en français : séquence de démarrage d'un téléphone, compte dans le PBX et fichier de provisionnement, port du commutateur avec VLAN voix et PoE, étendue DHCP voix, premier démarrage, tests d'enregistrement et d'appels, fiche d'inventaire ; un guide des options DHCP 66, 150 et 42 sur un serveur DHCP Windows et sur Cisco IOS.
-- L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent les runbooks 16 à 18.
+- 22 Accueil d'un nouvel employé et préparation de son poste de travail, en anglais et en français : demande approuvée, comptes et licence avec un emplacement d'utilisation, accès par groupes de rôle, préparation du poste et du bureau, séance du premier jour où l'utilisateur change son mot de passe et inscrit sa MFA (avec un Temporary Access Pass quand l'organisation en utilise), puis le suivi ; un guide des champs de la demande, des groupes de rôle et de la fiche d'accueil dont le départ se sert comme liste de contrôle.
+- L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent les runbooks 16 à 21.
+- L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent le runbook 22.
 
 ### Modifié
 
+- Workflow Markdown : `Test-ReadmePair.ps1` est lancé avec `-RequireTwin`, donc un nouveau document sans sa version française fait échouer la vérification.
+- Versions françaises : les formulaires à remplir des runbooks 04, 06, 09, 10, 13 et 14 ont des libellés traduits, comme les autres runbooks, selon une nouvelle règle du guide de style.
+- Les runbooks 02, 03, 05 et 18 reçoivent un schéma dans les deux langues : étapes de l'installation, choix de la méthode d'installation, cycle de vie d'un compte, et resserrement d'une recherche dans les journaux d'événements.
 - README : les niveaux et les couleurs des domaines sont en texte simple (le tableau des couleurs donne le code hexadécimal utilisé par le schéma) au lieu d'emojis, que les lecteurs d'écran annoncent un par un et qui s'affichent différemment selon la plateforme.
 
 ## [1.0.0] - 2026-11-02

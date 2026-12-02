@@ -41,6 +41,20 @@ Le commentaire signifie : Windows 10/11, PowerShell en administrateur.
 
 > Dans les exemples, l'utilisateur est `jdoe` et le domaine est `corp.example.com`. Remplacez-les par les vraies valeurs.
 
+Les quatre cas suivent la vie d'un compte, et chaque modification passe d'abord par l'étape 0 :
+
+```mermaid
+flowchart LR
+    REQ[Demande approuvée] --> C3[Cas 3 : créer,<br/>ajouter les groupes de rôle]
+    C3 --> ACT[Compte actif]
+    ACT -->|trop de mauvais mots de passe| C1[Cas 1 : déverrouiller,<br/>trouver la source]
+    ACT -->|mot de passe oublié| C2[Cas 2 : réinitialiser<br/>après l'étape 0]
+    C1 --> ACT
+    C2 --> ACT
+    ACT -->|départ de l'employé| C4[Cas 4 : désactiver, exporter<br/>et retirer les groupes, déplacer]
+    C4 -->|après la période de rétention| DEL[Supprimé]
+```
+
 ---
 
 ## Étape 0 — Vérifier l'identité de l'appelant (obligatoire)
@@ -140,9 +154,13 @@ Le commentaire signifie : les accès sont donnés par des groupes, jamais direct
 - Utiliser des groupes par rôle (`GRP-Finance`), pour que les accès soient cohérents et faciles à retirer.
 - Accorder le minimum nécessaire : aucun groupe d'administrateurs « au cas où ».
 
+Pour tout l'accueil (licence, poste de travail, bureau, séance du premier jour avec l'inscription à la MFA), suivez le [runbook 22](../22-New-Employee-Workstation-Onboarding/README.fr.md) ; ses [groupes de rôle](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#groupes-de-rôle) donnent un exemple de groupes par poste.
+
 ## Cas 4 — Départ d'un employé
 
 Désactiver d'abord, supprimer plus tard : un compte désactivé peut être rétabli au besoin, un compte supprimé est beaucoup plus difficile à récupérer.
+
+Si l'arrivée a été consignée avec le runbook 22, sa [fiche d'accueil](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#utiliser-la-fiche-au-départ) liste les comptes, groupes, boîtes aux lettres, licence et appareils à défaire.
 
 ```powershell
 $date = Get-Date -Format 'yyyy-MM-dd'

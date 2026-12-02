@@ -147,20 +147,20 @@ Sous Linux, `diff -r <original> <restored>` donne la même preuve pour un dossie
 Copier ce bloc dans le billet ou dans la documentation du site pour chaque test :
 
 ```text
-Restore test record
-Date / technician      :
-System and data tested :
-Backup tool / version  :
-Backup date restored   :
-Restored to            :
-Restore duration       :            (RTO target:      )
-Comparison result      : PASSED / FAILED  (Match: , Different: , Missing: )
-Files opened           :
-Problems and actions   :
-Next test due          :
+Fiche de test de restauration
+Date / technicien                   :
+Système et données testés           :
+Outil / version de sauvegarde       :
+Date de la sauvegarde restaurée     :
+Restauré vers                       :
+Durée de la restauration            :            (cible RTO :      )
+Résultat de la comparaison          : PASSED / FAILED  (Match: , Different: , Missing: )
+Fichiers ouverts                    :
+Problèmes et actions                :
+Prochain test prévu le              :
 ```
 
-Les champs signifient, dans l'ordre : date et technicien ; système et données testés ; outil et version de sauvegarde ; date de la sauvegarde restaurée ; emplacement de restauration ; durée de la restauration (cible RTO) ; résultat de la comparaison (identiques, différents, manquants) ; fichiers ouverts ; problèmes et actions ; date du prochain test.
+`PASSED` / `FAILED` et les compteurs `Match`, `Different` et `Missing` sont repris tels que les affiche `Test-RestoredFiles.ps1` (identiques, différents, manquants).
 
 Le registre est ce que demandent un auditeur, un gestionnaire ou le prochain technicien : « à quand remonte la dernière restauration qui a vraiment fonctionné ? »
 

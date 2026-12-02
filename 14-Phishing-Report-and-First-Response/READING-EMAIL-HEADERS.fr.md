@@ -92,18 +92,18 @@ Chaque serveur ajoute une ligne `Received:` **au-dessus** des autres : lisez-les
 ## Étape 6 — Inscrire les constats dans le billet
 
 ```text
-Suspicious e-mail analysis
-Reported by / time      :
-Subject                 :
-From (display / address):
-Reply-To / Return-Path  :
-SPF / DKIM / DMARC      :
-compauth / CAT          :
-Origin server (hop 1)   :
-Red flags               :
-Other recipients        : (same subject or sender in other mailboxes, if known)
-User action             : none / clicked / entered credentials / opened attachment
-Headers file attached   : yes
+Analyse d'un courriel suspect
+Signalé par / heure                 :
+Objet                               :
+From (nom affiché / adresse)        :
+Reply-To / Return-Path              :
+SPF / DKIM / DMARC                  :
+compauth / CAT                      :
+Serveur d'origine (saut 1)          :
+Signaux d'alerte                    :
+Autres destinataires                : (même objet ou même expéditeur dans d'autres boîtes, si connu)
+Action de l'utilisateur             : aucune / clic / identifiants saisis / pièce jointe ouverte
+Fichier des en-têtes joint          : oui
 ```
 
 Continuez ensuite avec la [liste de vérification de première intervention](FIRST-RESPONSE-CHECKLIST.fr.md) selon l'action de l'utilisateur.
