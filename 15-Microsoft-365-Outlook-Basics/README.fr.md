@@ -171,5 +171,6 @@ Chaque changement a son inverse : retirer la licence, retirer une permission (`R
 - [Runbook 14, signalement d'hameçonnage et première intervention](../14-Phishing-Report-and-First-Response/README.fr.md) : les mêmes centres d'administration, utilisés après le vol d'un mot de passe.
 - [Runbook 05, gestion des utilisateurs Active Directory](../05-Active-Directory-User-Management/README.fr.md) : réinitialisation des mots de passe des comptes synchronisés depuis Active Directory.
 - [Runbook 07, soutien à distance](../07-Remote-Support/README.fr.md) : comment atteindre le PC de l'utilisateur pour l'étape 3.
+- [Runbook 22, accueil d'un nouvel employé et préparation de son poste de travail](../22-New-Employee-Workstation-Onboarding/README.fr.md) : la licence avec un emplacement d'utilisation, et la première inscription à la MFA avec un nouvel utilisateur.
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
