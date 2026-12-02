@@ -95,6 +95,8 @@
 | | ↳ [Loss budget and testing](20-Fiber-Optic-Basics/LOSS-BUDGET-AND-TESTING.md) | Calculate the loss a link may have, measure it with a light source and power meter, estimate it from the switch | Intermediate | 15–30 min |
 | 21 | [**IP Phone Provisioning Checklist**](21-IP-Phone-Provisioning/README.md) | Prepare the PBX account, provisioning file, switch port and voice DHCP scope, follow the first boot, test calls and record the phone | Intermediate | 15–30 min per phone |
 | | ↳ [DHCP options for IP phones](21-IP-Phone-Provisioning/DHCP-OPTIONS-FOR-PHONES.md) | Read and set options 66, 150 and 42 on Windows DHCP and Cisco IOS, prove a phone received them | Intermediate | 10–20 min |
+| 22 | [**New Employee Workstation Onboarding**](22-New-Employee-Workstation-Onboarding/README.md) | Check the request, create the accounts and license, give access by role groups, prepare the PC and the desk, register MFA with the user on the first day | Beginner–Intermediate | 2–4 h over several days |
+| | ↳ [Onboarding request, access and record](22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md) | Collect the request fields, turn a job into role groups, fill in the record the departure will undo | Beginner | 10–15 min |
 
 **Levels** match the badge at the top of each document. **Beginner**: first-line help desk, no administrator rights beyond the workstation. **Beginner–Intermediate**: the first steps are first-line, the later ones need admin rights or deeper knowledge. **Intermediate**: server, network device or tenant administration.
 
