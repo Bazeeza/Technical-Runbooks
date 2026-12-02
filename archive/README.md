@@ -12,6 +12,8 @@
 | [`abc-of-cybersecurity-notes.md`](abc-of-cybersecurity-notes.md) | Basic security awareness (updates, domains, passwords) | Public security awareness leaflet. The original source was not recorded. |
 | [`career-roadmap-notes.md`](career-roadmap-notes.md) | Self-study roadmap for a security career | Public online forum post. The author and the link were not recorded. |
 
+The three notes stay in English, as they were copied: they are not original texts, so they are not translated.
+
 ## Why an archive
 
 A runbook in this repository is written in original words, follows [TEMPLATE.md](../TEMPLATE.md) and cites the official documentation it was checked against. These notes do none of that, so they are separated from the runbooks instead of being presented as original content.

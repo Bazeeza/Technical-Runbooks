@@ -12,7 +12,7 @@
 | [`abc-of-cybersecurity-notes.md`](abc-of-cybersecurity-notes.md) | Sensibilisation de base à la sécurité (mises à jour, domaines, mots de passe) | Dépliant public de sensibilisation à la sécurité. La source d'origine n'a pas été notée. |
 | [`career-roadmap-notes.md`](career-roadmap-notes.md) | Plan d'autoformation pour une carrière en sécurité | Message public sur un forum en ligne. L'auteur et le lien n'ont pas été notés. |
 
-Les trois notes restent en anglais, telles qu'elles ont été copiées : ce ne sont pas des textes originaux, ils ne sont donc pas traduits.
+Les trois notes restent en anglais, telles qu'elles ont été copiées : ce ne sont pas des textes originaux, elles ne sont donc pas traduites.
 
 ## Pourquoi une archive
 
