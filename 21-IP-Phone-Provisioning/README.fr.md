@@ -200,6 +200,7 @@ Actions déjà faites                    :
 - [Préparation du réseau pour la voix](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.fr.md) : codecs, bande passante, QoS, VLAN voix et budget PoE
 - [11 Configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md) : la configuration des ports utilisateurs avec le VLAN voix
 - [16 Dépannage DNS et DHCP](../16-DNS-and-DHCP-Troubleshooting/README.fr.md) : quand le téléphone n'obtient pas d'adresse
+- [22 Accueil d'un nouvel employé et préparation de son poste de travail](../22-New-Employee-Workstation-Onboarding/README.fr.md) : le téléphone fait partie du bureau préparé avant la première journée
 
 ---
 

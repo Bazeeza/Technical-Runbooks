@@ -200,6 +200,7 @@ Actions already done                  :
 - [Voice network readiness](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.md): codecs, bandwidth, QoS, voice VLAN and PoE budget
 - [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.md): the user port configuration with the voice VLAN
 - [16 DNS and DHCP Troubleshooting](../16-DNS-and-DHCP-Troubleshooting/README.md): when the phone gets no address
+- [22 New Employee Workstation Onboarding](../22-New-Employee-Workstation-Onboarding/README.md): the phone is part of the desk prepared before the first day
 
 ---
 
