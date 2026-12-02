@@ -36,6 +36,19 @@ Réinstaller Windows 11 sur un poste de travail (nouveau disque, logiciel malvei
 - [ ] Les pilotes réseau du PC cible, sur une deuxième clé USB (au cas où Windows ne détecte pas la carte réseau)
 - [ ] La clé de récupération BitLocker, si le disque est chiffré et que des données doivent d'abord être lues
 
+Les sept étapes, et le moment à partir duquel l'ancien système n'existe plus :
+
+```mermaid
+flowchart LR
+    B[Sauvegarde vérifiée] --> S1[Étape 1<br/>compatibilité]
+    S1 --> S2[Étape 2<br/>clé USB]
+    S2 --> S3[Étape 3<br/>démarrage sur la clé]
+    S3 --> S4[Étape 4<br/>installateur]
+    S4 --> S5[Étape 5<br/>préparer le disque :<br/>données effacées]
+    S5 --> S6[Étape 6<br/>OOBE]
+    S6 --> S7[Étape 7<br/>liste de contrôle<br/>après installation]
+```
+
 ---
 
 ## Étape 1 — Vérifier la compatibilité matérielle
