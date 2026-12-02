@@ -268,7 +268,7 @@ Chaque push et chaque pull request sont vérifiés automatiquement par GitHub Ac
 | **lychee** (hebdomadaire, en ligne) | Liens vers la documentation des fabricants qui ont changé ou disparu ([workflow](.github/workflows/external-links.yml)) |
 | **PSScriptAnalyzer** | Erreurs et avertissements PowerShell, comme des verbes non approuvés ou des variables inutilisées ([paramètres](PSScriptAnalyzerSettings.psd1)) |
 | **Windows PowerShell 5.1** | Scripts qui ne seraient pas analysés par le shell par défaut de Windows 11 |
-| **Test-ReadmePair** | Documents traduits sans leur jumelle ou sans leurs boutons de langue, et liens relatifs vers un fichier absent ([script](scripts/Test-ReadmePair.ps1), [guide de style](docs/STYLE.fr.md)) |
+| **Test-ReadmePair** | Documents sans leur jumelle française (`-RequireTwin`, puisque tous les documents hors de `archive/` sont traduits), documents sans leurs boutons de langue, et liens relatifs vers un fichier absent ([script](scripts/Test-ReadmePair.ps1), [guide de style](docs/STYLE.fr.md)) |
 | **Pester** | Régressions dans les scripts du dépôt, testées sous PowerShell 7 et Windows PowerShell 5.1 ([tests](scripts/tests/Test-ReadmePair.Tests.ps1)) |
 
 ## Contribuer

@@ -63,7 +63,7 @@ npx markdownlint-cli2 "**/*.md"
 To check the language pairs and run the script tests locally (Pester 5 required):
 
 ```powershell
-.\scripts\Test-ReadmePair.ps1 -Path .
+.\scripts\Test-ReadmePair.ps1 -Path . -RequireTwin
 Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -SkipPublisherCheck
 Invoke-Pester -Path .\scripts\tests -Output Detailed
 ```
