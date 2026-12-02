@@ -136,9 +136,13 @@ Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 - Use groups by role (`GRP-Finance`), so access is consistent and easy to remove.
 - Grant the minimum needed: no administrator group "just in case".
 
+For the whole onboarding (license, workstation, desk, first-day session with the MFA registration), follow [runbook 22](../22-New-Employee-Workstation-Onboarding/README.md); its [role groups](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md#role-groups) give an example of groups by job.
+
 ## Case 4 — Employee departure
 
 Disable first, delete later: a disabled account can be restored if needed, a deleted one is much harder to recover.
+
+If the arrival was recorded with runbook 22, its [onboarding record](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md#using-the-record-at-the-departure) lists the accounts, groups, mailboxes, license and devices to undo.
 
 ```powershell
 $date = Get-Date -Format 'yyyy-MM-dd'

@@ -140,9 +140,13 @@ Le commentaire signifie : les accès sont donnés par des groupes, jamais direct
 - Utiliser des groupes par rôle (`GRP-Finance`), pour que les accès soient cohérents et faciles à retirer.
 - Accorder le minimum nécessaire : aucun groupe d'administrateurs « au cas où ».
 
+Pour tout l'accueil (licence, poste de travail, bureau, séance du premier jour avec l'inscription à la MFA), suivez le [runbook 22](../22-New-Employee-Workstation-Onboarding/README.fr.md) ; ses [groupes de rôle](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#groupes-de-rôle) donnent un exemple de groupes par poste.
+
 ## Cas 4 — Départ d'un employé
 
 Désactiver d'abord, supprimer plus tard : un compte désactivé peut être rétabli au besoin, un compte supprimé est beaucoup plus difficile à récupérer.
+
+Si l'arrivée a été consignée avec le runbook 22, sa [fiche d'accueil](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#utiliser-la-fiche-au-départ) liste les comptes, groupes, boîtes aux lettres, licence et appareils à défaire.
 
 ```powershell
 $date = Get-Date -Format 'yyyy-MM-dd'
