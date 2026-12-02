@@ -100,6 +100,7 @@ Règles Mermaid qui évitent les erreurs d'affichage sur GitHub :
 - Les deux versions ont **les mêmes sections dans le même ordre, les mêmes liens et les mêmes commandes**. Une modification d'une version est faite dans l'autre le même jour.
 - Les ancres changent avec la langue (`#verification` devient `#vérification`) : les liens vers une section sont vérifiés dans chaque version.
 - Une traduction est fidèle : rien n'est ajouté ni retiré. Un détail manquant est corrigé dans les deux versions.
+- Les formulaires à remplir dans un bloc `text` (le bloc d'escalade, une fiche de test ou d'incident) sont écrits par le lecteur, pas exécutés : leurs **libellés et leurs choix sont traduits** et leurs deux-points restent alignés, mais les commandes, les noms de cmdlets et les valeurs de sortie de script qu'ils citent (`ipconfig /all`, `pjsip show contacts`, `PASSED`) restent tels quels.
 
 ## 6. Confidentialité et exactitude
 
