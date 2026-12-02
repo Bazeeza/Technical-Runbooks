@@ -54,6 +54,19 @@ Le même ID d'événement peut vouloir dire deux choses différentes pour deux s
 | Information | 4 |
 | Verbose (Commentaires) | 5 |
 
+La procédure resserre la recherche à chaque étape, de tous les journaux jusqu'aux quelques événements qui vont dans le billet :
+
+```mermaid
+flowchart LR
+    T[Étape 1<br/>plage horaire] --> A[Étape 2<br/>Administrative Events]
+    A --> F[Étape 3<br/>filtrer un journal]
+    F --> P[Étape 4<br/>Get-WinEvent]
+    P --> D[Étape 5<br/>détails de l'événement]
+    D --> E[Étape 6<br/>exportation filtrée<br/>dans le billet]
+```
+
+L'étape 4 fait le travail des étapes 2 et 3 depuis un terminal : c'est plus rapide dans une session à distance, et son texte peut être collé dans le billet.
+
 ## Étape 1 — Définir la plage horaire
 
 Demander quand le problème s'est produit et transformer la réponse en plage horaire : « ce matin vers 9 h 30 » devient de 9 h à 10 h aujourd'hui. La plupart des journaux contiennent des milliers d'événements ; sans plage horaire, l'événement utile se perd dans le bruit. Un Warning qui apparaît chaque jour à la même heure sur tous les PC est rarement la cause d'un problème qui a commencé hier.

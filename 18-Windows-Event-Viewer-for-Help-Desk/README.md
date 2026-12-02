@@ -54,6 +54,19 @@ The same event ID can mean different things for two different sources: always no
 | Information | 4 |
 | Verbose | 5 |
 
+The procedure narrows the search at each step, from every log to the few events that go in the ticket:
+
+```mermaid
+flowchart LR
+    T[Step 1<br/>time window] --> A[Step 2<br/>Administrative Events]
+    A --> F[Step 3<br/>filter one log]
+    F --> P[Step 4<br/>Get-WinEvent]
+    P --> D[Step 5<br/>event details]
+    D --> E[Step 6<br/>filtered export<br/>in the ticket]
+```
+
+Step 4 does the work of steps 2 and 3 from a terminal: faster over a remote session, and its text can be pasted into the ticket.
+
 ## Step 1 — Set the time window
 
 Ask when the problem happened and turn the answer into a window: "this morning around 9:30" becomes 9:00 to 10:00 today. Most logs hold thousands of events; without a time window, the useful one is lost in the noise. A Warning that appears every day at the same time on every PC is rarely the cause of a problem that started yesterday.
