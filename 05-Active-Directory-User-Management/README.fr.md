@@ -41,6 +41,20 @@ Le commentaire signifie : Windows 10/11, PowerShell en administrateur.
 
 > Dans les exemples, l'utilisateur est `jdoe` et le domaine est `corp.example.com`. Remplacez-les par les vraies valeurs.
 
+Les quatre cas suivent la vie d'un compte, et chaque modification passe d'abord par l'étape 0 :
+
+```mermaid
+flowchart LR
+    REQ[Demande approuvée] --> C3[Cas 3 : créer,<br/>ajouter les groupes de rôle]
+    C3 --> ACT[Compte actif]
+    ACT -->|trop de mauvais mots de passe| C1[Cas 1 : déverrouiller,<br/>trouver la source]
+    ACT -->|mot de passe oublié| C2[Cas 2 : réinitialiser<br/>après l'étape 0]
+    C1 --> ACT
+    C2 --> ACT
+    ACT -->|départ de l'employé| C4[Cas 4 : désactiver, exporter<br/>et retirer les groupes, déplacer]
+    C4 -->|après la période de rétention| DEL[Supprimé]
+```
+
 ---
 
 ## Étape 0 — Vérifier l'identité de l'appelant (obligatoire)
