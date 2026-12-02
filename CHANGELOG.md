@@ -40,6 +40,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - Markdown workflow: `Test-ReadmePair.ps1` runs with `-RequireTwin`, so a new document without its French version fails the check.
+- French versions: the fill-in forms of runbooks 04, 06, 09, 10, 13 and 14 have translated labels, like the other runbooks, following a new rule of the style guide.
+- Runbooks 02, 03, 05 and 18 gain a diagram in both languages: installation steps, choice of installation method, account lifecycle, and the narrowing of an event log search.
 - README: levels and area colours are plain text (the colour table gives the hex code used by the diagram) instead of emoji, which screen readers announce one by one and which render differently on each platform.
 
 ## [1.0.0] - 2026-11-02

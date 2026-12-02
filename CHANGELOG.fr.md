@@ -40,6 +40,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 ### Modifié
 
 - Workflow Markdown : `Test-ReadmePair.ps1` est lancé avec `-RequireTwin`, donc un nouveau document sans sa version française fait échouer la vérification.
+- Versions françaises : les formulaires à remplir des runbooks 04, 06, 09, 10, 13 et 14 ont des libellés traduits, comme les autres runbooks, selon une nouvelle règle du guide de style.
+- Les runbooks 02, 03, 05 et 18 reçoivent un schéma dans les deux langues : étapes de l'installation, choix de la méthode d'installation, cycle de vie d'un compte, et resserrement d'une recherche dans les journaux d'événements.
 - README : les niveaux et les couleurs des domaines sont en texte simple (le tableau des couleurs donne le code hexadécimal utilisé par le schéma) au lieu d'emojis, que les lecteurs d'écran annoncent un par un et qui s'affichent différemment selon la plateforme.
 
 ## [1.0.0] - 2026-11-02
