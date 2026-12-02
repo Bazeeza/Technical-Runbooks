@@ -212,18 +212,18 @@ Beaucoup de téléphones affichent des statistiques d'appel pendant ou après un
 ## Informations à fournir lors d'une escalade
 
 ```text
-Extension and phone model             :
-Location (building / floor / jack)    :
-Phone address and VLAN                :
-Registered (pjsip show contacts)      : yes / no
-Internal calls / external calls       : works / fails
-Incoming / outgoing                   : works / fails
-SIP response code or screen message   :
-Audio: none / one-way (which side) / poor
-Time of a failed call                 :
-Other users affected                  : yes / no
-Recent change (router, move, phone)   :
-Actions already done                  :
+Poste téléphonique et modèle du téléphone    :
+Emplacement (bâtiment / étage / prise)       :
+Adresse et VLAN du téléphone                 :
+Enregistré (pjsip show contacts)             : oui / non
+Appels internes / appels externes            : fonctionne / échoue
+Entrants / sortants                          : fonctionne / échoue
+Code de réponse SIP ou message à l'écran     :
+Audio : aucun / unidirectionnel (quel côté) / mauvais
+Heure d'un appel échoué                      :
+Autres utilisateurs touchés                  : oui / non
+Changement récent (routeur, déménagement, téléphone) :
+Actions déjà faites                          :
 ```
 
 > [!NOTE]
