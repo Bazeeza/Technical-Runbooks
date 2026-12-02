@@ -109,17 +109,17 @@ Une valeur `ForwardingSmtpAddress` non vide, ou une règle que l'utilisateur n'a
 Copiez ce bloc dans le billet :
 
 ```text
-Phishing first response record
-Ticket / technician      :
-Reported by / time       :
-Message (subject, sender):
-Time received / opened   :
-User action              : A none / B clicked / C password or MFA / E attachment
-Actions taken (time)     : reported / scanned / reset / sessions revoked / MFA reviewed / rules checked / isolated
-Rules or forwarding found:
-Escalated to / time      :
-Other users affected     :
-Follow-up date           :
+Fiche de première intervention - hameçonnage
+Billet / technicien                 :
+Signalé par / heure                 :
+Message (objet, expéditeur)         :
+Heure de réception / d'ouverture    :
+Action de l'utilisateur             : A aucune / B clic / C mot de passe ou MFA / E pièce jointe
+Actions faites (heure)              : signalé / analysé / réinitialisé / sessions révoquées / MFA vérifiée / règles vérifiées / isolé
+Règles ou transfert trouvés         :
+Escaladé à / heure                  :
+Autres utilisateurs touchés         :
+Date du suivi                       :
 ```
 
 ## Ce qu'il ne faut pas faire
