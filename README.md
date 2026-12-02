@@ -7,11 +7,11 @@
 
 <p align="center">
   <b>Step-by-step IT procedures, written to be followed under pressure and reproduced by any technician.</b><br>
-  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support · DNS and DHCP · VLANs and trunks · Event logs · BitLocker · Fiber optics · IP phone provisioning
+  Help desk · Workstations · Networking · Cabling · Wi-Fi · VoIP · Cisco switching · Linux servers · Backup · Active Directory · Microsoft 365 · Phishing response · Printing · Remote support · DNS and DHCP · VLANs and trunks · Event logs · BitLocker · Fiber optics · IP phone provisioning · Employee onboarding
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Runbooks-21-3fe0a0?style=flat-square" alt="21 runbooks"/>
+  <img src="https://img.shields.io/badge/Runbooks-22-3fe0a0?style=flat-square" alt="22 runbooks"/>
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20Fran%C3%A7ais-2b9dff?style=flat-square" alt="English and French"/>
   <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Cisco-555?style=flat-square" alt="Windows, Linux, Cisco"/>
   <img src="https://img.shields.io/badge/Author-bazeeza-c792ea?style=flat-square" alt="Author: bazeeza"/>
@@ -26,7 +26,7 @@
 | Goal | Give any technician step-by-step IT procedures that can be followed under pressure and give the same result every time |
 | Technologies | Windows 11, Windows Server and Active Directory, PowerShell, BitLocker with Microsoft Entra ID and Intune, Microsoft 365 and Exchange Online, Cisco IOS, fiber optics and SFP transceivers, DHCP options for IP phones, Linux (OpenSSH, ufw, fail2ban, restic), Asterisk/FreePBX, Markdown, GitHub Actions |
 | Level | Beginner to Intermediate (given for each runbook in the [index](#runbooks)) |
-| Contents | 21 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
+| Contents | 22 runbooks with companion guides, PowerShell scripts and configuration files, a runbook [template](TEMPLATE.md), a [style guide](docs/STYLE.md) and automatic quality checks |
 | Status | Maintained: version 1.0.0 released on 2026-11-02, later changes in the [changelog](CHANGELOG.md) |
 | Start here | [04 Network Troubleshooting](04-Network-Troubleshooting/README.md), the runbook most of the others connect to |
 
@@ -222,6 +222,7 @@ Technical-Runbooks/
 ├── 19-BitLocker-Recovery/                   recovery key by key ID, key protectors, backup and rotation
 ├── 20-Fiber-Optic-Basics/                   fiber and connector types, cleaning, polarity, loss budget
 ├── 21-IP-Phone-Provisioning/                phone boot sequence, provisioning checklist, DHCP options
+├── 22-New-Employee-Workstation-Onboarding/  request, accounts and license, role groups, first-day session
 ├── archive/                                 early study notes from external sources, credited
 ├── docs/                                    documentation style guide (English and French)
 ├── scripts/                                 Test-ReadmePair.ps1 and its Pester tests (tests/)
@@ -235,7 +236,7 @@ Technical-Runbooks/
 └── README.fr.md                             French version
 ```
 
-Every translated `.md` file has its `.fr.md` twin in the same folder: the 21 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
+Every translated `.md` file has its `.fr.md` twin in the same folder: the 22 runbooks and their companion guides, plus `TEMPLATE.fr.md`, `CONTRIBUTING.fr.md`, `CHANGELOG.fr.md`, `docs/STYLE.fr.md` and `archive/README.fr.md`.
 
 | Folder | README |
 |---|---|
@@ -260,6 +261,7 @@ Every translated `.md` file has its `.fr.md` twin in the same folder: the 21 run
 | `19-BitLocker-Recovery/` | [README.md](19-BitLocker-Recovery/README.md) |
 | `20-Fiber-Optic-Basics/` | [README.md](20-Fiber-Optic-Basics/README.md) |
 | `21-IP-Phone-Provisioning/` | [README.md](21-IP-Phone-Provisioning/README.md) |
+| `22-New-Employee-Workstation-Onboarding/` | [README.md](22-New-Employee-Workstation-Onboarding/README.md) |
 | `archive/` | [README.md](archive/README.md) |
 
 ---
