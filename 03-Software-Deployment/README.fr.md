@@ -31,6 +31,21 @@ Cliquer « Suivant, Suivant, Terminer » sur vingt PC est lent et donne un résu
 - [ ] La liste des logiciels approuvés : n'installer que ce que l'organisation autorise
 - [ ] Un accès à Internet, ou au partage interne de logiciels pour les fichiers MSI
 
+Quelle méthode utiliser :
+
+```mermaid
+flowchart TD
+    S{Logiciel approuvé<br/>par l'organisation ?} -->|Non| STOP[Ne pas installer :<br/>demander l'approbation]
+    S -->|Oui| W{Paquet dans winget ?}
+    W -->|Oui| M1[Méthode 1 : winget]
+    W -->|Non| F{Type d'installateur}
+    F -->|fichier .msi| M2[Méthode 2 : msiexec<br/>avec un journal]
+    F -->|fichier .exe| EXE[Installateurs EXE :<br/>commutateur silencieux du fournisseur]
+    M1 --> V[Vérifier, puis consigner<br/>dans le billet]
+    M2 --> V
+    EXE --> V
+```
+
 ---
 
 ## Méthode 1 — winget (recommandée)
