@@ -31,7 +31,7 @@ The companion guide [Onboarding request, access and record](ONBOARDING-REQUEST-A
 ## Prerequisites
 
 - [ ] An **approved request** from HR or the manager, with the start date (see the [request fields](ONBOARDING-REQUEST-AND-RECORD.md#the-request))
-- [ ] Rights that match the tasks: create users in Active Directory (or User Administrator in Microsoft 365), **License Administrator** or **User Administrator** to assign licenses, **Authentication Administrator** to create a Temporary Access Pass
+- [ ] Rights that match the tasks: create users in Active Directory (or User Administrator in Microsoft 365), **License Administrator** or **User Administrator** to assign licenses, **Authentication Administrator** to create a Temporary Access Pass (the method itself is enabled in the policy by an Authentication Policy Administrator)
 - [ ] A workstation from stock, or a new one, and its asset number
 - [ ] For a desk phone: the items of [runbook 21](../21-IP-Phone-Provisioning/README.md#prerequisites)
 
@@ -99,7 +99,7 @@ Then check the license and the mailbox with [runbook 15, step 1](../15-Microsoft
 ## Step 3 — Give access through role groups
 
 - **Groups, never direct rights.** Add the user to the groups of their role (example in [role groups](ONBOARDING-REQUEST-AND-RECORD.md#role-groups)), as in [runbook 05, case 3](../05-Active-Directory-User-Management/README.md#case-3--new-employee). A right given directly to a user is invisible in the group list and is forgotten at the departure.
-- **Shared mailboxes.** Grant the permission the request asks for (Full Access, Send As or Send on Behalf) with [shared mailboxes and permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-1--grant-full-access).
+- **Shared mailboxes.** Add the user to the mailbox role group when one exists; otherwise grant the permission the request asks for (Full Access, Send As or Send on Behalf) with [shared mailboxes and permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-1--grant-full-access).
 - **Printers.** If printers are deployed by Group Policy with item-level targeting on a department group, the group membership is enough ([printers by GPO](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.md#step-3--target-the-right-users-optional)).
 - **No administrator rights.** A standard user account; administrator rights, if a role truly needs them, are a separate request with their own approval.
 
@@ -142,7 +142,7 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 
 1. **Check the identity** as the organization's procedure says (in person with the manager, or a photo ID), **before** giving any password. Write in the ticket how identity was checked.
 2. **First sign-in.** Give the temporary password orally or in a sealed envelope, never by e-mail. The user signs in to Windows and **chooses their own password** at once.
-3. **Register MFA.** The user opens [Security info](https://mysignins.microsoft.com/security-info) and adds their methods (the Microsoft Authenticator app, then a second method if the policy allows it). If the organization uses a **Temporary Access Pass** (the method must be enabled in the Authentication methods policy), an Authentication Administrator creates it in the **Microsoft Entra admin center** › **Entra ID** › **Users** › select the user › **Authentication methods** › **Add authentication method**. Its lifetime is set by the policy (1 hour by default), and it can be limited to a single use. Stay with the user until the registration is finished.
+3. **Register MFA.** The user opens [Security info](https://mysignins.microsoft.com/security-info) and adds their methods (the Microsoft Authenticator app, then a second method if the policy allows it). If the organization uses a **Temporary Access Pass** (the method must be enabled in the Authentication methods policy), an Authentication Administrator creates it in the **Microsoft Entra admin center** › **Entra ID** › **Users** › select the user › **Authentication methods** › **Add authentication method**. Its lifetime is chosen when it is created, between the minimum and maximum of the policy (1 hour by default), and it can be limited to a single use unless the policy already requires it. Stay with the user until the registration is finished.
 4. **Open the daily tools** with the user: Outlook (the mailbox and the shared mailboxes), Teams, OneDrive. If the organization redirects known folders to OneDrive, check that Desktop and Documents show the OneDrive sync status.
 5. **Test the desk**: print a test page, make a call from the desk phone, and receive one.
 6. **Three habits** to explain in two minutes:

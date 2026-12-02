@@ -31,7 +31,7 @@ Le guide complémentaire [Demande d'accueil, accès et fiche](ONBOARDING-REQUEST
 ## Prérequis
 
 - [ ] Une **demande approuvée** par les RH ou le gestionnaire, avec la date d'entrée en fonction (voir les [champs de la demande](ONBOARDING-REQUEST-AND-RECORD.fr.md#la-demande))
-- [ ] Des droits adaptés aux tâches : créer des utilisateurs dans Active Directory (ou User Administrator dans Microsoft 365), **License Administrator** ou **User Administrator** pour attribuer des licences, **Authentication Administrator** pour créer un Temporary Access Pass (passe d'accès temporaire)
+- [ ] Des droits adaptés aux tâches : créer des utilisateurs dans Active Directory (ou User Administrator dans Microsoft 365), **License Administrator** ou **User Administrator** pour attribuer des licences, **Authentication Administrator** pour créer un Temporary Access Pass (passe d'accès temporaire ; la méthode elle-même est activée dans la politique par un Authentication Policy Administrator)
 - [ ] Un poste de travail pris en stock, ou un neuf, et son numéro d'inventaire
 - [ ] Pour un téléphone de bureau : les éléments du [runbook 21](../21-IP-Phone-Provisioning/README.fr.md#prérequis)
 
@@ -101,7 +101,7 @@ Vérifiez ensuite la licence et la boîte aux lettres avec le [runbook 15, étap
 ## Étape 3 — Donner les accès par groupes de rôle
 
 - **Des groupes, jamais des droits directs.** Ajoutez l'utilisateur aux groupes de son rôle (exemple dans les [groupes de rôle](ONBOARDING-REQUEST-AND-RECORD.fr.md#groupes-de-rôle)), comme dans le [runbook 05, cas 3](../05-Active-Directory-User-Management/README.fr.md#cas-3--nouvel-employé). Un droit donné directement à un utilisateur est invisible dans la liste des groupes et est oublié au départ.
-- **Boîtes aux lettres partagées.** Accordez la permission demandée (Full Access, Send As ou Send on Behalf) avec [Boîtes aux lettres partagées et permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-1--accorder-full-access).
+- **Boîtes aux lettres partagées.** Ajoutez l'utilisateur au groupe de rôle de la boîte aux lettres s'il en existe un ; sinon, accordez la permission demandée (Full Access, Send As ou Send on Behalf) avec [Boîtes aux lettres partagées et permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-1--accorder-full-access).
 - **Imprimantes.** Si les imprimantes sont déployées par stratégie de groupe avec un ciblage au niveau de l'élément (item-level targeting) sur un groupe de service, l'appartenance au groupe suffit ([imprimantes par GPO](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.fr.md#étape-3--cibler-les-bons-utilisateurs-facultatif)).
 - **Aucun droit d'administrateur.** Un compte d'utilisateur standard ; les droits d'administrateur, si un rôle en a vraiment besoin, font l'objet d'une demande distincte avec sa propre approbation.
 
@@ -128,7 +128,7 @@ Dans tous les cas, avant que le PC quitte l'établi :
 2. **Applications standard** installées et vérifiées ([runbook 03](../03-Software-Deployment/README.fr.md#installer-un-ensemble-standard-dapplications-en-une-commande)), plus les applications que la demande liste pour le rôle.
 3. **BitLocker activé**, avec le mot de passe de récupération **sauvegardé** dans Active Directory ou Microsoft Entra ID ([vérifier la sauvegarde](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.fr.md#vérifier-que-le-mot-de-passe-de-récupération-est-sauvegardé)). Une clé qui n'est pas sauvegardée transforme le premier écran de récupération en données perdues.
 4. **Nom et domaine** selon la règle de nommage du site ([liste de vérification après l'installation, identité](../02-Windows-11-Clean-Installation/POST-INSTALL-CHECKLIST.fr.md#3-identité-du-poste)).
-5. **Connexion de test** avec un compte de technicien ou de test : le réseau, les lecteurs mappés et les imprimantes par GPO apparaissent, puis fermez la session.
+5. **Connexion de test** avec un compte de technicien ou de test : le réseau, les lecteurs réseau et les imprimantes par GPO apparaissent, puis fermez la session.
 
 **Résultat attendu :** un poste de travail à jour, chiffré, nommé, avec les applications standard, et son numéro d'inventaire consigné au nom du nouvel utilisateur.
 
@@ -146,7 +146,7 @@ Prévoyez de 20 à 30 minutes avec l'utilisateur, en personne si possible. Pour 
 
 1. **Vérifiez l'identité** selon la procédure de l'organisation (en personne avec le gestionnaire, ou une pièce d'identité avec photo), **avant** de donner un mot de passe. Inscrivez dans le billet comment l'identité a été vérifiée.
 2. **Première connexion.** Donnez le mot de passe temporaire de vive voix ou dans une enveloppe scellée, jamais par courriel. L'utilisateur se connecte à Windows et **choisit son propre mot de passe** immédiatement.
-3. **Inscription à la MFA.** L'utilisateur ouvre [Security info](https://mysignins.microsoft.com/security-info) (Informations de sécurité) et ajoute ses méthodes (l'application Microsoft Authenticator, puis une deuxième méthode si la politique le permet). Si l'organisation utilise un **Temporary Access Pass** (la méthode doit être activée dans la politique Authentication methods), un Authentication Administrator le crée dans le **centre d'administration Microsoft Entra** › **Entra ID** › **Users** › sélectionnez l'utilisateur › **Authentication methods** › **Add authentication method**. Sa durée de vie est fixée par la politique (1 heure par défaut), et il peut être limité à une seule utilisation. Restez avec l'utilisateur jusqu'à la fin de l'inscription.
+3. **Inscrivez la MFA.** L'utilisateur ouvre [Security info](https://mysignins.microsoft.com/security-info) (Informations de sécurité) et ajoute ses méthodes (l'application Microsoft Authenticator, puis une deuxième méthode si la politique le permet). Si l'organisation utilise un **Temporary Access Pass** (la méthode doit être activée dans la politique Authentication methods), un Authentication Administrator le crée dans le **centre d'administration Microsoft Entra** › **Entra ID** › **Users** › sélectionnez l'utilisateur › **Authentication methods** › **Add authentication method**. Sa durée de vie est choisie à la création, entre le minimum et le maximum de la politique (1 heure par défaut), et il peut être limité à une seule utilisation si la politique ne l'impose pas déjà. Restez avec l'utilisateur jusqu'à la fin de l'inscription.
 4. **Ouvrez les outils quotidiens** avec l'utilisateur : Outlook (la boîte aux lettres et les boîtes aux lettres partagées), Teams, OneDrive. Si l'organisation redirige les dossiers connus vers OneDrive, vérifiez que Bureau et Documents affichent l'état de synchronisation de OneDrive.
 5. **Testez le bureau** : imprimer une page de test, faire un appel depuis le téléphone de bureau, et en recevoir un.
 6. **Trois habitudes** à expliquer en deux minutes :

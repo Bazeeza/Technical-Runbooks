@@ -35,7 +35,7 @@ La demande est rédigée par les RH ou le gestionnaire, et approuvée avant la c
 | Titre et service | Comptable, Finances | Titre affiché dans le carnet d'adresses ; le service détermine les groupes de rôle |
 | Gestionnaire | Sam Lee | Approuve la demande et les accès, reçoit les informations du compte |
 | Lieu de travail | Siège social, 3e étage, bureau 3-14 | Unité d'organisation, imprimantes, prise réseau et téléphone |
-| Type d'emploi et date de fin | Contrat jusqu'au 2027-06-30 | Un compte qui a une date de fin peut être réglé pour expirer (`-AccountExpirationDate`). Le compte expire au début de la date donnée : indiquez le lendemain du dernier jour de travail |
+| Type d'emploi et date de fin | Contrat jusqu'au 2027-06-30 | Un compte qui a une date de fin peut être configuré pour expirer (`-AccountExpirationDate`). Le compte expire au début de la date donnée : indiquez le lendemain du dernier jour de travail |
 | Matériel | Ordinateur portable, station d'accueil, deux écrans, casque d'écoute, téléphone de bureau | Préparé et testé avant le premier jour |
 | Rôle ou accès nécessaires | Équipe des finances : application comptable, dossier partagé Finances, boîte aux lettres partagée `finance@` | Traduits en groupes de rôle, jamais copiés d'un collègue |
 | Licence | Le type de licence qu'utilise le rôle | Attribuée à l'avance, pour que la boîte aux lettres soit prête |
@@ -56,7 +56,7 @@ Un groupe de rôle regroupe tous les accès dont un poste a besoin. L'utilisateu
 | `GRP-AllStaff` | Intranet de l'entreprise, imprimantes communes | Tous les employés |
 
 > [!NOTE]
-> Un groupe qui reçoit des autorisations sur une boîte aux lettres partagée dans Exchange Online doit être un groupe de sécurité à extension messagerie. Full Access accordé à un groupe n'ajoute pas la boîte aux lettres dans Outlook automatiquement (pas de mappage automatique) : chaque membre l'ajoute une fois, comme dans [Boîtes aux lettres partagées et autorisations](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-1--accorder-full-access).
+> Un groupe qui reçoit des permissions sur une boîte aux lettres partagée dans Exchange Online doit être un groupe de sécurité à extension messagerie. Full Access accordé à un groupe n'ajoute pas la boîte aux lettres dans Outlook automatiquement (pas de mappage automatique) : chaque membre l'ajoute une fois, comme dans [Boîtes aux lettres partagées et permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-1--accorder-full-access).
 
 ```powershell
 # Give the access of the role
@@ -86,18 +86,18 @@ Date d'entrée en fonction                         : 2027-01-11
 Billet de demande / approuvé par                  : #12345 / Sam Lee, 2027-01-04
 Compte créé dans                                  : Active Directory, synchronisé / infonuagique seulement
 Unité d'organisation                              : OU=Users,OU=HeadOffice,DC=contoso,DC=com
-Expiration du compte                              : jamais / 2027-06-30
+Expiration du compte                              : jamais / 2027-07-01
 Licence (SkuPartNumber)                           :
 Emplacement d'utilisation                         : CA
-Groupes de rôle                                   : GRP-Finance, GRP-AllStaff
-Boîtes aux lettres partagées et permission        : finance@ (Full Access, Send As)
+Groupes de rôle                                   : GRP-Finance, GRP-Finance-Mailbox, GRP-AllStaff
+Boîtes aux lettres partagées et permission        : finance@ (Full Access, Send As, par GRP-Finance-Mailbox)
 Applications installées pour le rôle              :
 Poste de travail : modèle / inventaire / nom      :
 Mot de passe de récupération BitLocker sauvegardé : oui (AD / Entra ID)
 Bureau : prise / port du commutateur / poste      :
 Autre matériel et numéros d'inventaire            :
 Identité vérifiée le premier jour par             :
-MFA enregistrée par l'utilisateur                 : oui / type de méthode
+MFA inscrite par l'utilisateur                    : oui / type de méthode
 Suivi de la première semaine fait le              :
 ```
 
@@ -110,7 +110,7 @@ Chaque ligne de la fiche est une chose que le départ doit défaire :
 | Compte | Désactivé d'abord, supprimé après la période de conservation | [Runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé) |
 | Groupes de rôle | Exportés en CSV, puis retirés | [Runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé) |
 | Boîtes aux lettres partagées | Permissions retirées le jour même | [Boîtes aux lettres partagées, étape 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-4--retirer-laccès-quand-il-nest-plus-nécessaire) |
-| Licence | Retirée une fois la boîte aux lettres traitée (convertie en boîte aux lettres partagée ou conservée selon les règles de rétention), pour qu'elle soit libre pour le prochain employé. Une boîte aux lettres sans licence est supprimée après une période de grâce | Centre d'administration Microsoft 365 › **Licenses and apps** |
+| Licence | Retirée une fois la boîte aux lettres traitée (convertie en boîte aux lettres partagée ou conservée selon les règles de rétention), pour qu'elle soit libre pour le prochain employé. Une boîte aux lettres sans licence est supprimée après une période de grâce | Centre d'administration Microsoft 365 › **Users** › **Active users** › l'utilisateur › **Licenses and apps** |
 | Poste de travail et matériel | Retournés, vérifiés d'après les numéros d'inventaire, données traitées selon la procédure de départ, puis réinstallés | [Runbook 02](../02-Windows-11-Clean-Installation/README.fr.md) |
 | Téléphone de bureau et poste | Poste désactivé ou réattribué par l'équipe téléphonie, téléphone réinitialisé | [Runbook 21, retour arrière](../21-IP-Phone-Provisioning/README.fr.md#retour-arrière) |
 
@@ -120,7 +120,7 @@ Chaque ligne de la fiche est une chose que le départ doit défaire :
 
 - [ ] La demande contient tous les champs du tableau, et l'approbation se trouve dans le billet
 - [ ] Les groupes accordés correspondent aux groupes de rôle de la demande, et `Get-ADPrincipalGroupMembership` n'affiche aucun autre groupe
-- [ ] La fiche d'accueil est jointe au billet et ne contient aucun mot de passe, aucune passe ni aucune clé
+- [ ] La fiche d'accueil est jointe au billet et ne contient aucun mot de passe, aucun passe ni aucune clé
 
 ## Dépannage
 

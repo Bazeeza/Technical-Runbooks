@@ -84,11 +84,11 @@ Start date                            : 2027-01-11
 Request ticket / approved by          : #12345 / Sam Lee, 2027-01-04
 Account created in                    : Active Directory, synchronized / cloud only
 Organizational unit                   : OU=Users,OU=HeadOffice,DC=contoso,DC=com
-Account expires                       : never / 2027-06-30
+Account expires                       : never / 2027-07-01
 License (SkuPartNumber)               :
 Usage location                        : CA
-Role groups                           : GRP-Finance, GRP-AllStaff
-Shared mailboxes and permission       : finance@ (Full Access, Send As)
+Role groups                           : GRP-Finance, GRP-Finance-Mailbox, GRP-AllStaff
+Shared mailboxes and permission       : finance@ (Full Access, Send As, through GRP-Finance-Mailbox)
 Applications installed for the role   :
 Workstation: model / asset / name     :
 BitLocker recovery password backed up : yes (AD / Entra ID)
@@ -108,7 +108,7 @@ Every line of the record is something the departure has to undo:
 | Account | Disabled first, deleted after the retention period | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
 | Role groups | Exported to CSV, then removed | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
 | Shared mailboxes | Permissions removed the same day | [Shared mailboxes, step 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-4--remove-access-when-it-is-no-longer-needed) |
-| License | Removed once the mailbox is handled (converted to a shared mailbox or kept as the retention rules say), so it is free for the next employee. A mailbox without a license is deleted after a grace period | Microsoft 365 admin center › **Licenses and apps** |
+| License | Removed once the mailbox is handled (converted to a shared mailbox or kept as the retention rules say), so it is free for the next employee. A mailbox without a license is deleted after a grace period | Microsoft 365 admin center › **Users** › **Active users** › the user › **Licenses and apps** |
 | Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled | [Runbook 02](../02-Windows-11-Clean-Installation/README.md) |
 | Desk phone and extension | Extension disabled or reassigned by the telephony team, phone reset | [Runbook 21, rollback](../21-IP-Phone-Provisioning/README.md#rollback) |
 
