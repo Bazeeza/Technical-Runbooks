@@ -200,14 +200,14 @@ Ou **Paramètres → Imprimantes et scanners → (imprimante) → Imprimer une p
 ## Informations à fournir lors d'une escalade
 
 ```text
-Printer name / model / location :
-Connection type                 : local USB / direct TCP/IP / shared queue
-Scope                           : one user / every user of this printer
-Printer panel status            :
-Test-NetConnection result       : port 9100 or 631, True/False
-Driver name and version         :
-Event Viewer PrintService error : (attached)
-Actions already done            :
+Nom / modèle / emplacement de l'imprimante          :
+Type de connexion                                   : USB local / TCP/IP direct / file partagée
+Portée                                              : un utilisateur / tous les utilisateurs de cette imprimante
+État affiché sur le panneau de l'imprimante         :
+Résultat de Test-NetConnection                      : port 9100 ou 631, True/False
+Nom et version du pilote                            :
+Erreur PrintService de l'Observateur d'événements   : (en pièce jointe)
+Actions déjà faites                                 :
 ```
 
 ---
