@@ -42,6 +42,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Markdown workflow: `Test-ReadmePair.ps1` runs with `-RequireTwin`, so a new document without its French version fails the check.
 - French versions: the fill-in forms of runbooks 04, 06, 09, 10, 13 and 14 have translated labels, like the other runbooks, following a new rule of the style guide.
 - Runbooks 02, 03, 05 and 18 gain a diagram in both languages: installation steps, choice of installation method, account lifecycle, and the narrowing of an event log search.
+- Seventeen companion guides gain a diagram in both languages, so every guide of runbooks 01 to 22 except the command cheat sheet now has one: post-installation checklist, Remote Desktop with NLA, cable testing, RJ45 termination, wireless report, port security, restic, Windows backups, e-mail headers, Outlook profiles, DHCP scope and relay, native VLAN mismatch, common event IDs, BitLocker key protectors, loss budget, DHCP option 150 and onboarding role groups.
 - README: levels and area colours are plain text (the colour table gives the hex code used by the diagram) instead of emoji, which screen readers announce one by one and which render differently on each platform.
 
 ## [1.0.0] - 2026-11-02
