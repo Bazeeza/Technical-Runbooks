@@ -36,6 +36,22 @@ Produire chaque nuit, sur une autre machine, une copie chiffrée des dossiers im
 
 rsync seul est une copie, pas une sauvegarde avec historique. restic est l'outil utilisé ci-dessous.
 
+## Vue d'ensemble
+
+Comment l'exécution nocturne de l'étape 4 et les vérifications des étapes 5 et 6 atteignent le dépôt :
+
+```mermaid
+flowchart TD
+    T["restic-backup.timer<br/>02:30, Persistent=true"] --> S[restic-backup.service]
+    S --> P["ExecStartPre<br/>dpkg --get-selections"]
+    P --> B["ExecStart<br/>restic backup --tag nightly"]
+    B --> F["ExecStartPost<br/>restic forget --prune"]
+    B --> R[("Dépôt chiffré<br/>sur une autre machine")]
+    F --> R
+    C["Étape 5 - restic check"] -.-> R
+    R -.-> RT["Étape 6 - restic restore<br/>vers /tmp/restore-test"]
+```
+
 ## Étape 1 — Installer restic et créer le fichier de mot de passe
 
 ```bash

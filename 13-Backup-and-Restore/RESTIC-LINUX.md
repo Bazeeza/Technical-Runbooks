@@ -36,6 +36,22 @@ Produce, every night, an encrypted copy of the server's important folders that k
 
 rsync alone is a copy, not a backup with history. restic is the tool used below.
 
+## Overview
+
+How the nightly run of step 4 and the checks of steps 5 and 6 reach the repository:
+
+```mermaid
+flowchart TD
+    T["restic-backup.timer<br/>02:30, Persistent=true"] --> S[restic-backup.service]
+    S --> P["ExecStartPre<br/>dpkg --get-selections"]
+    P --> B["ExecStart<br/>restic backup --tag nightly"]
+    B --> F["ExecStartPost<br/>restic forget --prune"]
+    B --> R[("Encrypted repository<br/>on another machine")]
+    F --> R
+    C["Step 5 - restic check"] -.-> R
+    R -.-> RT["Step 6 - restic restore<br/>to /tmp/restore-test"]
+```
+
 ## Step 1 — Install restic and create the password file
 
 ```bash
