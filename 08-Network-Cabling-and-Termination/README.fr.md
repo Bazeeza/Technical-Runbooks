@@ -83,6 +83,19 @@ La limite Ethernet de 100 m vaut pour le **canal** complet : au plus **90 m** de
 
 ## Procédure
 
+```mermaid
+flowchart TD
+    A["Étape 1 - Couper et dénuder environ 25 mm"] --> B["Étape 2 - Détorsader et ordonner les fils, T568A ou T568B"]
+    B --> C["Étape 3 - Couper les fils à la bonne longueur"]
+    C --> D["Étape 4 - Insérer dans la fiche, vérifier avant de sertir"]
+    D --> E["Étape 5 - Sertir"]
+    E --> F["Étape 6 - Même schéma à l'autre extrémité, puis tester"]
+    F --> G{"Le testeur de câbles réussit ?"}
+    G -->|Oui| H["Étape 7 - Étiqueter les deux extrémités"]
+    G -->|Non| I["Couper la fiche et refaire la terminaison"]
+    I --> A
+```
+
 ### Étape 1 — Couper et dénuder
 
 Coupez le câble bien d'équerre avec la pince coupante à ras. Dénudez environ **25 mm (1 po)** de gaine avec la pince à dénuder, en la faisant tourner une fois autour du câble. Vérifiez qu'aucun isolant de conducteur n'est entaillé : une entaille peut causer un court-circuit plus tard.
