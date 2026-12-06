@@ -45,6 +45,20 @@ A help desk or field technician usually does **verification**. A cable that pass
 
 ## Procedure
 
+```mermaid
+flowchart TD
+    A["Step 1 - Prepare the tester: scheme, cable type, battery"] --> B["Step 2 - Connect both ends through known-good patch cords"]
+    B --> C{"Right jack found?"}
+    C -->|No| D["Tone generator and probe"]
+    D --> B
+    C -->|Yes| E["Step 3 - Run the test and read the wire map"]
+    E --> F{"Every pair pass, length plausible?"}
+    F -->|Yes| G["Step 5 - Record the result against the cable label"]
+    F -->|No| H["Step 4 - Identify the fault: open, short, reversed pair, crossed pairs, split pair, miswire"]
+    H --> I["Re-terminate, or replace the cable"]
+    I --> E
+```
+
 ### Step 1 — Prepare the tester
 
 Set the wiring scheme (T568A or T568B, the same as the installation), the cable type, and the test limit if the tester has one. Check that the battery is charged: a low battery can give false results on some testers.
