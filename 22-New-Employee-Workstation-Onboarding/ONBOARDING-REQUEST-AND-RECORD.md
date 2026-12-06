@@ -55,6 +55,19 @@ A role group gathers every access one job needs. The user is added to one or two
 | `GRP-Reception` | Reception shared folder, `info@` shared mailbox, lobby printer | Reception employees |
 | `GRP-AllStaff` | Company intranet, common printers | Every employee |
 
+The user receives rights only through the role groups, as in the commands below for a Finance employee:
+
+```mermaid
+flowchart LR
+    U[New Finance employee] --> G1[GRP-Finance]
+    U --> G2[GRP-AllStaff]
+    G1 --> R1[Finance shared folder]
+    G1 --> R2[Accounting application]
+    G1 --> R3["Finance printer (GPO targeting)"]
+    G2 --> R4[Company intranet]
+    G2 --> R5[Common printers]
+```
+
 > [!NOTE]
 > A group that receives shared mailbox permissions in Exchange Online must be a mail-enabled security group. Full Access given to a group does not add the mailbox to Outlook by itself (no auto-mapping): each member adds it once, as in [shared mailboxes and permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-1--grant-full-access).
 
