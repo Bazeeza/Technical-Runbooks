@@ -35,6 +35,19 @@ Donner à chaque machine Windows une sauvegarde adaptée à ce qu'elle contient,
 
 Dans un domaine, le logiciel de sauvegarde de l'entreprise, s'il y en a un, passe en premier : ces outils sont destinés aux petits sites, aux laboratoires et aux machines isolées.
 
+```mermaid
+flowchart TD
+    D{"Logiciel de sauvegarde de l'entreprise<br/>dans le domaine ?"} -->|Oui| CB[Il passe en premier]
+    D -->|Non| M{Quelle machine ?}
+    M -->|"Poste de travail d'un utilisateur"| FH["Option A - File History"]
+    M -->|Poste de travail avec OneDrive| OD["Sauvegarde des dossiers par OneDrive<br/>une synchronisation, pas une sauvegarde complète"]
+    M -->|"Windows Server (serveur de fichiers)"| WSB["Option B - Windows Server Backup<br/>(wbadmin)"]
+    M -->|"N'importe quelle machine, deuxième copie"| RC["Option C - miroir robocopy vers un NAS<br/>jamais la seule sauvegarde"]
+    FH --> T[Test de restauration dans un dossier séparé]
+    WSB --> T
+    T --> P["Test-RestoredFiles.ps1<br/>compare le dossier restauré et l'original"]
+```
+
 ## Option A — File History (poste de travail)
 
 1. Brancher le disque externe, ou préparer un partage réseau.
