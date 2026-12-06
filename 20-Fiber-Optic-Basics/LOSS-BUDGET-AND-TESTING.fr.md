@@ -133,6 +133,17 @@ Les mesures des modules optiques sont moins précises que celles d'un photomètr
 
 ## Lire le résultat
 
+```mermaid
+flowchart TD
+    M["Perte mesurée, par fibre<br/>et par longueur d'onde"] --> B{"Sous le<br/>bilan de perte ?"}
+    B -->|Oui| U{"Lien actif et stable ?"}
+    U -->|Oui| G["Le lien est bon :<br/>enregistrer les valeurs"]
+    U -->|"Non, lien en panne"| N["Pas un problème de perte : polarité,<br/>type de module optique ou configuration du port"]
+    B -->|Non| F{"Au-dessus du bilan<br/>sur combien de fibres ?"}
+    F -->|Une seule fibre| F1["Inspecter et nettoyer de nouveau ce chemin,<br/>puis un réflectomètre (OTDR) pour le localiser"]
+    F -->|Les deux fibres| F2["Nettoyer chaque raccordement,<br/>puis un réflectomètre (OTDR)"]
+```
+
 | Résultat | Signification | Suite |
 |---|---|---|
 | Perte sous le bilan, lien actif et stable | Le lien est bon | Enregistrer les valeurs pour la prochaine comparaison |

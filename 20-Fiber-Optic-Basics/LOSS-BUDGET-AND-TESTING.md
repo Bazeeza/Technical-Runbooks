@@ -125,6 +125,17 @@ The transceiver readings are less precise than a calibrated power meter. Use the
 
 ## Read the result
 
+```mermaid
+flowchart TD
+    M["Measured loss, per fiber<br/>and per wavelength"] --> B{"Below the<br/>loss budget?"}
+    B -->|Yes| U{"Link up and stable?"}
+    U -->|Yes| G["The link is good:<br/>record the values"]
+    U -->|"No, link down"| N["Not a loss problem: polarity,<br/>transceiver type or port configuration"]
+    B -->|No| F{"Above the budget<br/>on how many fibers?"}
+    F -->|One fiber only| F1["Inspect and clean that path again,<br/>then an OTDR to locate it"]
+    F -->|Both fibers| F2["Clean every connection,<br/>then an OTDR"]
+```
+
 | Result | Meaning | Next step |
 |---|---|---|
 | Loss below the budget, link up and stable | The link is good | Record the values for the next comparison |
