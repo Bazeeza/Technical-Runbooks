@@ -34,6 +34,23 @@ Un problème intermittent est rarement présent quand le technicien regarde. Win
 
 ## Procédure
 
+```mermaid
+flowchart TD
+    A["Étape 1 - netsh wlan show wlanreport"] --> B["Étape 2 - Graphique de synthèse : chercher une tendance"]
+    B --> C["Étape 3 - Lire les sections"]
+    C --> D{"Étape 4 - La raison de la déconnexion mentionne"}
+    D -->|"Utilisateur, demande de déconnexion ou Wi-Fi désactivé"| E["Normal : ignorer, sauf si l'utilisateur dit n'avoir rien fait"]
+    D -->|"Veille, alimentation ou retrait de la carte"| F["Gestion de l'alimentation : paramètre Power Management de la carte"]
+    D -->|"Perte du signal, point d'accès ou itinérance"| G["Couverture ou itinérance : Rssi au poste, signaler l'emplacement"]
+    D -->|"Authentification, sécurité ou clé"| H["Profil, mot de passe, certificat ou compte : étape 5 du runbook"]
+    D -->|"Pilote ou erreur interne"| I["Pilote Wi-Fi : le mettre à jour depuis le site du fabricant du PC"]
+    E --> J["Texte exact de la raison et son heure copiés dans le billet"]
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+```
+
 ### Étape 1 — Générer le rapport
 
 ```cmd

@@ -34,6 +34,23 @@ An intermittent problem is rarely there when the technician looks. Windows keeps
 
 ## Procedure
 
+```mermaid
+flowchart TD
+    A["Step 1 - netsh wlan show wlanreport"] --> B["Step 2 - Summary chart: look for a pattern"]
+    B --> C["Step 3 - Read the sections"]
+    C --> D{"Step 4 - The disconnection reason mentions"}
+    D -->|"User, disconnect request or Wi-Fi off"| E["Normal: ignore, unless the user says they did nothing"]
+    D -->|"Sleep, power or adapter removed"| F["Power management: adapter Power Management setting"]
+    D -->|"Signal lost, access point or roaming"| G["Coverage or roaming: Rssi at the desk, report the location"]
+    D -->|"Authentication, security or a key"| H["Profile, password, certificate or account: runbook step 5"]
+    D -->|"Driver or internal error"| I["Wi-Fi driver: update it from the PC manufacturer"]
+    E --> J["Exact reason text and its time copied into the ticket"]
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+```
+
 ### Step 1 — Generate the report
 
 ```cmd
