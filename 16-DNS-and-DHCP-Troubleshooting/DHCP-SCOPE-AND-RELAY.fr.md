@@ -24,6 +24,19 @@
 
 L'étape 3 du [runbook DNS et DHCP](README.fr.md) a établi que le problème ne concerne pas un seul PC : un portable reconnu fonctionnel ne reçoit pas d'adresse non plus, ou tout un VLAN est touché. Cette page vérifie les quatre éléments qui peuvent couper le DHCP pour de nombreux utilisateurs à la fois, du serveur jusqu'au réseau, et indique lesquels le soutien technique peut corriger et lesquels relèvent d'une décision des administrateurs.
 
+```mermaid
+flowchart TD
+    S1{"Étape 1 - service Running<br/>et serveur autorisé ?"} -->|Non autorisé| N1[Le serveur ne distribue aucune adresse]
+    S1 -->|Oui| S2{"Étape 2 - étendue Active<br/>et pas pleine ?"}
+    S2 -->|"Épuisée"| E2["Escalade avec PercentageInUse<br/>et LeaseDuration"]
+    S2 -->|Oui| S3{"Étape 3 - options 3, 6 et 15<br/>correctes ?"}
+    S3 -->|Non| E3["Corriger l'option de l'étendue<br/>(administrateurs)"]
+    S3 -->|Oui| S4{"Étape 4 - bail pour<br/>cette adresse MAC ?"}
+    S4 -->|"Oui, encore valide"| P["Problème entre le serveur<br/>et le PC, ou sur le PC"]
+    S4 -->|Aucun bail| S5{"Étape 5 - ip helper-address<br/>sur la SVI ?"}
+    S5 -->|"Aucune ligne, ou l'adresse d'un ancien serveur"| E5["Ajouter ip helper-address<br/>(équipe réseau)"]
+```
+
 ## Prérequis
 
 - [ ] Un accès en lecture au serveur DHCP : le groupe **DHCP Users** existe pour un accès en lecture seule, ce qui empêche toute modification par erreur

@@ -24,6 +24,19 @@
 
 Step 3 of the [DNS and DHCP runbook](README.md) found that the problem is not one PC: a known good laptop gets no address either, or a whole VLAN is affected. This page checks the four things that can break DHCP for many users at once, from the server to the network, and says which ones the help desk may fix and which ones are decisions for the administrators.
 
+```mermaid
+flowchart TD
+    S1{"Step 1 - service Running<br/>and server authorized?"} -->|Not authorized| N1[The server hands out no addresses]
+    S1 -->|Yes| S2{"Step 2 - scope Active<br/>and not full?"}
+    S2 -->|"Exhausted"| E2["Escalate with PercentageInUse<br/>and LeaseDuration"]
+    S2 -->|Yes| S3{"Step 3 - options 3, 6 and 15<br/>right?"}
+    S3 -->|No| E3["Correct the scope option<br/>(administrators)"]
+    S3 -->|Yes| S4{"Step 4 - lease for<br/>this MAC address?"}
+    S4 -->|"Yes, still valid"| P["Problem between the server<br/>and the PC, or on the PC"]
+    S4 -->|No lease at all| S5{"Step 5 - ip helper-address<br/>on the SVI?"}
+    S5 -->|"No line, or an old server address"| E5["Add ip helper-address<br/>(network team)"]
+```
+
 ## Prerequisites
 
 - [ ] Read access to the DHCP server: the **DHCP Users** group exists for read-only access, so no change can be made by mistake
