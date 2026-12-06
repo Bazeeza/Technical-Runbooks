@@ -29,6 +29,23 @@ Le nom et l'adresse affichés dans la liste des messages sont écrits par l'exp�
 1. Le message vient-il vraiment du domaine qu'il prétend ?
 2. Si quelqu'un répond, où va la réponse ?
 
+Qui écrit quel en-tête, de l'origine à la boîte aux lettres :
+
+```mermaid
+sequenceDiagram
+    participant S as Expéditeur
+    participant O as Serveur d'envoi, saut 1
+    participant M as Serveurs de messagerie en cours de route
+    participant R as Système de messagerie destinataire
+    participant U as Boîte aux lettres de l'utilisateur
+    S->>O: From, Reply-To et nom affiché, écrits par l'expéditeur
+    O->>M: Return-Path et une ligne Received
+    M->>R: chaque serveur ajoute une ligne Received au-dessus
+    R->>R: vérifie le domaine de l'expéditeur, ajoute Authentication-Results au-dessus
+    R->>U: message livré
+    Note over U: lire les lignes Received de bas en haut
+```
+
 > [!WARNING]
 > Travaillez seulement sur les **en-têtes**. Ne cliquez sur aucun lien, n'ouvrez aucune pièce jointe, ne scannez aucun code QR et ne répondez pas, même « pour tester ». Pour savoir où mène un lien, survolez-le et lisez l'adresse affichée au bas de la fenêtre, ou laissez l'équipe de sécurité l'analyser.
 
