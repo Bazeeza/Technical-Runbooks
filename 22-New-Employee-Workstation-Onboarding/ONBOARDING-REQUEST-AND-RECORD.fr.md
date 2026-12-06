@@ -55,6 +55,19 @@ Un groupe de rôle regroupe tous les accès dont un poste a besoin. L'utilisateu
 | `GRP-Reception` | Dossier partagé de la réception, boîte aux lettres partagée `info@`, imprimante du hall d'entrée | Employés de la réception |
 | `GRP-AllStaff` | Intranet de l'entreprise, imprimantes communes | Tous les employés |
 
+L'utilisateur ne reçoit des droits qu'à travers les groupes de rôle, comme dans les commandes ci-dessous pour un employé des Finances :
+
+```mermaid
+flowchart LR
+    U[Nouvel employé des Finances] --> G1[GRP-Finance]
+    U --> G2[GRP-AllStaff]
+    G1 --> R1[Dossier partagé Finances]
+    G1 --> R2[Application comptable]
+    G1 --> R3["Imprimante des Finances (ciblage par GPO)"]
+    G2 --> R4["Intranet de l'entreprise"]
+    G2 --> R5[Imprimantes communes]
+```
+
 > [!NOTE]
 > Un groupe qui reçoit des permissions sur une boîte aux lettres partagée dans Exchange Online doit être un groupe de sécurité à extension messagerie. Full Access accordé à un groupe n'ajoute pas la boîte aux lettres dans Outlook automatiquement (pas de mappage automatique) : chaque membre l'ajoute une fois, comme dans [Boîtes aux lettres partagées et permissions](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-1--accorder-full-access).
 

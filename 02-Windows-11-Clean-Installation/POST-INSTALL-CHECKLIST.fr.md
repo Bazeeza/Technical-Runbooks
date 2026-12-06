@@ -26,6 +26,23 @@ Une liste de vérification retire le « j'ai oublié » du travail : chaque post
 
 > Toutes les commandes se lancent dans **PowerShell en tant qu'administrateur**, sauf indication contraire.
 
+Les six sections, dans l'ordre :
+
+```mermaid
+flowchart TD
+    A["Étape 1 - Mises à jour et pilotes"] --> B["Étape 2 - Activation"]
+    B --> C["Étape 3 - Renommer le PC"]
+    C --> D{"Jonction"}
+    D -->|"Active Directory local"| E["Jonction au domaine avec Add-Computer"]
+    D -->|"Entra ID / Intune"| F["Accès Professionnel ou Scolaire, Connecter"]
+    E --> G["Noter le numéro de série et l'étiquette d'inventaire"]
+    F --> G
+    G --> H["Étape 4 - Sécurité : Defender, pare-feu, BitLocker, utilisateur standard"]
+    H --> I["Étape 5 - Applications et configuration de l'utilisateur"]
+    I --> J["Étape 6 - Vérification finale"]
+    J --> K["Billet mis à jour, puis fermé avec la confirmation de l'utilisateur"]
+```
+
 ---
 
 ## 1. Mises à jour et pilotes

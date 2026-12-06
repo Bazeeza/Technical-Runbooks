@@ -115,6 +115,17 @@ A recovery password read over the phone is known to at least two people. Replace
 
 The order matters: **add and back up the new password before removing the old one**, so the drive is never left without a backed-up way back in.
 
+```mermaid
+flowchart TD
+    A["Recovery password read over the phone"] --> P{"Policy rotates it<br/>after use?"}
+    P -->|Yes| AUTO["Replaced by the policy"]
+    P -->|No| S1["Step 1 - Note the ID<br/>of the old password"]
+    S1 --> S2["Step 2 - Add a new<br/>recovery password"]
+    S2 --> S3["Step 3 - Back up the new one"]
+    S3 --> S4["Step 4 - Confirm the new ID<br/>in the admin center"]
+    S4 --> S5["Step 5 - Remove each old ID"]
+```
+
 ```powershell
 # 1. Note the ID of the old recovery password
 $old = (Get-BitLockerVolume -MountPoint C:).KeyProtector |

@@ -45,6 +45,20 @@ Un technicien de soutien ou de terrain fait habituellement de la **vérification
 
 ## Procédure
 
+```mermaid
+flowchart TD
+    A["Étape 1 - Préparer le testeur : schéma, type de câble, pile"] --> B["Étape 2 - Brancher les deux extrémités par des cordons réputés bons"]
+    B --> C{"Bonne prise trouvée ?"}
+    C -->|Non| D["Générateur de tonalité et sonde"]
+    D --> B
+    C -->|Oui| E["Étape 3 - Lancer le test et lire le schéma de câblage"]
+    E --> F{"Chaque paire réussie, longueur plausible ?"}
+    F -->|Oui| G["Étape 5 - Noter le résultat au nom de l'étiquette du câble"]
+    F -->|Non| H["Étape 4 - Identifier le défaut : ouvert, court-circuit, paire inversée, paires croisées, paire séparée, erreur de câblage"]
+    H --> I["Refaire la terminaison, ou remplacer le câble"]
+    I --> E
+```
+
 ### Étape 1 — Préparer le testeur
 
 Réglez le schéma de câblage (T568A ou T568B, le même que l'installation), le type de câble et la limite de test si le testeur en a une. Vérifiez que la pile est chargée : une pile faible peut donner de faux résultats sur certains testeurs.

@@ -47,6 +47,20 @@ Before changing anything on the PC, open **Outlook on the web** with the same ac
 
 **Expected result:** you know whether to work on the PC or on the account.
 
+On the PC, the symptom leads to the next step of this guide:
+
+```mermaid
+flowchart TD
+    W{"Outlook on the web<br/>works?"} -->|"No, same problem"| ACC["Runbook 15, account checks"]
+    W -->|"Yes, the client"| SYM{Symptom in classic Outlook}
+    SYM -->|Stays on Loading profile| S2["Step 2 - outlook.exe /safe"]
+    S2 -->|Works in safe mode| ADD[Disable the add-ins one by one]
+    SYM -->|Endless password prompts| S3["Step 3 - new profile<br/>keep the old one"]
+    S2 -->|Still fails| S3
+    SYM -->|"Old mail missing,<br/>disk almost full"| S4["Step 4 - Cached Exchange Mode<br/>and offline period"]
+    SYM -->|One folder never updates| S5["Step 5 - rebuild the .ost file"]
+```
+
 ## Step 2 — Start in safe mode
 
 Safe mode starts Outlook without add-ins and without the reading pane customizations. Close Outlook, then run:

@@ -49,6 +49,19 @@ Comment lire le résultat :
 - **1074 avant le redémarrage** : quelqu'un ou quelque chose l'a demandé. Le nom du processus montre souvent Windows Update ou un agent de gestion : c'est une question de stratégie, pas une panne.
 - **41 et 6008, sans 1074** : le redémarrage n'était pas planifié. Dans les détails de l'événement 41, un `BugcheckCode` autre que 0 signale un écran bleu, également indiqué par un événement `BugCheck` 1001. Un `BugcheckCode` de 0 oriente vers un blocage, un problème d'alimentation ou une mise hors tension forcée ; l'article de Microsoft sur l'Event ID 41 explique comment les distinguer.
 
+La même lecture sous forme d'arbre de décision :
+
+```mermaid
+flowchart TD
+    A["Le PC a redémarré tout seul"] --> B{"1074 avant le redémarrage ?"}
+    B -->|Oui| C["Redémarrage planifié : le message nomme<br/>le processus ou l'utilisateur"]
+    C --> C1["Question de stratégie, pas une panne"]
+    B -->|"Non : 41 et 6008"| D{"BugcheckCode dans<br/>les détails de l'événement 41 ?"}
+    D -->|"Autre que 0"| E["Écran bleu, également indiqué<br/>par un événement BugCheck 1001"]
+    D -->|"0"| F["Blocage, problème d'alimentation<br/>ou mise hors tension forcée"]
+    F --> G["Article de Microsoft sur l'Event ID 41<br/>pour les distinguer"]
+```
+
 ```powershell
 Get-WinEvent -FilterHashtable @{
     LogName   = 'System'

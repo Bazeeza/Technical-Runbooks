@@ -83,6 +83,19 @@ The 100 m Ethernet limit is for the whole **channel**: at most **90 m** of perma
 
 ## Procedure
 
+```mermaid
+flowchart TD
+    A["Step 1 - Cut and strip about 25 mm"] --> B["Step 2 - Untwist and order the wires, T568A or T568B"]
+    B --> C["Step 3 - Trim the wires to length"]
+    C --> D["Step 4 - Insert into the plug, check before crimping"]
+    D --> E["Step 5 - Crimp"]
+    E --> F["Step 6 - Same scheme on the other end, then test"]
+    F --> G{"Cable tester passes?"}
+    G -->|Yes| H["Step 7 - Label both ends"]
+    G -->|No| I["Cut the plug off and terminate again"]
+    I --> A
+```
+
 ### Step 1 — Cut and strip
 
 Cut the cable square with the flush cutter. Strip about **25 mm (1 in.)** of jacket with the stripper, turning it once around the cable. Check that no conductor insulation is nicked: a nick can short later.

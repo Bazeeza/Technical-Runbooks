@@ -38,6 +38,22 @@ Remote Desktop opens a **full Windows session** on another computer, with the te
 
 **Why NLA matters:** without NLA, the computer starts a full logon screen for anyone who reaches port 3389, before knowing who they are. With NLA, the credentials are checked first, which uses fewer resources on the host and reduces the exposure to attacks on the logon screen. Microsoft recommends keeping it enabled.
 
+The connection that the procedure below builds:
+
+```mermaid
+sequenceDiagram
+    participant T as Technician PC (mstsc)
+    participant FW as Windows Firewall on the host
+    participant H as RDP host
+    T->>FW: TCP 3389, from the internal network or the VPN
+    FW->>H: allowed only from the restricted range (step 3)
+    H-->>T: credential prompt (NLA)
+    T->>H: account in Remote Desktop Users or Administrators (step 2)
+    H->>H: credentials checked before the session is created
+    H-->>T: full Windows session
+    T->>H: Start, user icon, Sign out (step 5)
+```
+
 ## Prerequisites
 
 - [ ] Administrator rights on the target computer (to change the setting)

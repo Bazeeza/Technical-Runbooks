@@ -26,6 +26,23 @@ A checklist removes "I forgot" from the job: every workstation leaves the bench 
 
 > All commands run in **PowerShell as administrator** unless noted otherwise.
 
+The six sections, in order:
+
+```mermaid
+flowchart TD
+    A["Step 1 - Updates and drivers"] --> B["Step 2 - Activation"]
+    B --> C["Step 3 - Rename the PC"]
+    C --> D{"Join"}
+    D -->|"On-premises Active Directory"| E["Domain join with Add-Computer"]
+    D -->|"Entra ID / Intune"| F["Access work or school, Connect"]
+    E --> G["Record serial number and asset tag"]
+    F --> G
+    G --> H["Step 4 - Security: Defender, firewall, BitLocker, standard user"]
+    H --> I["Step 5 - Applications and user setup"]
+    I --> J["Step 6 - Final verification"]
+    J --> K["Ticket updated, then closed with the user's confirmation"]
+```
+
 ---
 
 ## 1. Updates and drivers

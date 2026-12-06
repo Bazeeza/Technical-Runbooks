@@ -24,6 +24,22 @@
 
 The [baseline](README.md) protects every user port with **port security** (a maximum number of MAC addresses) and **BPDU guard** (no switch may be plugged into a user port). When one of them reacts, the user only sees "the network is down". This page explains what the switch did, how to prove it and how to recover without simply switching the protection off.
 
+```mermaid
+flowchart TD
+    A["A user port stops working"] --> B["Step 1 - show interfaces status: connected, or err-disabled with its reason"]
+    B --> C["Step 2 - show port-security: counters and last source address"]
+    C --> D["Step 3 - Identify the extra device: MAC table, CDP, log"]
+    D --> E{"What you find"}
+    E -->|"New PC replaced the old one"| F["Step 4 - clear port-security dynamic"]
+    E -->|"Dock plus the PC"| G["Legitimate: one network connection, not both"]
+    E -->|"Small switch or home router"| H["Remove it"]
+    H --> I["Step 4 - shutdown, then no shutdown"]
+    E -->|"Unknown device"| J["Do not recover the port: escalate as a possible security incident"]
+    F --> K["Ticket names the device and what was done with it"]
+    G --> K
+    I --> K
+```
+
 ## Prerequisites
 
 - [ ] Console or SSH access to the switch, privileged EXEC (`enable`) for the recovery steps

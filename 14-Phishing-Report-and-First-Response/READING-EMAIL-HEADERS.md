@@ -29,6 +29,23 @@ The name and the address shown in the message list are written by the sender, so
 1. Did the message really come from the domain it claims?
 2. If someone answers, where does the answer go?
 
+Who writes which header, from the origin to the mailbox:
+
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant O as Sending server, hop 1
+    participant M as Mail servers along the way
+    participant R as Receiving mail system
+    participant U as User's mailbox
+    S->>O: From, Reply-To and display name, written by the sender
+    O->>M: Return-Path and a Received line
+    M->>R: each server adds a Received line on top
+    R->>R: checks the sender's domain, adds Authentication-Results on top
+    R->>U: message delivered
+    Note over U: read the Received lines from the bottom to the top
+```
+
 > [!WARNING]
 > Work only on the **headers**. Do not click a link, open an attachment, scan a QR code or reply, even "to test". To read where a link goes, hover over it and read the address shown at the bottom of the window, or let the security team analyze it.
 

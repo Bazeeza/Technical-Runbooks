@@ -35,6 +35,19 @@ Give every Windows machine a backup that matches what it holds, and a restore th
 
 On a domain, the company backup software, if there is one, comes first: these tools are for small sites, labs and single machines.
 
+```mermaid
+flowchart TD
+    D{"Company backup software<br/>on the domain?"} -->|Yes| CB[It comes first]
+    D -->|No| M{Which machine?}
+    M -->|User workstation| FH["Option A - File History"]
+    M -->|Workstation with OneDrive| OD["OneDrive folder backup<br/>a sync, not a full backup"]
+    M -->|"Windows Server (file server)"| WSB["Option B - Windows Server Backup<br/>(wbadmin)"]
+    M -->|"Any machine, second copy"| RC["Option C - robocopy mirror to a NAS<br/>never the only backup"]
+    FH --> T[Restore test to a separate folder]
+    WSB --> T
+    T --> P["Test-RestoredFiles.ps1<br/>compares restored folder and original"]
+```
+
 ## Option A — File History (workstation)
 
 1. Connect the external disk, or have a network share ready.

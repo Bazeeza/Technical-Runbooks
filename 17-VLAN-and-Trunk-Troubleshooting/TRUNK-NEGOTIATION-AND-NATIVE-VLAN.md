@@ -82,6 +82,16 @@ The native VLAN is the only VLAN sent **untagged** on the trunk. If one end uses
 - CDP reports the mismatch with a `%CDP-4-NATIVE_VLAN_MISMATCH` log message;
 - spanning tree can also put the port in an inconsistent state for the VLANs concerned, listed by `show spanning-tree inconsistentports`, and stop forwarding them until the ends agree.
 
+```mermaid
+flowchart LR
+    A["First switch<br/>native VLAN 998"] -->|untagged frames from VLAN 998| L[Trunk link]
+    L -->|enter in VLAN 1| B["Second switch<br/>native VLAN 1"]
+    B -.-> J["VLAN 998 and VLAN 1<br/>joined by accident"]
+    B -.-> C["CDP log message<br/>%CDP-4-NATIVE_VLAN_MISMATCH"]
+    B -.-> ST["Spanning tree<br/>inconsistent port, stops forwarding"]
+    J --> FIX["Align both ends<br/>on the site standard"]
+```
+
 **Expected result:** the `Native vlan` column of `show interfaces trunk` shows the same value on both switches, no new mismatch message, and no inconsistent port.
 
 > [!WARNING]

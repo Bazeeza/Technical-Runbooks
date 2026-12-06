@@ -82,6 +82,15 @@ Set-DhcpServerv4OptionValue -ComputerName dhcp01 -ScopeId 192.168.20.0 -OptionId
 
 Lancer `Add-DhcpServerv4OptionDefinition` seulement quand la première commande renvoie une erreur indiquant que l'option n'existe pas. Avec plusieurs serveurs de provisionnement, donner les adresses sous forme de liste : `-Value 192.168.1.20, 192.168.1.21`.
 
+```mermaid
+flowchart TD
+    A["Get-DhcpServerv4OptionDefinition<br/>-OptionId 150"] --> B{"Erreur : l'option<br/>n'existe pas ?"}
+    B -->|Oui| C["Add-DhcpServerv4OptionDefinition<br/>une fois sur ce serveur"]
+    B -->|"Non, déjà définie"| D["Set-DhcpServerv4OptionValue<br/>dans l'étendue voix"]
+    C --> D
+    D --> E["Get-DhcpServerv4OptionValue affiche<br/>l'option 150 avec sa valeur"]
+```
+
 **Résultat attendu :** `Get-DhcpServerv4OptionValue -ComputerName dhcp01 -ScopeId 192.168.20.0` affiche maintenant la nouvelle option avec sa valeur.
 
 ## Sur un pool DHCP Cisco IOS

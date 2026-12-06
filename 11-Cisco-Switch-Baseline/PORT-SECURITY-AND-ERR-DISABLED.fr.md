@@ -24,6 +24,22 @@
 
 La [configuration de base](README.fr.md) protège chaque port utilisateur avec la **sécurité des ports** (un nombre maximal d'adresses MAC) et **BPDU guard** (aucun commutateur ne peut être branché sur un port utilisateur). Quand l'une d'elles réagit, l'utilisateur voit seulement que « le réseau est en panne ». Cette page explique ce que le commutateur a fait, comment le prouver et comment rétablir le port sans simplement désactiver la protection.
 
+```mermaid
+flowchart TD
+    A["Un port utilisateur cesse de fonctionner"] --> B["Étape 1 - show interfaces status : connected, ou err-disabled avec sa raison"]
+    B --> C["Étape 2 - show port-security : compteurs et dernière adresse source"]
+    C --> D["Étape 3 - Identifier l'appareil en trop : table MAC, CDP, journal"]
+    D --> E{"Ce que vous trouvez"}
+    E -->|"Un nouveau PC a remplacé l'ancien"| F["Étape 4 - clear port-security dynamic"]
+    E -->|"Station d'accueil plus le PC"| G["Légitime : une seule connexion réseau, pas les deux"]
+    E -->|"Petit commutateur ou routeur domestique"| H["Le retirer"]
+    H --> I["Étape 4 - shutdown, puis no shutdown"]
+    E -->|"Appareil inconnu"| J["Ne pas rétablir le port : escalader comme incident de sécurité possible"]
+    F --> K["Le billet nomme l'appareil et ce qui en a été fait"]
+    G --> K
+    I --> K
+```
+
 ## Prérequis
 
 - [ ] Un accès console ou SSH au commutateur, en mode EXEC privilégié (`enable`) pour les étapes de rétablissement
