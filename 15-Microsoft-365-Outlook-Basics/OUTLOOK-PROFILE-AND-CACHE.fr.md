@@ -47,6 +47,20 @@ Avant de modifier quoi que ce soit sur le PC, ouvrez **Outlook sur le web** avec
 
 **Résultat attendu :** vous savez s'il faut travailler sur le PC ou sur le compte.
 
+Sur le PC, le symptôme mène à l'étape suivante de ce guide :
+
+```mermaid
+flowchart TD
+    W{"Outlook sur le web<br/>fonctionne ?"} -->|"Non, même problème"| ACC["Runbook 15, vérifications du compte"]
+    W -->|"Oui, le client"| SYM{Symptôme dans Outlook classique}
+    SYM -->|Reste sur Loading profile| S2["Étape 2 - outlook.exe /safe"]
+    S2 -->|Fonctionne en mode sans échec| ADD[Désactiver les compléments un par un]
+    SYM -->|Demandes de mot de passe sans fin| S3["Étape 3 - nouveau profil<br/>garder l'ancien"]
+    S2 -->|Échoue encore| S3
+    SYM -->|"Anciens courriels absents,<br/>disque presque plein"| S4["Étape 4 - mode Exchange mis en cache<br/>et période hors connexion"]
+    SYM -->|Un dossier ne se met jamais à jour| S5["Étape 5 - reconstruire le fichier .ost"]
+```
+
 ## Étape 2 — Démarrer en mode sans échec
 
 Le mode sans échec démarre Outlook sans compléments et sans les personnalisations du volet de lecture. Fermez Outlook, puis lancez :
