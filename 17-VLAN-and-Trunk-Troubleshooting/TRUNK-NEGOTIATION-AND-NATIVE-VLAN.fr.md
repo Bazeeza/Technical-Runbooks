@@ -82,6 +82,16 @@ Le VLAN natif est le seul VLAN envoyé **sans étiquette** sur la liaison trunk.
 - CDP signale l'incohérence par un message de journal `%CDP-4-NATIVE_VLAN_MISMATCH` ;
 - le spanning tree peut aussi placer le port dans un état incohérent pour les VLAN concernés, listés par `show spanning-tree inconsistentports`, et cesser de les transmettre jusqu'à ce que les extrémités concordent.
 
+```mermaid
+flowchart LR
+    A["Premier commutateur<br/>VLAN natif 998"] -->|trames non étiquetées depuis le VLAN 998| L[Liaison trunk]
+    L -->|entrent dans le VLAN 1| B["Second commutateur<br/>VLAN natif 1"]
+    B -.-> J["VLAN 998 et VLAN 1<br/>reliés par accident"]
+    B -.-> C["Message de journal CDP<br/>%CDP-4-NATIVE_VLAN_MISMATCH"]
+    B -.-> ST["Spanning tree<br/>port incohérent, cesse de transmettre"]
+    J --> FIX["Aligner les deux extrémités<br/>sur la norme du site"]
+```
+
 **Résultat attendu :** la colonne `Native vlan` de `show interfaces trunk` affiche la même valeur sur les deux commutateurs, aucun nouveau message d'incohérence, et aucun port incohérent.
 
 > [!WARNING]
