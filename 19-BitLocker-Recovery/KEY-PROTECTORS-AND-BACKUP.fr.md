@@ -119,6 +119,17 @@ Un mot de passe de récupération lu au téléphone est connu d'au moins deux pe
 
 L'ordre est important : **ajouter et sauvegarder le nouveau mot de passe avant de retirer l'ancien**, pour que le disque ne reste jamais sans porte de secours sauvegardée.
 
+```mermaid
+flowchart TD
+    A["Mot de passe de récupération lu au téléphone"] --> P{"Une stratégie le renouvelle<br/>après utilisation ?"}
+    P -->|Oui| AUTO["Remplacé par la stratégie"]
+    P -->|Non| S1["Étape 1 - Noter l'ID<br/>de l'ancien mot de passe"]
+    S1 --> S2["Étape 2 - Ajouter un nouveau<br/>mot de passe de récupération"]
+    S2 --> S3["Étape 3 - Sauvegarder le nouveau"]
+    S3 --> S4["Étape 4 - Confirmer le nouvel ID<br/>dans le centre d'administration"]
+    S4 --> S5["Étape 5 - Retirer chaque ancien ID"]
+```
+
 ```powershell
 # 1. Note the ID of the old recovery password
 $old = (Get-BitLockerVolume -MountPoint C:).KeyProtector |
