@@ -38,6 +38,22 @@ Le Bureau à distance ouvre une **session Windows complète** sur un autre ordin
 
 **Pourquoi NLA est important :** sans NLA, l'ordinateur démarre un écran d'ouverture de session complet pour quiconque atteint le port 3389, avant de savoir de qui il s'agit. Avec NLA, les identifiants sont vérifiés d'abord, ce qui consomme moins de ressources sur l'hôte et réduit l'exposition aux attaques contre l'écran d'ouverture de session. Microsoft recommande de le garder activé.
 
+La connexion que construit la procédure ci-dessous :
+
+```mermaid
+sequenceDiagram
+    participant T as PC du technicien (mstsc)
+    participant FW as Pare-feu Windows de l'hôte
+    participant H as Hôte RDP
+    T->>FW: TCP 3389, depuis le réseau interne ou le VPN
+    FW->>H: autorisé seulement depuis la plage restreinte (étape 3)
+    H-->>T: demande d'identifiants (NLA)
+    T->>H: compte membre de Remote Desktop Users ou d'Administrators (étape 2)
+    H->>H: identifiants vérifiés avant la création de la session
+    H-->>T: session Windows complète
+    T->>H: Démarrer, icône de l'utilisateur, Se déconnecter (étape 5)
+```
+
 ## Prérequis
 
 - [ ] Des droits d'administrateur sur l'ordinateur cible (pour modifier le réglage)
