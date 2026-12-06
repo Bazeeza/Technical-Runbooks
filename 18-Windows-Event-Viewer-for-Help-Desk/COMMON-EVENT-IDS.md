@@ -49,6 +49,19 @@ How to read the result:
 - **1074 before the restart**: someone or something asked for it. The process name often shows Windows Update or a management agent: it is a policy question, not a fault.
 - **41 and 6008, no 1074**: the restart was not planned. In the details of event 41, a `BugcheckCode` other than 0 means a blue screen, also shown by a `BugCheck` 1001 event. A `BugcheckCode` of 0 points to a freeze, a power problem or a forced power off; Microsoft's Event ID 41 article explains how to tell them apart.
 
+The same reading as a decision flow:
+
+```mermaid
+flowchart TD
+    A["The PC restarted by itself"] --> B{"1074 before the restart?"}
+    B -->|Yes| C["Planned restart: the message names<br/>the process or the user"]
+    C --> C1["Policy question, not a fault"]
+    B -->|"No: 41 and 6008"| D{"BugcheckCode in<br/>the details of event 41?"}
+    D -->|"Other than 0"| E["Blue screen, also shown<br/>by a BugCheck 1001 event"]
+    D -->|"0"| F["Freeze, power problem<br/>or forced power off"]
+    F --> G["Microsoft's Event ID 41 article<br/>to tell them apart"]
+```
+
 ```powershell
 Get-WinEvent -FilterHashtable @{
     LogName   = 'System'
