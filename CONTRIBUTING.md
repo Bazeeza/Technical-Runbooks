@@ -29,6 +29,7 @@ Open an issue with the **[Report an error in a runbook](https://github.com/Bazee
 | Use only generic values (`<USERNAME>`, `contoso.local`, `192.0.2.0/24`) | Public documentation must never expose a real network |
 | Warn before any destructive step and give a rollback | Data protection comes before speed |
 | Diagrams in Mermaid, code blocks with a language (`powershell`, `bash`, `text`) | Diagrams stay editable and commands are highlighted |
+| End each runbook with *Previous · Contents · Next* links, and each companion guide with a link back to its runbook; a new runbook also updates the *Next* link of the one before it | A reader who reaches the end of a page always knows where to go next |
 
 ## Scripts
 
