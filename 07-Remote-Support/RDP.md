@@ -159,3 +159,5 @@ Disable-NetFirewallRule -DisplayGroup 'Remote Desktop'
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 07: Remote Support with Quick Assist](README.md) · [Contents](../README.md#runbooks) · [See also: Security checklist](SECURITY-CHECKLIST.md)

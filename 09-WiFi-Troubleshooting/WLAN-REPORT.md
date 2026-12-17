@@ -121,3 +121,5 @@ Nothing to undo: the report only reads the event history and writes an HTML file
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 09: Wi-Fi Troubleshooting](README.md) · [Contents](../README.md#runbooks)

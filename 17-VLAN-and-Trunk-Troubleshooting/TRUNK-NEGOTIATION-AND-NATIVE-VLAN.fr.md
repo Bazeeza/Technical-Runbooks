@@ -155,3 +155,5 @@ Avant toute modification, copier dans le billet la sortie de `show running-confi
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 17 : Dépannage des VLAN et des liaisons trunk (Cisco IOS)](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

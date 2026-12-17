@@ -166,3 +166,5 @@ Les étapes 1 à 4 ne font que lire. La modification du relais de l'étape 5 s'a
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 16 : Dépannage DNS et DHCP (Windows)](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Enregistrements DNS et localisateur de contrôleur de domaine](DNS-RECORDS-AND-DC-LOCATOR.fr.md)

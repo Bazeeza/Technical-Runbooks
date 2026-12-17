@@ -185,3 +185,5 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 19 : Procédure de récupération BitLocker](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

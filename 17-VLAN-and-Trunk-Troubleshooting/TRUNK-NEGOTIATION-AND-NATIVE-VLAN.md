@@ -155,3 +155,5 @@ Before any change, copy `show running-config interface <port>` of **both** ends 
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 17: VLAN and Trunk Troubleshooting (Cisco IOS)](README.md) · [Contents](../README.md#runbooks)

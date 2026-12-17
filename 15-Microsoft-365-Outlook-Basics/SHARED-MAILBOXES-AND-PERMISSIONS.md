@@ -135,3 +135,5 @@ Classic Outlook may keep showing the mailbox for a while, with errors when it is
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 15: Microsoft 365 and Outlook Basics](README.md) · [Contents](../README.md#runbooks) · [See also: Outlook profiles and Cached Exchange Mode](OUTLOOK-PROFILE-AND-CACHE.md)

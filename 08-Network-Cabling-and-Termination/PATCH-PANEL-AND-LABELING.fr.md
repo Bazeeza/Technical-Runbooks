@@ -122,3 +122,5 @@ Une mauvaise terminaison est coupée et refaite avec du câble neuf pris dans la
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 08 : Câblage réseau et terminaison](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Test des câbles et défauts du schéma de câblage](CABLE-TESTING.fr.md)

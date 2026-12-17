@@ -170,3 +170,5 @@ This page only reads messages. Turn off the SIP logger (`pjsip set logger off`) 
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 10: VoIP / SIP Phone Troubleshooting](README.md) · [Contents](../README.md#runbooks) · [See also: Voice network readiness](VOICE-NETWORK-READINESS.md)

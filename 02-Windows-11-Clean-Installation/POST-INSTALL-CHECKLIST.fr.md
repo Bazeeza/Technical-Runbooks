@@ -129,3 +129,5 @@ Pour un PC préparé pour un nouvel employé, les éléments de cette section qu
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 02 : Installation propre de Windows 11](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

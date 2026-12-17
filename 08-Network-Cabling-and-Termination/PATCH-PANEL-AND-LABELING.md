@@ -122,3 +122,5 @@ A bad termination is cut off and redone with fresh cable from the service loop. 
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 08: Network Cabling and Termination](README.md) · [Contents](../README.md#runbooks) · [See also: Cable testing and wire map faults](CABLE-TESTING.md)

@@ -155,3 +155,5 @@ Select the old profile again in **Mail (Microsoft Outlook)** › **Show Profiles
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 15: Microsoft 365 and Outlook Basics](README.md) · [Contents](../README.md#runbooks) · [See also: Shared mailboxes and permissions](SHARED-MAILBOXES-AND-PERMISSIONS.md)

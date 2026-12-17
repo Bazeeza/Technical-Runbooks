@@ -205,3 +205,5 @@ rsync -aAXH --delete /srv/data/ backup@<backup-server>:/srv/mirror/data/
 ---
 
 <sub>Fait partie du [runbook 13, Sauvegarde et restauration](README.fr.md) · Écrit par bazeeza</sub>
+
+[← Retour au runbook 13 : Sauvegarde et restauration](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Sauvegardes Windows](WINDOWS-BACKUP.fr.md)

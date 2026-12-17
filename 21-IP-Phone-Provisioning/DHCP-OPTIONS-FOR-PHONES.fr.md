@@ -172,3 +172,5 @@ Sur Cisco IOS, retirer une option avec la forme `no` dans le pool, par exemple `
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 21 : Liste de contrôle pour le provisionnement d'un téléphone IP](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

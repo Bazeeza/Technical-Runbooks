@@ -152,3 +152,5 @@ Cette page ne fait que lire le DNS : il n'y a rien à annuler. Vider le cache du
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 16 : Dépannage DNS et DHCP (Windows)](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Étendues DHCP, baux et relais](DHCP-SCOPE-AND-RELAY.fr.md)

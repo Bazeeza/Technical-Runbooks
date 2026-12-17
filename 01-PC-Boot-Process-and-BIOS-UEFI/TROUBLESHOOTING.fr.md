@@ -164,3 +164,5 @@ Une escalade précise évite de refaire les mêmes tests et fait réparer l'appa
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 01 : Démarrage du PC et BIOS / UEFI](README.fr.md) · [Sommaire](../README.fr.md#runbooks)
