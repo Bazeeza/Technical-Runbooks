@@ -83,6 +83,7 @@ Sous l'arborescence, un tableau ou une liste donne un lien vers chaque sous-READ
 | Encadrés | `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` pour ce qu'il ne faut pas manquer |
 | Schémas | Mermaid quand les fichiers permettent de le dessiner sans rien inventer |
 | Navigation | Dans une série, un pied de page `← Précédent · Sommaire · Suivant →` (`← Previous · Contents · Next →` en anglais) |
+| Pages rattachées | Une page qui dépend d'un document principal (guide annexe, page de résultats, exercice) se termine par un lien de retour vers celui-ci et vers le sommaire, plus *Voir aussi* quand elle a une page voisine |
 | Emoji | Aucun dans les textes publics : les lecteurs d'écran les annoncent un par un et leur rendu change selon la plateforme |
 
 Règles Mermaid qui évitent les erreurs d'affichage sur GitHub :
