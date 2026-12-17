@@ -145,3 +145,5 @@ This page only checks the network. Changes to QoS, VLANs or PoE are made by the 
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 10: VoIP / SIP Phone Troubleshooting](README.md) · [Contents](../README.md#runbooks) · [See also: Reading a SIP call](SIP-CALL-FLOW.md)

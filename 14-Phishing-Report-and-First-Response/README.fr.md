@@ -160,3 +160,5 @@ Les actions de confinement peuvent être conservées sans risque. Si un compte a
 - [Runbook 15, notions de base de Microsoft 365 et d'Outlook](../15-Microsoft-365-Outlook-Basics/README.fr.md) : inscription à la MFA, boîtes aux lettres partagées et client Outlook.
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 13 Sauvegarde et restauration](../13-Backup-and-Restore/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 15 Notions de base de Microsoft 365 et d'Outlook →](../15-Microsoft-365-Outlook-Basics/README.fr.md)

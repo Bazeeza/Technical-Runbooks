@@ -36,6 +36,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - 22 New Employee Workstation Onboarding, in English and French: the approved request, accounts and license with a usage location, access through role groups, workstation and desk preparation, a first-day session where the user changes the password and registers MFA (with a Temporary Access Pass when the organization uses one), and the follow-up; a guide to the request fields, role groups and the onboarding record that the departure uses as its checklist.
 - README index, connection diagram, structure and error report form list runbooks 16 to 21.
 - README index, connection diagram, structure and error report form list runbook 22.
+- *Previous · Contents · Next* links at the end of runbooks 01 to 22, and a link back to the runbook (with the sibling guide, when there are two) at the end of each companion guide, in both languages, as the style guide asks for a series. The contributing guide gives the rule for the next runbook.
 
 ### Changed
 

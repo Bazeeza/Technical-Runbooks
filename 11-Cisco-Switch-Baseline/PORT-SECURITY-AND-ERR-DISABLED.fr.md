@@ -167,3 +167,5 @@ Rétablir un port ne change pas la configuration. Si un site décide d'augmenter
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 11 : Configuration de base d'un commutateur Cisco](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

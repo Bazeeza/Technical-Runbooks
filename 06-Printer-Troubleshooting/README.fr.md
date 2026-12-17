@@ -213,3 +213,5 @@ Actions déjà faites                                 :
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 05 Gestion des comptes Active Directory](../05-Active-Directory-User-Management/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 07 Soutien à distance avec Assistance rapide →](../07-Remote-Support/README.fr.md)

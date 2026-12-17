@@ -127,3 +127,5 @@ A failed termination is cut off and redone: keep a few centimetres of slack at e
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 08: Network Cabling and Termination](README.md) · [Contents](../README.md#runbooks) · [See also: Patch panels and labeling](PATCH-PANEL-AND-LABELING.md)

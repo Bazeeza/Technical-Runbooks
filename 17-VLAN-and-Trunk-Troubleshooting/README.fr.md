@@ -204,3 +204,5 @@ Actions déjà faites                  :
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 16 Dépannage DNS et DHCP (Windows)](../16-DNS-and-DHCP-Troubleshooting/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 18 L'Observateur d'événements de Windows pour le soutien technique →](../18-Windows-Event-Viewer-for-Help-Desk/README.fr.md)

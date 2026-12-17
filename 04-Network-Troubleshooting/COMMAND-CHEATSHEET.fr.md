@@ -95,3 +95,5 @@ Le sens de chaque réponse, et l'ordre dans lequel lancer ces commandes, sont ex
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 04 : Dépannage réseau](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

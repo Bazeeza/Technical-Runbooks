@@ -158,3 +158,5 @@ A clean installation cannot be undone: the old partitions are gone once step 5 i
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 01 PC Boot Process and BIOS / UEFI](../01-PC-Boot-Process-and-BIOS-UEFI/README.md) · [Contents](../README.md#runbooks) · [Next: 03 Software Deployment (winget and MSI) →](../03-Software-Deployment/README.md)

@@ -127,3 +127,5 @@ Une terminaison qui échoue est coupée et refaite : gardez pour cela quelques c
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 08 : Câblage réseau et terminaison](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Panneaux de brassage et étiquetage](PATCH-PANEL-AND-LABELING.fr.md)

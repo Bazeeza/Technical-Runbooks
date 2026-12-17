@@ -124,3 +124,5 @@ gpresult /r /scope user
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 06: Printer Troubleshooting](README.md) · [Contents](../README.md#runbooks)

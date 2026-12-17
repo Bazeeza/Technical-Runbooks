@@ -183,3 +183,5 @@ A bad RJ45 termination cannot be repaired: cut the plug off just behind it and t
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 07 Remote Support with Quick Assist](../07-Remote-Support/README.md) · [Contents](../README.md#runbooks) · [Next: 09 Wi-Fi Troubleshooting →](../09-WiFi-Troubleshooting/README.md)

@@ -78,3 +78,5 @@ This applies when a user reports a session they did not request, or when the tec
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 07: Remote Support with Quick Assist](README.md) · [Contents](../README.md#runbooks) · [See also: Remote Desktop with NLA](RDP.md)

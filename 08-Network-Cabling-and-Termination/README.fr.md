@@ -183,3 +183,5 @@ Une mauvaise terminaison RJ45 ne se répare pas : coupez la fiche juste derrièr
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 07 Soutien à distance avec Assistance rapide](../07-Remote-Support/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 09 Dépannage Wi-Fi →](../09-WiFi-Troubleshooting/README.fr.md)

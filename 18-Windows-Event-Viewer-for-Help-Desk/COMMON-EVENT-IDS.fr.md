@@ -177,3 +177,5 @@ Cette page ne fait que lire les journaux : il n'y a rien à annuler.
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 18 : L'Observateur d'événements de Windows pour le soutien technique](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

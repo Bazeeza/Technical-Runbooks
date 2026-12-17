@@ -166,3 +166,5 @@ Steps 1 to 4 only read. The relay change of step 5 is undone with `no ip helper-
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 16: DNS and DHCP Troubleshooting (Windows)](README.md) · [Contents](../README.md#runbooks) · [See also: DNS records and the domain controller locator](DNS-RECORDS-AND-DC-LOCATOR.md)

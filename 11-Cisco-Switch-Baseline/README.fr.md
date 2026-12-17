@@ -212,3 +212,5 @@ copy running-config startup-config
 - [**Projets-Runbooks**](https://github.com/Bazeeza/Projets-Runbooks) : notes de laboratoire en français des cours de réseautique (VLAN, ACL, NAT, OSPF, router on a stick).
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 10 Dépannage des téléphones VoIP / SIP](../10-VoIP-SIP-Phone-Troubleshooting/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 12 Renforcement de base d'un serveur Linux →](../12-Linux-Server-Hardening/README.fr.md)

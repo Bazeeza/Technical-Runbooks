@@ -29,6 +29,7 @@ Ouvrez une issue avec le formulaire **[Report an error in a runbook](https://git
 | N'utiliser que des valeurs génériques (`<USERNAME>`, `contoso.local`, `192.0.2.0/24`) | Une documentation publique ne doit jamais exposer un vrai réseau |
 | Avertir avant toute étape destructrice et donner un retour arrière | La protection des données passe avant la vitesse |
 | Schémas en Mermaid, blocs de code avec un langage (`powershell`, `bash`, `text`) | Les schémas restent modifiables et les commandes sont colorées |
+| Terminer chaque runbook par des liens *Précédent · Sommaire · Suivant*, et chaque guide annexe par un lien de retour vers son runbook ; un nouveau runbook met aussi à jour le lien *Suivant* du précédent | Le lecteur qui arrive au bas d'une page sait toujours où aller ensuite |
 
 ## Scripts
 

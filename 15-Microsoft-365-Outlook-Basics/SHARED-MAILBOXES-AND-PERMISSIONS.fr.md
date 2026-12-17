@@ -141,3 +141,5 @@ Outlook classique peut continuer d'afficher la boîte aux lettres pendant un cer
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 15 : Notions de base de Microsoft 365 et d'Outlook](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Profils Outlook et mode Exchange mis en cache](OUTLOOK-PROFILE-AND-CACHE.fr.md)

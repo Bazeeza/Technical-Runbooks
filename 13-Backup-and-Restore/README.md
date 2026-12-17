@@ -199,3 +199,5 @@ Backups and restore tests do not change the live data when the restore goes to a
 - [**Projets-Runbooks**](https://github.com/Bazeeza/Projets-Runbooks): French lab notes, including AWS services.
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 12 Linux Server Hardening Basics](../12-Linux-Server-Hardening/README.md) · [Contents](../README.md#runbooks) · [Next: 14 Phishing Report and First Response →](../14-Phishing-Report-and-First-Response/README.md)

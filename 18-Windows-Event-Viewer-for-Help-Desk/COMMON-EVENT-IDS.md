@@ -177,3 +177,5 @@ This page only reads the logs: there is nothing to undo.
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 18: Windows Event Viewer for Help Desk](README.md) · [Contents](../README.md#runbooks)

@@ -160,3 +160,5 @@ A precise escalation avoids repeating the same tests and gets the device repaire
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 01: PC Boot Process and BIOS / UEFI](README.md) · [Contents](../README.md#runbooks)

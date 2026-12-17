@@ -170,3 +170,5 @@ Cette page ne fait que lire des messages. Désactivez l'enregistreur SIP (`pjsip
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 10 : Dépannage des téléphones VoIP / SIP](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Préparation du réseau pour la voix](VOICE-NETWORK-READINESS.fr.md)

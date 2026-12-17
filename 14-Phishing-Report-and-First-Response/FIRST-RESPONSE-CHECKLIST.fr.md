@@ -135,3 +135,5 @@ Date du suivi                       :
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 14 : Signalement d'hameçonnage et première intervention](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Lire les en-têtes d'un courriel](READING-EMAIL-HEADERS.fr.md)

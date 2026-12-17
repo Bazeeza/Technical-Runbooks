@@ -188,3 +188,5 @@ Actions already done            :
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 18 Windows Event Viewer for Help Desk](../18-Windows-Event-Viewer-for-Help-Desk/README.md) · [Contents](../README.md#runbooks) · [Next: 20 Fiber Optic Basics →](../20-Fiber-Optic-Basics/README.md)

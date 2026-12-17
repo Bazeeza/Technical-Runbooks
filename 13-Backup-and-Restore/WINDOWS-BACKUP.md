@@ -139,3 +139,5 @@ Files edited between the backup and the test appear as `Different`. Choose a fol
 ---
 
 <sub>Part of [runbook 13, Backup and Restore](README.md) · Written by bazeeza</sub>
+
+[← Back to runbook 13: Backup and Restore](README.md) · [Contents](../README.md#runbooks) · [See also: Linux backups with restic](RESTIC-LINUX.md)

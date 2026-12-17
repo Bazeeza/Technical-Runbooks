@@ -83,6 +83,7 @@ Under the tree, a table or a list gives a link to every sub-README, because link
 | Call-outs | `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` for what must not be missed |
 | Diagrams | Mermaid when the files allow it to be drawn without inventing anything |
 | Navigation | In a series, a footer `← Previous · Contents · Next →` (`← Précédent · Sommaire · Suivant →` in French) |
+| Companion pages | A page that belongs to a main document (annex guide, result page, exercise) ends with a link back to it and to the contents, plus *See also* when it has a sibling page |
 | Emoji | None in public texts: screen readers announce them one by one and they render differently on each platform |
 
 Mermaid rules that avoid rendering errors on GitHub:

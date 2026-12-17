@@ -152,3 +152,5 @@ This page only reads DNS: there is nothing to undo. Clearing the client cache on
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Back to runbook 16: DNS and DHCP Troubleshooting (Windows)](README.md) · [Contents](../README.md#runbooks) · [See also: DHCP scopes, leases and relay](DHCP-SCOPE-AND-RELAY.md)

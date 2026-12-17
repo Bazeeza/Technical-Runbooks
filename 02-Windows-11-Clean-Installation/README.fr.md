@@ -160,3 +160,5 @@ Une installation propre ne peut pas être annulée : les anciennes partitions di
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 01 Démarrage du PC et BIOS / UEFI](../01-PC-Boot-Process-and-BIOS-UEFI/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 03 Déploiement de logiciels (winget et MSI) →](../03-Software-Deployment/README.fr.md)

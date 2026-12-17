@@ -232,3 +232,5 @@ Actions already done                  :
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 09 Wi-Fi Troubleshooting](../09-WiFi-Troubleshooting/README.md) · [Contents](../README.md#runbooks) · [Next: 11 Cisco Switch Baseline →](../11-Cisco-Switch-Baseline/README.md)

@@ -220,3 +220,5 @@ Actions déjà faites                     :
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 21 Liste de contrôle pour le provisionnement d'un téléphone IP](../21-IP-Phone-Provisioning/README.fr.md) · [Sommaire](../README.fr.md#runbooks)

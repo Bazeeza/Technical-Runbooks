@@ -201,3 +201,5 @@ Les sauvegardes et les tests de restauration ne modifient pas les données en se
 - [**Projets-Runbooks**](https://github.com/Bazeeza/Projets-Runbooks) : notes de laboratoire en français, y compris sur les services AWS.
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 12 Renforcement de base d'un serveur Linux](../12-Linux-Server-Hardening/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 14 Signalement d'hameçonnage et première intervention →](../14-Phishing-Report-and-First-Response/README.fr.md)

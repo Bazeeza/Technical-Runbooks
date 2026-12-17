@@ -241,3 +241,5 @@ Actions already done                     :
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 08 Network Cabling and Termination](../08-Network-Cabling-and-Termination/README.md) · [Contents](../README.md#runbooks) · [Next: 10 VoIP / SIP Phone Troubleshooting →](../10-VoIP-SIP-Phone-Troubleshooting/README.md)

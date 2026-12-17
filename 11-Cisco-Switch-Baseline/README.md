@@ -212,3 +212,5 @@ copy running-config startup-config
 - [**Projets-Runbooks**](https://github.com/Bazeeza/Projets-Runbooks): French lab notes from the networking courses (VLANs, ACL, NAT, OSPF, router on a stick).
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 10 VoIP / SIP Phone Troubleshooting](../10-VoIP-SIP-Phone-Troubleshooting/README.md) · [Contents](../README.md#runbooks) · [Next: 12 Linux Server Hardening Basics →](../12-Linux-Server-Hardening/README.md)

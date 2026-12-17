@@ -145,3 +145,5 @@ Test-NetConnection <server-address> -Port 8080
 ---
 
 <sub>Fait partie du [runbook 12, Renforcement de base d'un serveur Linux](README.fr.md) · Écrit par bazeeza</sub>
+
+[← Retour au runbook 12 : Renforcement de base d'un serveur Linux](README.fr.md) · [Sommaire](../README.fr.md#runbooks)

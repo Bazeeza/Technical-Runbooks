@@ -160,3 +160,5 @@ Containment actions are safe to keep. If an account was disabled by mistake, the
 - [Runbook 15, Microsoft 365 and Outlook Basics](../15-Microsoft-365-Outlook-Basics/README.md): MFA registration, shared mailboxes and the Outlook client.
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 13 Backup and Restore](../13-Backup-and-Restore/README.md) · [Contents](../README.md#runbooks) · [Next: 15 Microsoft 365 and Outlook Basics →](../15-Microsoft-365-Outlook-Basics/README.md)

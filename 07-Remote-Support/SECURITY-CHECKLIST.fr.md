@@ -78,3 +78,5 @@ Ceci s'applique quand un utilisateur signale une session qu'il n'a pas demandée
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 07 : Soutien à distance avec Assistance rapide](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Bureau à distance avec NLA](RDP.fr.md)

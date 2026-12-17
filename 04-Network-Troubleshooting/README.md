@@ -243,3 +243,5 @@ The file contains the MAC and IP addresses of the PC: attach it to the ticket on
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 03 Software Deployment (winget and MSI)](../03-Software-Deployment/README.md) · [Contents](../README.md#runbooks) · [Next: 05 Active Directory User Management →](../05-Active-Directory-User-Management/README.md)

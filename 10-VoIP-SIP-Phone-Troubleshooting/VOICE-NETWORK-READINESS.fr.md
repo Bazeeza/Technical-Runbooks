@@ -145,3 +145,5 @@ Cette page ne fait que vérifier le réseau. Les modifications de QoS, de VLAN o
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 10 : Dépannage des téléphones VoIP / SIP](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Lire un appel SIP](SIP-CALL-FLOW.fr.md)

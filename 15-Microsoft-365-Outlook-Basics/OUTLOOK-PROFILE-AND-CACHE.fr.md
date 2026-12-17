@@ -157,3 +157,5 @@ Sélectionnez de nouveau l'ancien profil dans **Mail (Microsoft Outlook)** › *
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Retour au runbook 15 : Notions de base de Microsoft 365 et d'Outlook](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Boîtes aux lettres partagées et permissions](SHARED-MAILBOXES-AND-PERMISSIONS.fr.md)

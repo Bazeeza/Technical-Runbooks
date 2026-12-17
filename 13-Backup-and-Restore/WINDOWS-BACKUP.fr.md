@@ -139,3 +139,5 @@ Les fichiers modifiés entre la sauvegarde et le test apparaissent comme `Differ
 ---
 
 <sub>Fait partie du [runbook 13, Sauvegarde et restauration](README.fr.md) · Écrit par bazeeza</sub>
+
+[← Retour au runbook 13 : Sauvegarde et restauration](README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Voir aussi : Sauvegardes Linux avec restic](RESTIC-LINUX.fr.md)
