@@ -36,6 +36,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 - 22 Accueil d'un nouvel employé et préparation de son poste de travail, en anglais et en français : demande approuvée, comptes et licence avec un emplacement d'utilisation, accès par groupes de rôle, préparation du poste et du bureau, séance du premier jour où l'utilisateur change son mot de passe et inscrit sa MFA (avec un Temporary Access Pass quand l'organisation en utilise), puis le suivi ; un guide des champs de la demande, des groupes de rôle et de la fiche d'accueil dont le départ se sert comme liste de contrôle.
 - L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent les runbooks 16 à 21.
 - L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent le runbook 22.
+- Liens *Précédent · Sommaire · Suivant* à la fin des runbooks 01 à 22, et lien de retour vers le runbook (avec le guide voisin, quand il y en a deux) à la fin de chaque guide annexe, dans les deux langues, comme le demande le guide de style pour une série. Le guide de contribution donne la règle pour le prochain runbook.
 
 ### Modifié
 
