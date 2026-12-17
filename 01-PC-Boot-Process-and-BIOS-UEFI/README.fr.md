@@ -184,3 +184,5 @@ Si Secure Boot est `Off`, activez-le dans le firmware sous **Security** ou **Boo
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[Sommaire](../README.fr.md#runbooks) · [Suivant : 02 Installation propre de Windows 11 →](../02-Windows-11-Clean-Installation/README.fr.md)

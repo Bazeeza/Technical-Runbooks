@@ -174,3 +174,5 @@ Each change has an opposite: unassign the license, remove a permission (`Remove-
 - [Runbook 22, New Employee Workstation Onboarding](../22-New-Employee-Workstation-Onboarding/README.md): the license with a usage location, and the first MFA registration with a new user.
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 14 Phishing Report and First Response](../14-Phishing-Report-and-First-Response/README.md) · [Contents](../README.md#runbooks) · [Next: 16 DNS and DHCP Troubleshooting (Windows) →](../16-DNS-and-DHCP-Troubleshooting/README.md)

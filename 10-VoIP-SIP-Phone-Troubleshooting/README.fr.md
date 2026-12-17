@@ -232,3 +232,5 @@ Actions déjà faites                                  :
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 09 Dépannage Wi-Fi](../09-WiFi-Troubleshooting/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 11 Configuration de base d'un commutateur Cisco →](../11-Cisco-Switch-Baseline/README.fr.md)

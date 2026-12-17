@@ -213,3 +213,5 @@ Keep the uninstall log with the ticket, like the installation log.
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 02 Windows 11 Clean Installation](../02-Windows-11-Clean-Installation/README.md) · [Contents](../README.md#runbooks) · [Next: 04 Network Troubleshooting →](../04-Network-Troubleshooting/README.md)

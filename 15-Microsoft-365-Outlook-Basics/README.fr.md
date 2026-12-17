@@ -174,3 +174,5 @@ Chaque changement a son inverse : retirer la licence, retirer une permission (`R
 - [Runbook 22, accueil d'un nouvel employé et préparation de son poste de travail](../22-New-Employee-Workstation-Onboarding/README.fr.md) : la licence avec un emplacement d'utilisation, et la première inscription à la MFA avec un nouvel utilisateur.
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 14 Signalement d'hameçonnage et première intervention](../14-Phishing-Report-and-First-Response/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 16 Dépannage DNS et DHCP (Windows) →](../16-DNS-and-DHCP-Troubleshooting/README.fr.md)

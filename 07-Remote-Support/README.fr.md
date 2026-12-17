@@ -125,3 +125,5 @@ Une session à distance ne modifie rien par elle-même. Annulez les actions fait
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 06 Dépannage d'imprimante](../06-Printer-Troubleshooting/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 08 Câblage réseau et terminaison →](../08-Network-Cabling-and-Termination/README.fr.md)

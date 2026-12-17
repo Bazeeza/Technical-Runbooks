@@ -205,3 +205,5 @@ Actions already done                  :
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 20 Fiber Optic Basics](../20-Fiber-Optic-Basics/README.md) · [Contents](../README.md#runbooks) · [Next: 22 New Employee Workstation Onboarding →](../22-New-Employee-Workstation-Onboarding/README.md)

@@ -247,3 +247,5 @@ Le fichier contient les adresses MAC et IP du PC : ne le joindre qu'au billet. D
 ---
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 03 Déploiement de logiciels (winget et MSI)](../03-Software-Deployment/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 05 Gestion des comptes Active Directory →](../05-Active-Directory-User-Management/README.fr.md)

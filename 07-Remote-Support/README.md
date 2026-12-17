@@ -125,3 +125,5 @@ A remote session changes nothing by itself. Undo the actions taken during the se
 ---
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
+
+[← Previous: 06 Printer Troubleshooting](../06-Printer-Troubleshooting/README.md) · [Contents](../README.md#runbooks) · [Next: 08 Network Cabling and Termination →](../08-Network-Cabling-and-Termination/README.md)

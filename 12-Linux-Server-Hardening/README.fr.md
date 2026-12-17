@@ -275,3 +275,5 @@ Exécutez les tests depuis **une autre machine** là où c'est indiqué : un ser
 - [Runbook 07, Soutien à distance](../07-Remote-Support/README.fr.md) : la même idée du « moindre accès » appliquée au bureau à distance.
 
 <sub>Écrit par bazeeza · Vous avez trouvé une erreur ? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Signalez-la ici</a>.</sub>
+
+[← Précédent : 11 Configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md) · [Sommaire](../README.fr.md#runbooks) · [Suivant : 13 Sauvegarde et restauration →](../13-Backup-and-Restore/README.fr.md)
