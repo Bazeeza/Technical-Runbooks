@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Parcourir la chaîne dans l'ordre, alimentation, réseau, enregistrement, signalisation, puis audio, car le symptôme indique où la chaîne s'est rompue.
+> - Vérifier l'enregistrement sur le PBX avec `asterisk -rx "pjsip show contacts"` : le poste doit apparaître avec l'état `Avail`.
+> - Ne jamais lire un secret SIP à voix haute ni le coller dans un billet, car un secret divulgué permet à n'importe qui de passer des appels aux frais de l'entreprise.
+> - Quand un appel échoue, lire le code de réponse SIP et s'en servir pour décider de l'action ou de l'escalade.
+> - Un appel qui s'établit sans audio ou avec un audio à sens unique signifie que le RTP n'atteint pas sa destination, le plus souvent à cause du SIP ALG, du NAT ou de ports RTP bloqués.
+> - Vérifier un appel interne et un appel externe dans les deux sens pendant au moins une minute, et indiquer dans le billet quel maillon de la chaîne était en faute.
+
 ## Objectif
 
 Un téléphone IP dépend d'une chaîne : l'**alimentation** (PoE), une adresse **réseau** dans le VLAN voix, un **enregistrement** auprès du PBX, la **signalisation SIP** pour établir chaque appel, puis les paquets **RTP** qui transportent la voix elle-même. Le symptôme indique où la chaîne s'est rompue. Ce runbook parcourt la chaîne dans l'ordre : le technicien corrige en quelques minutes les causes qui relèvent du téléphone et fournit à l'équipe téléphonie ou réseau des preuves précises pour le reste.
