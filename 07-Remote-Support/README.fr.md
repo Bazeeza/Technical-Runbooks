@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Choisir l'outil selon la situation : Quick Assist quand l'utilisateur est devant le PC, Intune Remote Help quand les PC sont gérés par Intune, RDP quand personne n'est devant le PC.
+> - Ouvrir un billet et confirmer l'identité de l'utilisateur par un canal connu avant le début de toute session.
+> - Expliquer la session et obtenir le consentement de l'utilisateur avant tout échange de code, et donner le code seulement par téléphone ou par le billet.
+> - Demander à l'utilisateur de confirmer le nom de l'assistant, et demander le contrôle seulement quand vous devez agir vous-même.
+> - Ne jamais demander de mot de passe : mettre la session en pause et détourner le regard pendant que l'utilisateur le tape.
+> - Quick Assist ne crée aucun journal : consigner le consentement, les actions et les heures dans le billet et confirmer la correction après la fermeture de la session.
+
 ## Objectif
 
 La plupart des appels au soutien finissent par « pouvez-vous me montrer ? ». Une session à distance permet au technicien de **voir** le problème au lieu de le deviner à partir d'une description. Elle donne aussi au technicien le même pouvoir sur le PC que l'utilisateur, et c'est exactement ce dont les fraudeurs abusent. Ce runbook rend chaque session **consentie, vérifiée et traçable**.
