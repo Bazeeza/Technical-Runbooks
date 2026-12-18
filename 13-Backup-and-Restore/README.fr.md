@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Écrire les données, le RPO, le RTO et le responsable de chaque système avant de choisir un outil, car ces chiffres sont une décision d'affaires.
+> - Garder trois copies sur deux types de supports, dont une hors site et hors de portée de la machine protégée.
+> - Une synchronisation copie aussi les suppressions et le chiffrement : au moins une copie doit donc garder les anciennes versions.
+> - Conserver le mot de passe de chiffrement dans le gestionnaire de mots de passe, car un mot de passe perdu, c'est une sauvegarde perdue.
+> - Tester une restauration au moins une fois par mois à un emplacement séparé, jamais par-dessus les données en service, et la comparer avec `Test-RestoredFiles.ps1` ou `diff -r`.
+> - Consigner chaque test de restauration avec sa durée et son résultat, et voir un test qui échoue comme un problème trouvé avant un incident.
+
 ## Objectif
 
 Les disques tombent en panne, quelqu'un supprime le mauvais dossier, des mises à jour cassent des choses et un rançongiciel chiffre tout ce qu'il peut atteindre, y compris le disque de sauvegarde branché sur le même PC. Ce runbook met en place des sauvegardes qui survivent à chacun de ces cas, et fait du **test de restauration** une étape obligatoire et consignée.

@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Write down the data, RPO, RTO and owner of each system before choosing a tool, because these numbers are a business decision.
+> - Keep three copies on two kinds of media, with one off site and out of reach of the protected machine.
+> - A sync copies deletions and encryption too, so at least one copy must keep older versions.
+> - Store the encryption password in the password manager, because a lost password is a lost backup.
+> - Test a restore at least once a month to a separate location, never over the live data, and compare it with `Test-RestoredFiles.ps1` or `diff -r`.
+> - Record every restore test with its duration and result, and treat a failed test as a problem found before an incident.
+
 ## Objective
 
 Disks fail, people delete the wrong folder, updates break things and ransomware encrypts everything it can reach, including the backup disk plugged into the same PC. This runbook sets up backups that survive each of these, and makes the **restore test** a mandatory, recorded step.
