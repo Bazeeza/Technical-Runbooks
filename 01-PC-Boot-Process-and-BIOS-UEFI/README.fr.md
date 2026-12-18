@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Notez la dernière étape qui a fonctionné (alimentation, POST, périphérique de démarrage, gestionnaire de démarrage, noyau, connexion) pour localiser une panne au démarrage au lieu de deviner.
+> - Suspendez BitLocker avant tout changement de firmware, sinon le PC demandera la clé de récupération.
+> - Depuis Windows, `shutdown /r /fw /t 0` est la façon la plus fiable d'entrer dans la configuration du firmware, car le démarrage rapide saute souvent la fenêtre du clavier.
+> - Préférez le menu de démarrage ponctuel pour démarrer sur une clé USB et, si l'ordre de démarrage permanent a été changé, remettez Windows Boot Manager en première place.
+> - Ne passez jamais une installation fonctionnelle du mode Legacy au mode UEFI sans avoir d'abord converti le disque avec `mbr2gpt`, sinon Windows ne démarrera plus.
+> - Vérifiez avec `msinfo32` que le mode BIOS est `UEFI` et que l'état du démarrage sécurisé est `On`, puis confirmez que la protection BitLocker a repris.
+
 ## Objectif
 
 Un technicien qui connaît la séquence de démarrage peut dire **où** un PC s'arrête (« pas de POST », « aucun périphérique de démarrage », « Windows plante pendant le chargement ») au lieu de deviner. Ce runbook explique la séquence, puis montre comment entrer dans le firmware, régler l'ordre de démarrage pour démarrer sur une clé USB, et confirmer que le mode UEFI et Secure Boot sont activés (les deux sont exigés par Windows 11).
