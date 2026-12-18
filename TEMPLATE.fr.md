@@ -20,6 +20,12 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - 4 à 6 phrases courtes : la méthode, la décision importante, l'avertissement principal et la façon de vérifier.
+> - Écrit en dernier, à partir du runbook lui-même : rien ici que la procédure ci-dessous ne dit pas.
+
 ## Objectif
 
 Un court paragraphe : le problème que ce runbook résout et l'état final attendu.
