@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Read the measured radio values first with `netsh wlan show interfaces` to tell the radio environment, the network and the PC apart.
+> - Judge the signal by **Rssi** in dBm: -67 dBm or better is the target, and a weak signal that becomes good next to the access point means coverage, not the PC.
+> - Use `netsh wlan show networks mode=bssid` to find a crowded channel, and give the list to the network team instead of changing access point channels.
+> - Never display or export a Wi-Fi key with `key=clear`: ask the user to type it, or get it from the network team.
+> - For drops that come back, collect evidence with `netsh wlan show wlanreport`, then check power saving and the driver.
+> - Verify the connection to the right SSID on the expected band, and write in the ticket which part was at fault.
+
 ## Objective
 
 A Wi-Fi complaint ("slow", "drops every hour", "cannot connect") has three possible origins: **the radio environment** (weak signal, interference, crowded channel), **the network** (access point, authentication, DHCP) or **the PC** (driver, power saving, old profile). This runbook reads the measured values first, so the technician can say which one it is and fix it, or hand the network team a report instead of "the Wi-Fi is bad".

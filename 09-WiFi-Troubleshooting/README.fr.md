@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Lire d'abord les valeurs radio mesurées avec `netsh wlan show interfaces` pour distinguer l'environnement radio, le réseau et le PC.
+> - Évaluer le signal par le **Rssi** en dBm : -67 dBm ou mieux est la cible, et un signal faible qui devient bon à côté du point d'accès indique la couverture, pas le PC.
+> - Utiliser `netsh wlan show networks mode=bssid` pour trouver un canal encombré, et remettre la liste à l'équipe réseau au lieu de changer les canaux des points d'accès.
+> - Ne jamais afficher ni exporter une clé Wi-Fi avec `key=clear` : demander à l'utilisateur de la taper, ou l'obtenir de l'équipe réseau.
+> - Pour des coupures répétées, recueillir des preuves avec `netsh wlan show wlanreport`, puis vérifier l'économie d'énergie et le pilote.
+> - Vérifier la connexion au bon SSID sur la bande attendue, et indiquer dans le billet quelle partie était en cause.
+
 ## Objectif
 
 Une plainte Wi-Fi (« lent », « se coupe toutes les heures », « impossible de se connecter ») a trois origines possibles : **l'environnement radio** (signal faible, interférences, canal encombré), **le réseau** (point d'accès, authentification, DHCP) ou **le PC** (pilote, économie d'énergie, ancien profil). Ce runbook lit d'abord les valeurs mesurées, pour que le technicien puisse dire de laquelle il s'agit et la corriger, ou remettre à l'équipe réseau un rapport au lieu de « le Wi-Fi est mauvais ».
