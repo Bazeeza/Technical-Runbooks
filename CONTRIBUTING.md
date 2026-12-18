@@ -23,6 +23,7 @@ Open an issue with the **[Report an error in a runbook](https://github.com/Bazee
 | Rule | Why |
 |---|---|
 | Follow [TEMPLATE.md](TEMPLATE.md): header table, Objective, Prerequisites, Procedure, Verification, Troubleshooting, Rollback | A technician always finds the same section in the same place |
+| Open the runbook with a *Key points* box, written last and only from the runbook itself | A reader in a hurry gets the method and the main warning in ten seconds, without a claim the procedure does not support |
 | Every step gives the exact command, **why** it is run and the **expected result** | The reader can tell immediately whether the step worked |
 | Write in English, in your own words | Copied text is not accepted as a runbook; see [archive/](archive/README.md) for how copied notes are handled |
 | Check commands against official vendor documentation and list it in the **Reference** row | A source lets the next reader verify, and protects the runbook's credibility |

@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Configure the switch before it is connected to the production network, and save the old configuration before `write erase` on a switch that was in service.
+> - Store passwords as type 9 hashes with `algorithm-type scrypt secret`, and check that `show running-config | include secret` never shows a password.
+> - Allow management only by SSH version 2 from the management VLAN, with `transport input ssh` and `access-class MGMT-SSH in` on `line vty 0 15`.
+> - Protect user ports with `switchport mode access`, `switchport nonegotiate`, `spanning-tree bpduguard enable` and port security.
+> - Put unused ports in VLAN 999 and shut them down, and restrict the trunk to VLANs `10,20,99` with native VLAN 998 on both ends.
+> - Test a new SSH session from the management VLAN before `copy running-config startup-config`, then run the verification table.
+
 ## Objective
 
 A switch out of the box answers on every port, in VLAN 1, with no password and Telnet possible. Anyone who plugs in can reach the management plane or add their own switch. This runbook turns it into a predictable access switch: users in their VLAN, phones in the voice VLAN, unused ports shut down, management reachable **only** by SSH from the management VLAN, and every choice explained.

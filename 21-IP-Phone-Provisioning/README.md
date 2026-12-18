@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Prepare every answer the phone will ask for before plugging it in: power, voice VLAN, address, provisioning server, configuration file and PBX registration.
+> - Create the extension and assign the phone's MAC address in the provisioning tool, then check that the configuration file exists on the provisioning server under the name the model expects.
+> - The configuration file contains the SIP secret: never send the secret to the user or paste it in the ticket.
+> - Check that the switch port has the data VLAN, the voice VLAN, `spanning-tree portfast`, PoE budget and CDP or LLDP, otherwise the phone boots in the data VLAN.
+> - The voice DHCP scope must have free addresses and the gateway, DNS, NTP and provisioning server options (66 or 150) the phone model uses.
+> - Hand over the phone only when `pjsip show contacts` lists it as `Avail`, calls work in both directions with audio both ways, and the inventory record is complete.
+
 ## Objective
 
 A new IP phone does nothing by itself: when it is plugged in, it asks the network for power, a VLAN, an address, the address of a provisioning server, then a configuration file, and only then registers with the PBX. If one of those answers is missing, the phone stops at that step and the user gets a dark screen or "No service" on their first day. This checklist prepares every answer **before** the phone is plugged in, then follows the boot step by step, so each phone works the first time and the next technician can find how it was set up.

@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Suivre le VLAN saut par saut avec des commandes `show`, du port d'accès à la base de données des VLAN, à la liaison trunk aux deux extrémités et à la passerelle, et ne corriger que le maillon qui rompt la chaîne.
+> - Un VLAN ne fonctionne que si chaque maillon de la chaîne le transporte : le port d'accès en fait partie, le VLAN existe sur chaque commutateur, chaque liaison trunk l'autorise, et son interface de passerelle est active.
+> - Un port affecté à un VLAN qui n'existe pas sur le commutateur affiche `(Inactive)` et ne transmet rien : la correction consiste à créer le VLAN sur ce commutateur, pas à modifier le PC.
+> - Lancer `show interfaces trunk` aux deux extrémités de chaque liaison trunk : le VLAN doit apparaître dans les trois blocs de VLAN, avec le même VLAN natif.
+> - Enregistrer la configuration de l'interface dans le billet avant toute modification, et ne jamais utiliser `switchport trunk allowed vlan 10` sans `add` sur une liaison trunk en service, car cette commande remplace toute la liste.
+> - Après la correction, les étapes 1 à 5 réussissent, le PC obtient une adresse dans son VLAN après `ipconfig /renew`, et la configuration est enregistrée avec `copy running-config startup-config`.
+
 ## Objectif
 
 Vu du PC, un port dans le mauvais VLAN semble parfait : le lien est actif, les voyants clignotent, et pourtant le PC reçoit une adresse du mauvais sous-réseau, ou `169.254.x.x`, ou rien ne fonctionne. La même chose arrive à tout un étage quand une liaison trunk cesse de transporter son VLAN. Ce runbook suit le VLAN saut par saut avec des commandes `show`, pour trouver le maillon rompu avec des preuves. Les commandes de configuration sont données pour l'équipe réseau ; les exemples utilisent les VLAN de la [configuration de base du commutateur](../11-Cisco-Switch-Baseline/README.fr.md).

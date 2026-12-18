@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Commencez par Outlook sur le web : si cela fonctionne là, le problème vient du client Outlook sur le PC.
+> - Vérifiez le compte dans un ordre fixe (connexion autorisée, licence, boîte aux lettres, MFA) avant de reconstruire un profil.
+> - Vérifiez l'identité avant toute réinitialisation de la MFA, car retirer la MFA de quelqu'un est exactement ce qu'un attaquant demande au soutien TI.
+> - Recueillez les faits sur le client avec `Get-OutlookClientInfo.ps1` avant de modifier le profil Outlook ou le fichier de données hors connexion.
+> - Pour une boîte aux lettres partagée, confirmez quelle permission est nécessaire et qui l'a approuvée : Full Access, Send As ou Send on Behalf.
+> - Vérifiez chaque correction par un test que l'utilisateur peut voir, et inscrivez dans le billet la vérification d'identité, les actions et les heures.
+
 ## Objectif
 
 Un problème de courriel peut venir de quatre endroits : le **compte** (bloqué, sans licence, MFA), la **boîte aux lettres** (pleine, permissions), le **réseau**, ou le **client Outlook** sur le PC. Les vérifier dans un ordre fixe évite de reconstruire un profil quand la vraie cause était une licence manquante.

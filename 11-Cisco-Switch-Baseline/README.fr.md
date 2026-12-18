@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Configurer le commutateur avant son raccordement au réseau de production, et enregistrer l'ancienne configuration avant `write erase` sur un commutateur qui était en service.
+> - Stocker les mots de passe sous forme d'empreintes de type 9 avec `algorithm-type scrypt secret`, et vérifier que `show running-config | include secret` n'affiche jamais un mot de passe.
+> - N'autoriser la gestion que par SSH version 2 depuis le VLAN de gestion, avec `transport input ssh` et `access-class MGMT-SSH in` sur `line vty 0 15`.
+> - Protéger les ports utilisateurs avec `switchport mode access`, `switchport nonegotiate`, `spanning-tree bpduguard enable` et la sécurité des ports.
+> - Mettre les ports inutilisés dans le VLAN 999 et les désactiver, et restreindre la liaison trunk aux VLAN `10,20,99` avec le VLAN natif 998 aux deux extrémités.
+> - Tester une nouvelle session SSH depuis le VLAN de gestion avant `copy running-config startup-config`, puis suivre le tableau de vérification.
+
 ## Objectif
 
 Un commutateur sorti de sa boîte répond sur tous ses ports, dans le VLAN 1, sans mot de passe et avec Telnet possible. N'importe qui s'y branche peut atteindre le plan de gestion ou ajouter son propre commutateur. Ce runbook en fait un commutateur d'accès prévisible : les utilisateurs dans leur VLAN, les téléphones dans le VLAN voix, les ports inutilisés désactivés, la gestion accessible **seulement** par SSH depuis le VLAN de gestion, et chaque choix expliqué.

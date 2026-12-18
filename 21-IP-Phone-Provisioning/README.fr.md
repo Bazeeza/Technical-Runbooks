@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Préparer chaque réponse que le téléphone demandera avant de le brancher : alimentation, VLAN voix, adresse, serveur de provisionnement, fichier de configuration et enregistrement auprès du PBX.
+> - Créer le poste et associer l'adresse MAC du téléphone dans l'outil de provisionnement, puis vérifier que le fichier de configuration existe sur le serveur de provisionnement sous le nom attendu par le modèle.
+> - Le fichier de configuration contient le secret SIP : ne jamais envoyer le secret à l'utilisateur ni le coller dans le billet.
+> - Vérifier que le port du commutateur a le VLAN de données, le VLAN voix, `spanning-tree portfast`, du budget PoE et CDP ou LLDP, sinon le téléphone démarre dans le VLAN de données.
+> - L'étendue DHCP voix doit avoir des adresses libres et les options de passerelle, de DNS, de NTP et de serveur de provisionnement (66 ou 150) qu'utilise le modèle de téléphone.
+> - Remettre le téléphone seulement quand `pjsip show contacts` le liste comme `Avail`, que les appels fonctionnent dans les deux sens avec l'audio dans les deux sens, et que la fiche d'inventaire est complète.
+
 ## Objectif
 
 Un nouveau téléphone IP ne fait rien de lui-même : une fois branché, il demande au réseau de l'alimentation, un VLAN, une adresse, l'adresse d'un serveur de provisionnement, puis un fichier de configuration, et seulement ensuite il s'enregistre auprès du PBX. S'il manque une de ces réponses, le téléphone s'arrête à cette étape et l'utilisateur trouve un écran noir ou « No service » à sa première journée. Cette liste de contrôle prépare chaque réponse **avant** le branchement du téléphone, puis suit le démarrage étape par étape, pour que chaque téléphone fonctionne du premier coup et que le technicien suivant puisse retrouver comment il a été configuré.

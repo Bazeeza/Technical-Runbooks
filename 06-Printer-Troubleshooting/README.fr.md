@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Testez les maillons dans l'ordre, de la vérification la moins coûteuse à la réparation la plus invasive : imprimante, file d'attente, spouleur, port réseau, port et pilote, page de test.
+> - Commencez à l'appareil : une page de configuration imprimée depuis le panneau prouve que l'imprimante fonctionne sans aucun PC et affiche son adresse IP actuelle.
+> - Annulez d'abord seulement la tâche qui bloque, car vider le dossier de spoule supprime toutes les tâches en attente de toutes les imprimantes du PC et ne peut pas être restauré.
+> - Pour une imprimante réseau, `TcpTestSucceeded : True` sur le port utilisé par la file est la preuve, et `PingSucceeded` seul ne suffit pas.
+> - Un utilisateur standard qui reçoit une demande d'administrateur en ajoutant une imprimante partagée voit la protection KB5005010 : préinstallez le pilote ou déployez par stratégie de groupe au lieu de la désactiver.
+> - Confirmez que le spouleur est `Running`, qu'aucune tâche n'est bloquée, et qu'une page de test et le document de l'utilisateur lui-même s'impriment.
+
 ## Objectif
 
 Une tâche d'impression traverse plusieurs maillons : **application → file d'attente → service Spouleur d'impression (Print Spooler) → pilote → port → réseau → imprimante**. N'importe quel maillon peut la bloquer. Ce runbook les teste dans l'ordre, de la vérification la moins coûteuse à la réparation la plus invasive, pour que le technicien corrige la vraie cause et puisse l'expliquer dans le billet.

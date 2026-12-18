@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Gardez votre session SSH actuelle ouverte et testez chaque changement avec une nouvelle session avant de la fermer.
+> - Installez les paramètres SSH dans un fichier complémentaire (drop-in) de `sshd_config.d/` et vérifiez la configuration effective avec `sudo sshd -T`.
+> - Ajoutez la règle SSH avant `ufw enable`, sinon un pare-feu qui refuse tout par défaut coupe votre propre session.
+> - ufw ne filtre pas les ports publiés par Docker : publiez donc les ports des conteneurs sur 127.0.0.1, derrière un mandataire inverse.
+> - fail2ban bannit les échecs répétés et les mises à jour automatiques installent les correctifs de sécurité chaque jour, mais une mise à jour du noyau n'est active qu'après un redémarrage.
+> - Exécutez les tests de vérification depuis une autre machine, car un serveur s'atteint toujours lui-même.
+
 ## Objectif
 
 Un serveur dont le port SSH est public reçoit des tentatives de connexion automatisées quelques minutes après sa mise en ligne. La plupart devinent les mots de passe de `root` et de noms d'utilisateur courants. Ce runbook retire ce qu'elles essaient de deviner, puis ajoute des couches pour qu'une seule erreur (un mot de passe faible, un port de conteneur oublié) ne suffise pas pour entrer.

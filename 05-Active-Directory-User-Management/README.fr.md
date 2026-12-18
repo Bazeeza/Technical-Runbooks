@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Vérifiez l'identité de l'appelant avec la méthode de l'organisation avant toute modification d'un compte, et écrivez dans le billet comment elle a été vérifiée.
+> - Si un compte se verrouille de nouveau après `Unlock-ADAccount`, trouvez l'ordinateur source avec l'événement 4740 sur l'émulateur PDC et retirez-y l'ancien mot de passe enregistré.
+> - Réinitialisez un mot de passe avec `Read-Host -AsSecureString` et `ChangePasswordAtLogon`, et transmettez le mot de passe temporaire par un canal sécurisé.
+> - Créez les comptes seulement à partir d'une demande approuvée, et donnez les accès par des groupes de rôle avec le minimum nécessaire.
+> - Lors d'un départ, désactivez d'abord et supprimez plus tard, et exportez les appartenances aux groupes dans un fichier CSV avant de les retirer pour qu'un retour arrière reste possible.
+> - Confirmez l'état attendu avec `Get-ADUser jdoe -Properties LockedOut, Enabled` et indiquez dans le billet les actions effectuées et les groupes modifiés.
+
 ## Objectif
 
 « Je n'arrive pas à me connecter » est l'appel le plus fréquent au soutien TI. Le résoudre prend quelques minutes, mais **réinitialiser le mot de passe de la mauvaise personne donne le compte à un attaquant** : l'ingénierie sociale par téléphone est une attaque classique. Ce runbook fait de la vérification de l'identité la première étape obligatoire, puis donne les commandes exactes pour chaque demande.

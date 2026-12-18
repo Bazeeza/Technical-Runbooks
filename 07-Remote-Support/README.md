@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Choose the tool by situation: Quick Assist when the user is at the PC, Intune Remote Help when PCs are managed by Intune, RDP when nobody is at the PC.
+> - Open a ticket and confirm the user's identity through a known channel before any session starts.
+> - Explain the session and get the user's consent before any code is exchanged, and give the code by phone or through the ticket only.
+> - Ask the user to confirm the helper's name, and request control only when you must act yourself.
+> - Never ask for a password: pause the session and look away while the user types it.
+> - Quick Assist creates no logs, so record consent, actions and times in the ticket and confirm the fix after the session is closed.
+
 ## Objective
 
 Most help desk calls end with "can you show me?". A remote session lets the technician **see** the problem instead of guessing from a description. It also gives the technician the same power over the PC as the user, which is exactly what scammers abuse. This runbook makes every session **consented, verified and traceable**.

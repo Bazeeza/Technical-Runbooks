@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Never look into a fiber end, a connector or a transceiver port, because the infrared light is invisible and can damage the eye: inspect only with a fiber inspection scope.
+> - Both ends of a link must use transceivers of the same standard and the same fiber type, since single-mode and multimode cannot be mixed and SR never links with LR.
+> - Read the Tx and Rx power on both switches with `show interfaces TenGigabitEthernet1/1/1 transceiver detail` before touching the cabling.
+> - Inspect, clean, inspect again, then connect, for every connector and every port on the path, because a dirty connector also dirties the clean one it is plugged into.
+> - When both ends show no Rx light and the connectors are clean, swap the two fibers of the duplex connector at one end only.
+> - If clean, correctly polarized connectors still give too little light, measure the loss, compare it with the loss budget, and escalate with the numbers.
+
 ## Objective
 
 Fiber links carry the uplinks of a network: from the access switches to the core, between racks and between buildings. When one goes down, a whole floor can lose the network. Most fiber faults are not broken fibers but **dirty connectors**, **swapped fibers** or **mismatched transceivers**, and all three can be found and fixed in minutes by a technician who knows what to look for. This runbook covers multimode and single-mode duplex links with LC or SC connectors, the most common case in buildings.

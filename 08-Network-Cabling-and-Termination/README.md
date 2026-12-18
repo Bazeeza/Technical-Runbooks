@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Use one scheme everywhere on a site, T568A or T568B, at both ends of every cable.
+> - Build straight-through cables only, unless an old device without Auto-MDI-X specifically needs a crossover.
+> - The 100 m channel is at most 90 m of permanent cable plus 10 m of patch cords, and every component must be of the same category.
+> - Keep no more than 13 mm (0.5 in.) untwisted and check the colour order and the jacket inside the plug before crimping.
+> - Prove every cable with a cable tester before connecting anything, and cut off and terminate again if it fails.
+> - Disconnect a cable that powers a device at the switch before cutting or re-terminating it.
+
 ## Objective
 
 The physical layer is the base of every network: a badly crimped cable causes link drops, a 100 Mb/s link instead of 1 Gb/s, or errors that look like a "slow network". This runbook builds an RJ45 cable that follows the colour code, uses the right category, and is **proven** good by a tester, then labeled so the next technician can find it.

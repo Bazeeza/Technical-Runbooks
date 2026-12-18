@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Définissez d'abord la portée : un utilisateur ou plusieurs, tout ou un seul service, filaire, Wi-Fi ou RPV (VPN), et depuis quand.
+> - Testez de façon ascendante, dans l'ordre (lien, adresse IP, passerelle, adresse IP publique, DNS, port du service), car une couche ne peut fonctionner que si les couches en dessous fonctionnent.
+> - Une adresse en `169.254.x.x` veut dire qu'aucun serveur DHCP n'a répondu : essayez `ipconfig /release` et `ipconfig /renew`, puis faites une escalade à l'équipe réseau.
+> - Un `ping 1.1.1.1` sans nom sépare le routage du DNS, et `Test-NetConnection` avec `-Port` prouve si le port du service est ouvert.
+> - N'utilisez `netsh winsock reset` et `netsh int ip reset` qu'après le diagnostic, et enregistrez d'abord `ipconfig /all`, car une configuration statique peut être perdue.
+> - La correction n'est prouvée que lorsque chaque étape réussit de nouveau et que l'utilisateur confirme que l'application qui ne fonctionnait pas fonctionne.
+
 ## Objectif
 
 « Pas d'Internet » peut vouloir dire un câble, un échec DHCP, une passerelle, le DNS, un pare-feu ou une panne de serveur. La **méthode ascendante** (*bottom-up*) teste chaque couche du modèle OSI dans l'ordre : une couche ne peut fonctionner que si les couches en dessous fonctionnent. En quelques minutes, le technicien sait **quelle couche est en panne** et la corrige, ou fait une escalade avec des preuves.

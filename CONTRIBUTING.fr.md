@@ -23,6 +23,7 @@ Ouvrez une issue avec le formulaire **[Report an error in a runbook](https://git
 | Règle | Pourquoi |
 |---|---|
 | Suivre le [modèle](TEMPLATE.fr.md) (`TEMPLATE.md`) : tableau d'en-tête, Objectif, Prérequis, Procédure, Vérification, Dépannage, Retour arrière | Un technicien trouve toujours la même section au même endroit |
+| Ouvrir le runbook par un encadré *Points clés*, écrit en dernier et seulement à partir du runbook lui-même | Un lecteur pressé obtient la méthode et l'avertissement principal en dix secondes, sans affirmation que la procédure n'appuie pas |
 | Chaque étape donne la commande exacte, **pourquoi** on la lance et le **résultat attendu** | Le lecteur sait tout de suite si l'étape a fonctionné |
 | Écrire en anglais, avec vos propres mots | Un texte copié n'est pas accepté comme runbook ; voir [archive/](archive/README.fr.md) pour la façon dont les notes copiées sont traitées |
 | Vérifier les commandes dans la documentation officielle des fabricants et la citer dans la ligne **Reference** | Une source permet au lecteur suivant de vérifier, et protège la crédibilité du runbook |

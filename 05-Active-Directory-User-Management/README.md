@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Verify the caller's identity with the organization's method before any change to an account, and write in the ticket how it was verified.
+> - If an account locks again after `Unlock-ADAccount`, find the source computer with event 4740 on the PDC emulator and remove the old saved password there.
+> - Reset a password with `Read-Host -AsSecureString` and `ChangePasswordAtLogon`, and give the temporary password through a secure channel.
+> - Create accounts only from an approved request, and give access through role groups with the minimum needed.
+> - At a departure, disable first and delete later, and export the group memberships to a CSV file before removing them so a rollback stays possible.
+> - Confirm the expected state with `Get-ADUser jdoe -Properties LockedOut, Enabled` and record the actions and groups changed in the ticket.
+
 ## Objective
 
 "I can't log in" is the most frequent help desk call. Solving it takes minutes, but **resetting a password for the wrong person gives an attacker the account**: social engineering by phone is a classic attack. This runbook makes identity verification the mandatory first step, then gives the exact commands for each request.

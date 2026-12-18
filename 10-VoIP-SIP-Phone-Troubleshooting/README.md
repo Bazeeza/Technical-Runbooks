@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Walk the chain in order, power, network, registration, signaling, then audio, because the symptom tells where the chain broke.
+> - Check the registration on the PBX with `asterisk -rx "pjsip show contacts"`: the extension must appear with status `Avail`.
+> - Never read a SIP secret out loud or paste it in a ticket, because a leaked secret lets anyone place calls on the company's account.
+> - When a call fails, read the SIP response code and use it to decide the action or the escalation.
+> - A call that connects with no audio or one-way audio means RTP is not reaching its destination, most often because of SIP ALG, NAT or blocked RTP ports.
+> - Verify an internal and an external call in both directions for at least one minute, and write in the ticket which link of the chain was at fault.
+
 ## Objective
 
 An IP phone depends on a chain: **power** (PoE), a **network** address in the voice VLAN, a **registration** with the PBX, **SIP signaling** to set up each call, then **RTP** packets for the voice itself. The symptom tells where the chain broke. This runbook walks the chain in order, so the technician fixes the phone-side causes in minutes and gives the telephony or network team precise evidence for the rest.

@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Back up the user's data and verify the backup before anything else, because a clean installation cannot be undone once step 5 is confirmed.
+> - Check compatibility first: TPM 2.0, UEFI with Secure Boot, 4 GB of RAM and 64 GB of storage.
+> - Create the key with the Media Creation Tool from the official Microsoft page, and never use an ISO from an unofficial source.
+> - Boot from the entry starting with **UEFI:**, otherwise the installer starts in legacy mode and creates an MBR disk incompatible with Windows 11.
+> - Delete the partitions only on the disk identified by its size, and disconnect any other disk if there is any doubt about the target.
+> - Before handing over the PC, confirm that the firmware type is UEFI, the disk is GPT, `Confirm-SecureBootUEFI` returns `True` and Windows is activated.
+
 ## Objective
 
 Reinstall Windows 11 on a workstation (new disk, malware, corrupted system, change of user) and obtain a **clean, updated, activated** system. A clean install removes everything on the target disk: data protection comes first.

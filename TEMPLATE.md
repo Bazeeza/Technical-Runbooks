@@ -20,6 +20,12 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - 4 to 6 short sentences: the method, the key decision, the main warning and how to verify.
+> - Written last, from the runbook itself: nothing here that the procedure below does not say.
+
 ## Objective
 
 One short paragraph: the problem this runbook solves and the expected end state.

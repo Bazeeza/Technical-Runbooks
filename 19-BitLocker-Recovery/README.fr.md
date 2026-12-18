@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Vérifier l'identité de l'appelant avec la méthode exigée par votre organisation avant de chercher la clé, car une clé de récupération ouvre tous les fichiers du disque.
+> - Utiliser la clé dont l'ID correspond à l'ID de clé lu sur l'écran de récupération, puisqu'un appareil réinstallé ou chiffré de nouveau a plusieurs clés.
+> - Lire la clé à l'utilisateur vérifié au téléphone, groupe par groupe, jamais par courriel, clavardage ou texto, et inscrire seulement l'ID de clé dans le billet.
+> - Ne jamais effacer le TPM, réinitialiser le PC ni réinstaller Windows pour passer l'écran de récupération : ces actions rendent les données du disque illisibles pour toujours.
+> - Après le démarrage, trouver la cause avec `manage-bde -status C:` et ce qui a changé avant la récupération, pour que l'écran ne revienne pas.
+> - Remplacer la clé utilisée, car une clé lue à voix haute n'est plus secrète.
+
 ## Objectif
 
 BitLocker chiffre tout le disque système. À chaque démarrage, la puce TPM vérifie que le firmware, les paramètres de démarrage et les fichiers de démarrage sont ceux qu'elle a mesurés quand BitLocker a été activé, et seulement alors elle libère la clé. Quand un élément de cette chaîne a changé (une mise à jour du firmware, un nouvel ordre de démarrage, un TPM effacé, un disque déplacé dans un autre PC), Windows ne peut pas savoir si le changement est une mise à jour ou une attaque : il s'arrête donc et demande la **clé de récupération**. Ce runbook permet à l'utilisateur de reprendre le travail sans affaiblir la protection : la clé est donnée seulement à la bonne personne, pour le bon appareil, et la cause est consignée pour que cela ne se reproduise pas.

@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Define the scope first: one user or many, everything or one service, wired, Wi-Fi or VPN, and since when.
+> - Test bottom-up in order (link, IP address, gateway, public IP, DNS, service port), because a layer can only work if the layers below it work.
+> - An address in `169.254.x.x` means no DHCP server answered: try `ipconfig /release` and `ipconfig /renew`, then escalate to the network team.
+> - `ping 1.1.1.1` without a name separates routing from DNS, and `Test-NetConnection` with `-Port` proves whether the service port is open.
+> - Use `netsh winsock reset` and `netsh int ip reset` only after diagnosis, and save `ipconfig /all` first because a static configuration can be lost.
+> - The fix is proven only when every step passes again and the user confirms that the failing application works.
+
 ## Objective
 
 "No Internet" can mean a cable, a DHCP failure, a gateway, DNS, a firewall or a server outage. The **bottom-up method** tests each layer of the OSI model in order: a layer can only work if the layers below it work. In a few minutes, the technician knows **which layer fails** and either fixes it or escalates with evidence.

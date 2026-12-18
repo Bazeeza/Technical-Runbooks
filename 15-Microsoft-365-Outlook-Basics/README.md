@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Start with Outlook on the web: if it works there, the problem is the Outlook client on the PC.
+> - Check the account in a fixed order (sign-in allowed, license, mailbox, MFA) before rebuilding any profile.
+> - Verify the identity before any MFA reset, because removing someone's MFA is exactly what an attacker asks the help desk to do.
+> - Collect the client facts with `Get-OutlookClientInfo.ps1` before changing the Outlook profile or the offline data file.
+> - For a shared mailbox, confirm which permission is needed and who approved it: Full Access, Send As or Send on Behalf.
+> - Verify each fix with a test the user can see, and write the identity check, actions and times in the ticket.
+
 ## Objective
 
 An e-mail problem can come from four places: the **account** (blocked, unlicensed, MFA), the **mailbox** (full, permissions), the **network**, or the **Outlook client** on the PC. Checking them in a fixed order avoids rebuilding a profile when the real cause was a missing license.

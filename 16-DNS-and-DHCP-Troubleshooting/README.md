@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Check DHCP first, because the DNS server addresses usually arrive inside the DHCP lease.
+> - Read the lease with `ipconfig /all`: a `169.254.x.x` address means no DHCP server answered.
+> - Locate the fault by asking whether another device on the same wall jack or the same VLAN gets an address, and escalate at once if a whole VLAN is affected.
+> - Use `Resolve-DnsName` with `-DnsOnly -NoHostsFile` to prove whether the answer comes from DNS or from the `hosts` file and the cache.
+> - Copy unexpected `hosts` file lines into the ticket instead of deleting them, and leave stale server records to the DNS administrators.
+> - Escalate with the facts the system or network team needs: address, DHCP server, DNS servers and the name tested.
+
 ## Objective
 
 Steps 2 and 5 of [04 Network Troubleshooting](../04-Network-Troubleshooting/README.md) tell you **that** DHCP or DNS fails. This runbook goes one level deeper and tells you **where**: on the workstation, on the way to the server, or on the server itself. At the end, the workstation has a valid lease and resolves both internal and public names, or the ticket holds the exact facts the system or network team needs.

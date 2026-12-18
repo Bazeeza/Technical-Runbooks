@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Vérifier le DHCP en premier, car les adresses des serveurs DNS arrivent généralement dans le bail DHCP.
+> - Lire le bail avec `ipconfig /all` : une adresse `169.254.x.x` signifie qu'aucun serveur DHCP n'a répondu.
+> - Localiser la panne en demandant si un autre appareil branché sur la même prise murale ou dans le même VLAN reçoit une adresse, et faire une escalade tout de suite si tout un VLAN est touché.
+> - Utiliser `Resolve-DnsName` avec `-DnsOnly -NoHostsFile` pour prouver si la réponse vient du DNS ou du fichier `hosts` et du cache.
+> - Copier dans le billet les lignes inattendues du fichier `hosts` au lieu de les supprimer, et laisser les enregistrements périmés du serveur aux administrateurs DNS.
+> - Faire une escalade avec les faits dont l'équipe systèmes ou réseau a besoin : adresse, serveur DHCP, serveurs DNS et nom testé.
+
 ## Objectif
 
 Les étapes 2 et 5 du runbook [04 Dépannage réseau](../04-Network-Troubleshooting/README.fr.md) indiquent **que** le DHCP ou le DNS échoue. Ce runbook va un niveau plus loin et indique **où** : sur le poste de travail, sur le chemin vers le serveur ou sur le serveur lui-même. À la fin, le poste de travail a un bail valide et résout les noms internes comme les noms publics, ou le billet contient les faits exacts dont l'équipe systèmes ou réseau a besoin.

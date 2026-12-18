@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Follow the VLAN hop by hop with `show` commands, from the access port to the VLAN database, the trunk on both ends and the gateway, and fix only the link that breaks the chain.
+> - A VLAN works only when every link of the chain carries it: the access port is in it, the VLAN exists on each switch, each trunk allows it, and its gateway interface is up.
+> - A port set to a VLAN that does not exist on the switch shows `(Inactive)` and forwards nothing: the fix is to create the VLAN on that switch, not to change the PC.
+> - Run `show interfaces trunk` on both ends of each trunk: the VLAN must appear in all three VLAN blocks, with the same native VLAN.
+> - Save the interface configuration in the ticket before any change, and never use `switchport trunk allowed vlan 10` without `add` on a trunk in service, because it replaces the whole list.
+> - After the fix, steps 1 to 5 pass, the PC gets an address in its VLAN after `ipconfig /renew`, and the configuration is saved with `copy running-config startup-config`.
+
 ## Objective
 
 A port in the wrong VLAN looks perfect from the PC: the link is up, the LEDs blink, and yet the PC gets an address from the wrong subnet, or `169.254.x.x`, or nothing works. The same happens to a whole floor when a trunk stops carrying its VLAN. This runbook follows the VLAN hop by hop with `show` commands, so the broken link is found with proof. The configuration commands are given for the network team; the examples use the VLANs of the [switch baseline](../11-Cisco-Switch-Baseline/README.md).

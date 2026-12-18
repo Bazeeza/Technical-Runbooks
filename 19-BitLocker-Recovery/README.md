@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Verify the caller's identity with the method your organization requires before searching for the key, because a recovery key opens every file on the drive.
+> - Use the key whose ID matches the key ID read from the recovery screen, since a device that was reinstalled or re-encrypted has several keys.
+> - Read the key to the verified user over the phone, group by group, never by e-mail, chat or text message, and write only the key ID in the ticket.
+> - Never clear the TPM, reset the PC or reinstall Windows to get past the recovery screen: those actions make the data on the drive permanently unreadable.
+> - After the start, find the cause with `manage-bde -status C:` and what changed before the recovery, so the screen does not come back.
+> - Replace the key that was used, because a key read out loud is no longer secret.
+
 ## Objective
 
 BitLocker encrypts the whole system drive. At every start, the TPM chip checks that the firmware, the boot settings and the boot files are the ones it measured when BitLocker was turned on, and only then releases the key. When something in that chain changed (a firmware update, a new boot order, a cleared TPM, a disk moved to another PC), Windows cannot know whether the change is an update or an attack, so it stops and asks for the **recovery key**. This runbook gets the user working again without weakening the protection: the key is given only to the right person, for the right device, and the cause is recorded so it does not happen again.

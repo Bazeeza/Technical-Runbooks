@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Note the last stage that worked (power, POST, boot device, boot manager, kernel, logon) to locate a startup failure instead of guessing.
+> - Suspend BitLocker before any firmware change, or the PC will ask for the recovery key.
+> - From Windows, `shutdown /r /fw /t 0` is the most reliable way to enter the firmware setup, because Fast Startup often skips the keyboard window.
+> - Prefer the one-time boot menu to start from a USB key, and if the permanent boot order was changed, put Windows Boot Manager back in first place.
+> - Never switch a working installation from Legacy to UEFI without converting the disk first with `mbr2gpt`, or Windows will not start.
+> - Verify with `msinfo32` that BIOS Mode is `UEFI` and Secure Boot State is `On`, then confirm BitLocker protection is resumed.
+
 ## Objective
 
 A technician who knows the boot sequence can say **where** a PC stops ("no POST", "no boot device", "Windows crashes while loading") instead of guessing. This runbook explains the sequence, then shows how to enter the firmware, set the boot order to start from a USB key, and confirm that UEFI mode and Secure Boot are enabled (both required by Windows 11).
