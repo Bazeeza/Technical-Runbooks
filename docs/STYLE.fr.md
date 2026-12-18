@@ -81,6 +81,7 @@ Sous l'arborescence, un tableau ou une liste donne un lien vers chaque sous-READ
 | Couleurs | `#3fe0a0` vert, `#2b9dff` bleu, `#ffb454` orange, `#c792ea` violet, sur fond `#070d1c` dans les schémas |
 | Sections | Courtes, une idée chacune, avec un tableau quand plusieurs éléments sont comparés |
 | Encadrés | `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` pour ce qu'il ne faut pas manquer |
+| Points clés | Un encadré `> [!NOTE]` titré **Points clés** (**Key points** en anglais) en haut d'un runbook ou d'un guide : 4 à 6 phrases tirées du document, rien de nouveau |
 | Schémas | Mermaid quand les fichiers permettent de le dessiner sans rien inventer |
 | Navigation | Dans une série, un pied de page `← Précédent · Sommaire · Suivant →` (`← Previous · Contents · Next →` en anglais) |
 | Pages rattachées | Une page qui dépend d'un document principal (guide annexe, page de résultats, exercice) se termine par un lien de retour vers celui-ci et vers le sommaire, plus *Voir aussi* quand elle a une page voisine |

@@ -81,6 +81,7 @@ Under the tree, a table or a list gives a link to every sub-README, because link
 | Colours | `#3fe0a0` green, `#2b9dff` blue, `#ffb454` orange, `#c792ea` purple, on a `#070d1c` background in diagrams |
 | Sections | Short, one idea each, with a table when several items are compared |
 | Call-outs | `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` for what must not be missed |
+| Key points | A `> [!NOTE]` box titled **Key points** (**Points clés** in French) at the top of a runbook or a guide: 4 to 6 sentences taken from the document, nothing new |
 | Diagrams | Mermaid when the files allow it to be drawn without inventing anything |
 | Navigation | In a series, a footer `← Previous · Contents · Next →` (`← Précédent · Sommaire · Suivant →` in French) |
 | Companion pages | A page that belongs to a main document (annex guide, result page, exercise) ends with a link back to it and to the contents, plus *See also* when it has a sibling page |
