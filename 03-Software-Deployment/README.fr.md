@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - N'installez que les logiciels approuvés par l'organisation, et préférez winget quand le paquet s'y trouve.
+> - Avec winget, installez toujours par identifiant exact (`--id <Id> --exact`) avec `--silent` et les options d'acceptation des licences pour que la commande n'attende jamais de réponse.
+> - Installez les paquets MSI avec `/qn /norestart /l*v`, puis lisez le code de sortie : `0` est un succès, `3010` demande un redémarrage planifié et `1603` oblige à lire le journal.
+> - Évitez `Get-WmiObject Win32_Product` pour lister les logiciels, car il peut obliger Windows à réparer chaque produit MSI ; lisez plutôt les clés de registre.
+> - Ne contournez jamais la vérification de l'empreinte de winget quand l'empreinte de l'installateur ne correspond pas.
+> - Vérifiez que chaque application apparaît dans `winget list` et s'ouvre pour un utilisateur standard, puis joignez les codes de sortie et les journaux au billet.
+
 ## Objectif
 
 Cliquer « Suivant, Suivant, Terminer » sur vingt PC est lent et donne un résultat différent à chaque fois. Une **installation silencieuse** (sans interaction de l'utilisateur) est plus rapide, peut être scriptée et laisse un journal qui prouve ce qui a été fait. Ce runbook couvre les deux méthodes qu'un technicien rencontre tous les jours : **winget** (le gestionnaire de paquets de Windows) et les **paquets MSI**, ainsi que le script [`Install-StandardApps.ps1`](Install-StandardApps.ps1) qui installe une liste standard d'applications en une seule commande.

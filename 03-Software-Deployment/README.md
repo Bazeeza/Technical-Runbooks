@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Only install software approved by the organization, and prefer winget when the package exists there.
+> - With winget, always install by exact ID (`--id <Id> --exact`) with `--silent` and the agreement options so the command never waits for an answer.
+> - Install MSI packages with `/qn /norestart /l*v`, then read the exit code: `0` is success, `3010` needs a planned restart and `1603` means reading the log.
+> - Avoid `Get-WmiObject Win32_Product` to list software, because it can make Windows repair every MSI product; read the registry keys instead.
+> - Never bypass the winget hash check when the installer hash does not match.
+> - Verify that each application appears in `winget list` and opens for a standard user, then attach exit codes and logs to the ticket.
+
 ## Objective
 
 Clicking "Next, Next, Finish" on twenty PCs is slow and produces different results each time. A **silent installation** (no user interaction) is faster, can be scripted, and leaves a log that proves what was done. This runbook covers the two methods a technician meets every day: **winget** (Windows Package Manager) and **MSI packages**, plus the [`Install-StandardApps.ps1`](Install-StandardApps.ps1) script that installs a standard list of applications in one command.
