@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Sauvegardez les données de l'utilisateur et vérifiez la sauvegarde avant toute chose, car une installation propre ne peut pas être annulée dès que l'étape 5 est confirmée.
+> - Vérifiez d'abord la compatibilité : TPM 2.0, UEFI compatible Secure Boot, 4 Go de RAM et 64 Go de stockage.
+> - Créez la clé avec l'outil de création de support depuis la page officielle de Microsoft, et n'utilisez jamais un ISO venant d'une source non officielle.
+> - Démarrez sur l'entrée qui commence par **UEFI:**, sinon l'installateur se lance en mode hérité et crée un disque MBR incompatible avec Windows 11.
+> - Supprimez les partitions seulement sur le disque identifié par sa taille, et débranchez tout autre disque s'il y a le moindre doute sur le disque cible.
+> - Avant de remettre le PC, confirmez que le type de firmware est UEFI, que le disque est GPT, que `Confirm-SecureBootUEFI` renvoie `True` et que Windows est activé.
+
 ## Objectif
 
 Réinstaller Windows 11 sur un poste de travail (nouveau disque, logiciel malveillant, système corrompu, changement d'utilisateur) et obtenir un système **propre, à jour et activé**. Une installation propre efface tout le disque cible : la protection des données passe en premier.
