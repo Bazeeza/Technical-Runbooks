@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Utiliser un seul schéma partout sur un site, T568A ou T568B, aux deux extrémités de chaque câble.
+> - Fabriquer uniquement des câbles droits, sauf si un vieil appareil sans Auto-MDI-X exige précisément un câble croisé.
+> - Le canal de 100 m compte au plus 90 m de câble permanent plus 10 m de cordons de brassage, et chaque composant doit être de la même catégorie.
+> - Ne pas laisser plus de 13 mm (0,5 po) détorsadés et vérifier l'ordre des couleurs et la gaine dans la fiche avant de sertir.
+> - Prouver chaque câble avec un testeur de câbles avant de brancher quoi que ce soit, et couper la fiche et refaire la terminaison en cas d'échec.
+> - Débrancher au commutateur un câble qui alimente un appareil avant de le couper ou d'en refaire la terminaison.
+
 ## Objectif
 
 La couche physique est la base de tout réseau : un câble mal serti cause des pertes de lien, un lien à 100 Mb/s au lieu de 1 Gb/s, ou des erreurs qui ressemblent à un « réseau lent ». Ce runbook fabrique un câble RJ45 qui respecte le code de couleurs, utilise la bonne catégorie et est **prouvé** bon par un testeur, puis étiqueté pour que le technicien suivant le retrouve.
