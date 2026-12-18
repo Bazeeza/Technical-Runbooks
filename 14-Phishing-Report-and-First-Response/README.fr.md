@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Suivez cinq étapes dans l'ordre : reconnaître, signaler, contenir, escalader et consigner.
+> - Vérifiez les signes avec l'utilisateur sans cliquer, et vérifiez auprès de l'expéditeur supposé par un autre canal, jamais celui du message.
+> - Signalez le message avec **Report** › **Report phishing**, ou transférez-le en pièce jointe quand le bouton est absent, pour garder les en-têtes d'origine.
+> - Demandez ce que l'utilisateur a fait avec le message et contenez selon la réponse : un mot de passe tapé exige une réinitialisation et une révocation des sessions, un fichier ouvert exige de déconnecter l'appareil du réseau sans l'éteindre.
+> - Escaladez à l'équipe de sécurité dès que le risque est moyen ou élevé, avant de terminer le confinement si elle peut agir plus vite.
+> - Consignez les faits dans le billet, puis rappelez l'utilisateur et remerciez-le d'avoir signalé.
+
 ## Objectif
 
 L'hameçonnage est la porte d'entrée la plus courante dans une organisation : un courriel convaincant, un clic, un mot de passe tapé. Le soutien TI est généralement le premier à en entendre parler. Ce runbook transforme ce premier appel en une procédure courte et reproductible :

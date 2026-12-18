@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Follow five steps in order: recognize, report, contain, escalate and record.
+> - Check the signs with the user without clicking, and verify with the supposed sender through another channel, never the one in the message.
+> - Report the message with **Report** › **Report phishing**, or forward it as an attachment when the button is missing, so the original headers are kept.
+> - Ask what the user did with the message and contain according to the answer: a typed password needs a reset and a session revocation, an opened file needs the device disconnected from the network without shutting it down.
+> - Escalate to the security team as soon as the risk is medium or high, before finishing the containment if they can act faster.
+> - Record the facts in the ticket, then call the user back and thank them for reporting.
+
 ## Objective
 
 Phishing is the most common way into an organization: one convincing e-mail, one click, one typed password. The help desk is usually the first to hear about it. This runbook turns that first call into a short, repeatable procedure:
