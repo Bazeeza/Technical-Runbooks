@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Keep your current SSH session open and test every change with a new session before closing it.
+> - Install the SSH settings as a drop-in file in `sshd_config.d/` and check the effective configuration with `sudo sshd -T`.
+> - Add the SSH rule before `ufw enable`, otherwise a default-deny firewall cuts your own session.
+> - ufw does not filter ports published by Docker, so publish container ports on 127.0.0.1 behind a reverse proxy.
+> - fail2ban bans repeated failures and automatic updates install security patches every day, but a kernel update is only active after a reboot.
+> - Run the verification tests from another machine, because a server always reaches itself.
+
 ## Objective
 
 A server with a public SSH port receives automated login attempts within minutes of going online. Most of them guess passwords for `root` and common usernames. This runbook removes what they guess at, then adds layers so that a single mistake (a weak password, a forgotten container port) is not enough to get in.
