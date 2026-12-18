@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Partir de l'heure du symptôme et la transformer en plage horaire, sinon l'événement utile se perd dans le bruit.
+> - Consulter d'abord **Custom Views → Administrative Events**, puis filtrer un journal par niveau et par ID d'événement, ou utiliser `Get-WinEvent -FilterHashtable` depuis un terminal.
+> - Toujours noter la source et l'ID d'événement ensemble, car le même ID peut vouloir dire deux choses différentes pour deux sources différentes.
+> - Lire l'onglet **Details** en affichage XML pour les champs que le message n'affiche pas, comme `BugcheckCode` sur un événement Kernel-Power 41.
+> - Coller les événements utiles sous forme de texte dans le billet et exporter seulement le journal filtré, joint au billet seulement, jamais à un courriel externe ni à un forum public.
+> - Ne jamais utiliser **Clear Log** : cela supprime les preuves, et l'effacement du journal Security est lui-même enregistré comme l'événement d'audit 1102.
+
 ## Objectif
 
 Les utilisateurs décrivent ce qu'ils ont vu (« le PC a redémarré tout seul », « Outlook se ferme »), pas ce qui s'est passé. Windows écrit ce qui s'est passé dans ses journaux d'événements, avec l'heure exacte, le composant et souvent la cause. Un technicien capable de passer de la phrase de l'utilisateur au bon événement en quelques minutes transforme un billet vague en billet précis. Ce runbook ne fait que **lire** les journaux : il ne change rien sur le poste de travail.

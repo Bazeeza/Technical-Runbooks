@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Start from the time of the symptom and turn it into a time window, otherwise the useful event is lost in the noise.
+> - Look at **Custom Views → Administrative Events** first, then filter one log by level and event ID, or use `Get-WinEvent -FilterHashtable` from a terminal.
+> - Always note the source and the event ID together, because the same ID can mean different things for two different sources.
+> - Read the **Details** tab in XML view for the fields the message does not print, such as `BugcheckCode` on a Kernel-Power 41 event.
+> - Paste the useful events as text in the ticket and export only the filtered log, attached to the ticket only, never to an outside e-mail or a public forum.
+> - Never use **Clear Log**: it deletes the evidence, and clearing the Security log is itself recorded as audit event 1102.
+
 ## Objective
 
 Users describe what they saw ("the PC restarted by itself", "Outlook closes"), not what happened. Windows writes what happened in its event logs, with the exact time, the component and often the cause. A technician who can go from the user's sentence to the right event in a few minutes turns a vague ticket into a precise one. This runbook only **reads** the logs: it changes nothing on the workstation.
