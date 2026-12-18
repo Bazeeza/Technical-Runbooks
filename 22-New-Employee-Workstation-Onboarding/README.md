@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Start only from an approved request from HR or the manager, and ask for the role instead of copying a colleague's access.
+> - Create the accounts and assign the license several working days before the first day, because the mailbox can take some time to be ready.
+> - Give access through role groups, never direct rights, and no administrator rights without a separate approved request.
+> - Hand over a workstation that is updated, has the standard applications, and has BitLocker on with its recovery password backed up.
+> - On the first day, check the identity before giving any password, and let the user register their own MFA method, never on a technician's phone.
+> - Fill in the onboarding record, because the departure will use it as its checklist.
+
 ## Objective
 
 A new employee's first impression of IT is their first morning: if the account is not ready, the license is missing or the PC is still installing updates, they wait, and someone is tempted to lend a password or give administrator rights "for today". This runbook puts the work **before** the first day and in a fixed order, so the employee signs in, registers MFA and starts working in the first hour, with the access their role needs and nothing more.

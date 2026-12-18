@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Partir seulement d'une demande approuvée par les RH ou le gestionnaire, et demander le rôle plutôt que de copier les accès d'un collègue.
+> - Créer les comptes et attribuer la licence plusieurs jours ouvrables avant la première journée, car la boîte aux lettres peut prendre un certain temps à être prête.
+> - Donner les accès par groupes de rôle, jamais par droits directs, et aucun droit d'administrateur sans une demande distincte approuvée.
+> - Remettre un poste de travail à jour, avec les applications standard, et BitLocker activé avec son mot de passe de récupération sauvegardé.
+> - Le premier jour, vérifier l'identité avant de donner un mot de passe, et laisser l'utilisateur inscrire sa propre méthode MFA, jamais sur le téléphone d'un technicien.
+> - Remplir la fiche d'accueil, car le départ s'en servira comme liste de contrôle.
+
 ## Objectif
 
 La première impression qu'un nouvel employé a des TI, c'est son premier matin : si le compte n'est pas prêt, si la licence manque ou si le PC installe encore des mises à jour, il attend, et quelqu'un est tenté de prêter un mot de passe ou de donner des droits d'administrateur « juste pour aujourd'hui ». Ce runbook place le travail **avant** la première journée et dans un ordre fixe, pour que l'employé se connecte, inscrive sa MFA et commence à travailler dès la première heure, avec les accès dont son rôle a besoin, et rien de plus.
