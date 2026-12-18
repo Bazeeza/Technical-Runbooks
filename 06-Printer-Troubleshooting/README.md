@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Test the links in order, from the cheapest check to the most invasive repair: printer, queue, spooler, network port, port and driver, test page.
+> - Start at the device: a configuration page printed from the panel proves the printer works without any PC and shows its current IP address.
+> - Cancel only the blocking job first, because emptying the spool folder deletes every pending job of every printer on the PC and cannot be undone.
+> - For a network printer, `TcpTestSucceeded : True` on the port the queue uses is the proof, and `PingSucceeded` alone is not enough.
+> - A standard user asked for administrator rights when adding a shared printer is seeing the KB5005010 protection: pre-install the driver or deploy by Group Policy instead of turning it off.
+> - Confirm that the spooler is `Running`, no job is stuck, and both a test page and the user's own document print.
+
 ## Objective
 
 A print job travels through several links: **application → print queue → Print Spooler service → driver → port → network → printer**. Any link can break it. This runbook tests them in order, from the cheapest check to the most invasive repair, so the technician fixes the real cause and can explain it in the ticket.
