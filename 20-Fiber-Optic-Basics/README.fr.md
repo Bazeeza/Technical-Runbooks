@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Ne jamais regarder dans l'extrémité d'une fibre, un connecteur ou le port d'un module optique, car la lumière infrarouge est invisible et peut endommager l'œil : inspecter seulement avec un microscope d'inspection de fibre.
+> - Les deux extrémités d'un lien doivent utiliser des modules optiques de la même norme et le même type de fibre, puisque la fibre monomode et la fibre multimode ne peuvent pas être mélangées et qu'un module SR ne forme jamais de lien avec un module LR.
+> - Lire la puissance Tx et Rx sur les deux commutateurs avec `show interfaces TenGigabitEthernet1/1/1 transceiver detail` avant de toucher au câblage.
+> - Inspecter, nettoyer, inspecter de nouveau, puis brancher, pour chaque connecteur et chaque port du chemin, car un connecteur sale salit aussi le connecteur propre dans lequel il est branché.
+> - Quand aucune des deux extrémités ne reçoit de lumière Rx et que les connecteurs sont propres, inverser les deux fibres du connecteur duplex à une seule extrémité.
+> - Si des connecteurs propres et de bonne polarité donnent toujours trop peu de lumière, mesurer la perte, la comparer avec le bilan de perte, et faire une escalade avec les mesures.
+
 ## Objectif
 
 Les liens en fibre transportent les liaisons montantes d'un réseau : des commutateurs d'accès jusqu'au cœur du réseau, entre les baies et entre les bâtiments. Quand l'un d'eux tombe, un étage entier peut perdre le réseau. La plupart des pannes de fibre ne sont pas des fibres cassées, mais des **connecteurs sales**, des **fibres inversées** ou des **modules optiques incompatibles**, et un technicien qui sait quoi chercher trouve et corrige ces trois causes en quelques minutes. Ce runbook couvre les liens duplex multimodes et monomodes avec des connecteurs LC ou SC, le cas le plus courant dans les bâtiments.
