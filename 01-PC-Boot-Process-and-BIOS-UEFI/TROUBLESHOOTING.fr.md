@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Localiser d'abord l'étape du démarrage qui échoue (alimentation, POST, périphérique de démarrage, démarrage de Windows), puis appliquer la correction correspondante, de la moins invasive à la plus invasive.
+> - Demander ce qui a changé récemment avant de toucher à quoi que ce soit, et noter chaque symptôme et chaque action pour le billet et pour l'escalade.
+> - Ne jamais formater ni réinitialiser un disque avant d'avoir confirmé que les fichiers de l'utilisateur sont sauvegardés.
+> - Quand Windows commence à charger puis échoue, utiliser WinRE et essayer d'abord l'**Outil de redémarrage système** (Startup Repair) ; dans WinRE, la partition Windows n'est souvent pas `C:`.
+> - La réparation est vérifiée quand le PC atteint l'écran de connexion deux fois de suite et que `manage-bde -status C:` affiche `Protection On`.
+
 ## Objectif
 
 Rendre au PC un démarrage fonctionnel **sans perdre les données de l'utilisateur**, en identifiant l'étape exacte où le démarrage s'arrête (voir la [séquence de démarrage](README.fr.md#la-séquence-de-démarrage)) et en escaladant avec des informations précises quand une réparation matérielle est nécessaire.

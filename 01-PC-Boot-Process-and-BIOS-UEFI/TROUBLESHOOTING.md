@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Locate the failing boot stage first (power, POST, boot device, Windows startup), then apply the matching fix, from the least to the most invasive.
+> - Ask what changed recently before touching anything, and write down every symptom and every action for the ticket and for escalation.
+> - Never format or reset a disk before confirming that the user's files are backed up.
+> - When Windows starts loading then fails, use WinRE and try **Startup Repair** first; in WinRE, the Windows partition is often not `C:`.
+> - The repair is verified when the PC reaches the logon screen twice in a row and `manage-bde -status C:` shows `Protection On`.
+
 ## Objective
 
 Bring the PC back to a working startup **without losing user data**, by identifying the exact stage where the boot stops (see the [boot sequence](README.md#the-boot-sequence)) and escalating with precise information when a hardware repair is needed.
