@@ -22,6 +22,15 @@ Retour à [06 Dépannage d'imprimante](README.fr.md).
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Déployer la file partagée avec un élément **Shared Printer** des préférences de stratégie de groupe, dans une GPO liée à l'OU qui contient les comptes d'utilisateurs, car l'élément s'exécute dans le contexte de l'utilisateur.
+> - Utiliser l'action `Update`, et cibler le groupe de sécurité du service avec le ciblage au niveau de l'élément si nécessaire.
+> - Préinstaller le pilote ou n'autoriser que vos serveurs d'impression dans **Point and Print Restrictions** : ne jamais régler `RestrictDriverInstallationToAdministrators` à `0`, car cela rouvre la famille de vulnérabilités PrintNightmare.
+> - Tester sur un poste avec `gpupdate /force` et `gpresult /r /scope user`, puis vérifier qu'une page de test s'imprime depuis la session de l'utilisateur de test.
+> - Pour retirer proprement l'imprimante, changer l'**Action** de l'élément pour `Delete` pendant un cycle d'actualisation avant de retirer la GPO.
+
 ## Objectif
 
 Installer une imprimante à la main sur 40 postes prend du temps et produit 40 configurations légèrement différentes. Un élément d'imprimante des **préférences de stratégie de groupe** (*Group Policy Preferences*, GPP) connecte la file partagée `\\printserver\queue` pour chaque utilisateur ciblé à l'ouverture de session, la définit comme imprimante par défaut si on le souhaite, et peut la retirer de façon tout aussi centralisée quand l'imprimante est remplacée.

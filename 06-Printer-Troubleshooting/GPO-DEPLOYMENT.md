@@ -22,6 +22,15 @@ Back to [06 Printer Troubleshooting](README.md).
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Deploy the shared queue with a Group Policy Preferences **Shared Printer** item in a GPO linked to the OU that contains the user accounts, because the item runs in the user context.
+> - Use the `Update` action, and target the department's security group with item-level targeting if needed.
+> - Pre-install the driver or allow only your print servers in **Point and Print Restrictions**: never set `RestrictDriverInstallationToAdministrators` to `0`, because it re-opens the PrintNightmare class of vulnerabilities.
+> - Test on one workstation with `gpupdate /force` and `gpresult /r /scope user`, then check that a test page prints from the test user's session.
+> - To remove the printer cleanly, change the item **Action** to `Delete` for one refresh cycle before removing the GPO.
+
 ## Objective
 
 Installing a printer by hand on 40 workstations takes time and produces 40 slightly different configurations. A **Group Policy Preferences** (GPP) printer item connects the shared queue `\\printserver\queue` for every targeted user at logon, sets it as default if wanted, and can remove it just as centrally when the printer is replaced.
