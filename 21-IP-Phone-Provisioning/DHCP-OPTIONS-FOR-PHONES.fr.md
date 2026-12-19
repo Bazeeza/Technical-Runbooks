@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Un téléphone sorti de l'usine apprend l'adresse de son serveur de provisionnement par DHCP : quand cette option est absente ou erronée, il obtient une adresse, puis s'arrête sur une erreur de provisionnement ou de TFTP.
+> - Définir seulement les options que les modèles de téléphones du site utilisent vraiment : 66 pour la plupart des marques de téléphones SIP, 150 pour les téléphones Cisco, et 42 pour les serveurs NTP.
+> - Lire les options de l'étendue voix elle-même, pas seulement les options du serveur, car une option d'étendue l'emporte sur une option de serveur.
+> - Sur un serveur DHCP Windows, l'option 150 n'est pas prédéfinie : lancer `Add-DhcpServerv4OptionDefinition` seulement quand `Get-DhcpServerv4OptionDefinition` renvoie une erreur indiquant que l'option n'existe pas.
+> - Noter l'ancienne valeur dans le billet de changement avant toute modification.
+> - Prouver le résultat sur la page d'état du téléphone, qui doit afficher le même serveur de provisionnement, et par son bail dans l'étendue voix.
+
 ## Objectif
 
 Un téléphone sorti de l'usine ne sait rien du site : il apprend l'adresse de son serveur de provisionnement par DHCP, dans la même réponse qui lui donne son adresse IP. Quand cette option est absente ou erronée, le téléphone obtient une adresse, puis s'arrête sur une erreur de provisionnement ou de TFTP. Ce guide montre comment lire et définir ces options sur les deux serveurs DHCP les plus courants dans les petits et moyens sites.

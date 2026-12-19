@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - A factory-new phone learns the address of its provisioning server from DHCP: when that option is missing or wrong, it gets an address, then stops with a provisioning or TFTP error.
+> - Set only the options the phone models of the site really use: 66 for most SIP phone brands, 150 for Cisco phones, and 42 for the NTP servers.
+> - Read the options of the voice scope itself, not only the server options, because a scope option wins over a server option.
+> - On a Windows DHCP server, option 150 is not predefined: run `Add-DhcpServerv4OptionDefinition` only when `Get-DhcpServerv4OptionDefinition` returns an error saying the option does not exist.
+> - Record the old value in the change ticket before any change.
+> - Prove the result on the phone's status page, which must show the same provisioning server, and with its lease in the voice scope.
+
 ## Objective
 
 A factory-new phone knows nothing about the site: it learns the address of its provisioning server from DHCP, in the same answer that gives it its IP address. When that option is missing or wrong, the phone gets an address, then stops with a provisioning or TFTP error. This guide shows how to read and set those options, on the two DHCP servers most often met in small and medium sites.
