@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - A port published by Docker is reachable from the network even when ufw denies it, because Docker's NAT rule diverts the traffic before ufw's input rules are checked.
+> - Without an address, `-p 8080:80` publishes on all host addresses, IPv4 and IPv6: list what is really listening with `sudo ss -tlnp`.
+> - Publish on the loopback address, for example `-p 127.0.0.1:8080:80`, then recreate the container with `docker compose up -d`.
+> - Let a reverse proxy on the host, or an SSH tunnel, be the only way in; restarting the Docker daemon to change its default stops the containers without a restart policy.
+> - Verify from another machine, not from the server itself: the container port must be refused or timed out, while `curl -I http://127.0.0.1:8080` on the server still answers.
+
 ## Objective
 
 On a server with `ufw default deny incoming`, a technician starts a container with `-p 8080:80` and assumes the firewall protects it. It does not. This guide explains why, shows how to check what is really exposed, and how to publish ports so that only the host can reach them.
