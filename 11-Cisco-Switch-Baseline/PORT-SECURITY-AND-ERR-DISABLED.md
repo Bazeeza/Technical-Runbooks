@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Start with `show interfaces status err-disabled` to get the reason, then `show port-security interface GigabitEthernet1/0/7` for the counters and the last source address.
+> - In `restrict` mode the port stays `connected`, so the port security counters are the only way to see that a device is being refused.
+> - Identify the extra device before recovering: an unknown device is escalated as a possible security incident, and the port is not recovered.
+> - Never fix a violation by removing `switchport port-security` or `spanning-tree bpduguard enable` from the port: remove the cause, then recover the port with `shutdown` and `no shutdown`.
+> - Verify that `show interfaces status` shows the port `connected` in the right VLAN, and that the ticket names the device that caused the violation and what was done with it.
+
 ## Objective
 
 The [baseline](README.md) protects every user port with **port security** (a maximum number of MAC addresses) and **BPDU guard** (no switch may be plugged into a user port). When one of them reacts, the user only sees "the network is down". This page explains what the switch did, how to prove it and how to recover without simply switching the protection off.
