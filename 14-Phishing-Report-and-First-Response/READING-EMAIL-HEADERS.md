@@ -22,6 +22,16 @@ Back to [14 Phishing Report and First Response](README.md).
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Work only on the headers: do not click a link, open an attachment, scan a QR code or reply, even "to test".
+> - Copy the headers into `headers.txt` and run `Get-EmailHeaderSummary.ps1`, which never connects to the network and lists the red flags in plain language.
+> - Compare the `From:`, `Reply-To:` and `Return-Path:` addresses: a Reply-To in another domain than the From is a classic sign of credential or invoice fraud.
+> - Trust only the first (top-most) `Authentication-Results` header, and note the SPF, DKIM, DMARC and compauth results.
+> - Passing checks prove only that the message came from the domain in the From address, not that the domain is honest: always read the domain itself.
+> - Read the `Received:` lines from the bottom to the top, write the findings in the ticket, then continue with the first response checklist.
+
 ## Why the headers matter
 
 The name and the address shown in the message list are written by the sender, so they can say anything. The headers are added by the **mail servers** along the way, and the `Authentication-Results` line is written by the receiving mail system after it checked the sender's domain. Reading them answers two questions with facts instead of impressions:
