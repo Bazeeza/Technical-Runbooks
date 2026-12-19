@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Un ID d'événement seul est ambigu : le même numéro peut appartenir à deux sources avec deux significations ; il faut donc toujours vérifier aussi la source.
+> - Pour un redémarrage, lire le journal System dans l'ordre chronologique : 1074 avant le redémarrage signifie que quelqu'un ou quelque chose l'a demandé, 41 et 6008 sans 1074 signifient que le redémarrage n'était pas planifié.
+> - Seul `BugCheck` 1001 dans le journal System est un écran bleu : un `Windows Error Reporting` 1001 dans le journal Application est un rapport de plantage d'application.
+> - Pour un plantage de programme, lire le module défaillant de l'événement 1000 : il indique si c'est le programme lui-même, un complément ou un pilote qui a échoué.
+> - De nombreux événements 4625 pour de nombreux noms de comptes différents, ou provenant d'une source inconnue, ne sont pas normaux : copier les événements dans le billet et faire une escalade à l'équipe de sécurité.
+> - Vérifier que l'événement cité dans le billet correspond au symptôme dans le temps et par sa signification, et que sa source est nommée avec son ID.
+
 ## Objectif
 
 Le [runbook de l'Observateur d'événements](README.fr.md) explique comment trouver et filtrer les événements. Cette page indique **quels** événements chercher. Chaque tableau donne le journal, la source, l'ID d'événement et ce qu'il signifie pour le problème de l'utilisateur. Un ID d'événement seul est ambigu : le même numéro peut appartenir à deux sources avec deux significations ; il faut donc toujours vérifier aussi la source.

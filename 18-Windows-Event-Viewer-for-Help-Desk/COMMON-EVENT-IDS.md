@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - An event ID alone is ambiguous: the same number can belong to two sources with two meanings, so always match the source too.
+> - For a restart, read the System log in time order: 1074 before the restart means someone or something asked for it, 41 and 6008 with no 1074 mean the restart was not planned.
+> - Only `BugCheck` 1001 in the System log is a blue screen: a `Windows Error Reporting` 1001 in the Application log is an application crash report.
+> - For a program crash, read the faulting module of event 1000: it tells whether the program itself or an add-in or a driver failed.
+> - Many 4625 events for many different account names, or from an unknown source, are not normal: copy the events into the ticket and escalate to the security team.
+> - Verify that the event quoted in the ticket matches the symptom in time and in meaning, and that its source is named with its ID.
+
 ## Objective
 
 The [Event Viewer runbook](README.md) explains how to find and filter events. This page says **which** events to look for. Each table gives the log, the source, the event ID and what it means for the user's problem. An event ID alone is ambiguous: the same number can belong to two sources with two meanings, so always match the source too.
