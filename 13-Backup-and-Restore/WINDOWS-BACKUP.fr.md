@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Choisir l'outil qui convient à la machine : File History pour un poste de travail d'un utilisateur, Windows Server Backup (`wbadmin`) pour un serveur de fichiers, robocopy vers un NAS seulement comme deuxième copie.
+> - Dans un domaine, le logiciel de sauvegarde de l'entreprise, s'il y en a un, passe en premier.
+> - Toujours restaurer un test dans un autre dossier : sans `-recoveryTarget`, les fichiers sont restaurés à leur emplacement d'origine.
+> - Un miroir copie aussi les erreurs : `/MIR` supprime aussi dans la destination, donc lancer `/L` d'abord et ne jamais utiliser robocopy comme seule sauvegarde.
+> - Un code de sortie robocopy de 0 à 7 signifie aucun échec, et 8 ou plus signifie qu'au moins un fichier a échoué.
+> - Prouver la restauration avec `Test-RestoredFiles.ps1` : le code de sortie 0 et `Restore test PASSED` signifient que chaque fichier est revenu avec une empreinte SHA-256 identique.
+
 ## Objectif
 
 Donner à chaque machine Windows une sauvegarde adaptée à ce qu'elle contient, et une restauration qui a été **testée**. Ce guide fait partie du [runbook 13](README.fr.md), qui explique la règle 3-2-1 et le registre des tests de restauration.
