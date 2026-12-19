@@ -22,6 +22,16 @@ Part of [09 Wi-Fi Troubleshooting](README.md), step 7.
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Run `netsh wlan show wlanreport` from an elevated Command Prompt or PowerShell, because the report fails without administrator rights.
+> - The report keeps the last three days only: generate it as soon as the user calls.
+> - Read the summary chart first and look for a pattern before reading details.
+> - Classify each disconnection reason and copy the exact reason text and its time into the ticket, because the wording is more useful to the network team than a summary.
+> - After the fix, a new report one or two days later shows no new error of the same kind.
+> - Delete the copy of the report when the ticket is closed, because it contains network names and hardware addresses.
+
 ## Objective
 
 An intermittent problem is rarely there when the technician looks. Windows keeps a history of Wi-Fi events, and `netsh wlan show wlanreport` turns the **last three days** of it into one HTML page: every connection session, how long it lasted, and why it ended. This is the evidence the network team needs.
