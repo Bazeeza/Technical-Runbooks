@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - The recovery procedure works only if the key was backed up before the problem: check that every `RecoveryPassword` ID of the drive is found in the key location of the organization.
+> - `manage-bde -protectors -get` prints the full 48-digit password on the screen: never paste its output in a ticket, copy the ID only.
+> - Before a manual firmware change, run `Suspend-BitLocker -MountPoint C: -RebootCount 1` with the smallest number the work needs, so the TPM checks are skipped for the next restarts.
+> - After the work, `manage-bde -status C:` must show `Protection On`; if not, run `Resume-BitLocker -MountPoint C:`.
+> - Replace a recovery password read over the phone, unless a policy already rotates it after use.
+> - Add and back up the new password before removing the old one, because a removed recovery password cannot be undone.
+
 ## Objective
 
 The [recovery procedure](README.md) works only if the key was backed up **before** the problem, and the best recovery is the one that never happens. This guide covers the work done while the PC still starts: check the backup, suspend protection before planned changes, and replace a key that is no longer secret. All commands need an **elevated** PowerShell (Run as administrator).
