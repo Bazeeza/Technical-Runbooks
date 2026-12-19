@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - La demande est rédigée par les RH ou le gestionnaire, et approuvée avant la création de tout compte, avec une réponse à chaque champ du tableau.
+> - Demander le rôle, pas une personne à copier : « Mêmes accès qu'Alex » copie tous les groupes qu'Alex a accumulés au fil des ans.
+> - L'utilisateur ne reçoit des droits qu'à travers les groupes de rôle : deux personnes qui occupent le même poste reçoivent les mêmes accès, et le départ les retire en retirant les groupes.
+> - Remplir la fiche d'accueil et la joindre au billet, sans mot de passe, ni passe d'accès temporaire, ni clé de récupération.
+> - Chaque ligne de la fiche est une chose que le départ doit défaire.
+> - Vérifier que les groupes accordés correspondent aux groupes de rôle de la demande, et que `Get-ADPrincipalGroupMembership` n'affiche aucun autre groupe.
+
 ## Objectif
 
 La plupart des retards d'accueil viennent d'une demande à laquelle il manque une réponse, et la plupart des accès oubliés au départ viennent d'une arrivée qui n'a jamais été consignée. Ce guide donne les champs à demander, une façon de traduire un poste en liste de groupes, et une fiche à remplir. Il accompagne le [runbook 22](README.fr.md).

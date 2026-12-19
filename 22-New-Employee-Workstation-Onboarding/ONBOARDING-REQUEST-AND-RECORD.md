@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - The request is written by HR or the manager and approved before any account is created, with every field of the table answered.
+> - Ask for the role, not for a person to copy: "Same access as Alex" copies every group Alex collected over the years.
+> - The user receives rights only through the role groups, so two people in the same job get the same access and the departure removes it by removing the groups.
+> - Fill in the onboarding record and attach it to the ticket, without passwords, Temporary Access Passes or recovery keys.
+> - Every line of the record is something the departure has to undo.
+> - Verify that the groups given match the role groups of the request, and that `Get-ADPrincipalGroupMembership` shows no other group.
+
 ## Objective
 
 Most onboarding delays come from a request that is missing one answer, and most forgotten accesses at a departure come from an arrival that was never written down. This guide gives the fields to ask for, a way to turn a job into a list of groups, and a record to fill in. It goes with [runbook 22](README.md).
