@@ -38,6 +38,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 - L'index du README, le schéma des liens, la structure et le formulaire de signalement d'erreur listent le runbook 22.
 - Liens *Précédent · Sommaire · Suivant* à la fin des runbooks 01 à 22, et lien de retour vers le runbook (avec le guide voisin, quand il y en a deux) à la fin de chaque guide annexe, dans les deux langues, comme le demande le guide de style pour une série. Le guide de contribution donne la règle pour le prochain runbook.
 - Encadré *Points clés* en haut des runbooks 01 à 22, dans les deux langues : quatre à six phrases tirées de chaque runbook (méthode, décision importante, avertissement principal, vérification). Le modèle et le guide de style l'incluent maintenant.
+- Encadré *Points clés* en haut des 27 guides annexes, dans les deux langues, écrit avec la même règle : seulement des faits et des commandes déjà présents dans chaque guide.
 
 ### Modifié
 
