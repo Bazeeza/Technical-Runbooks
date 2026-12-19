@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Keep this one page open during a diagnosis and use it with the troubleshooting runbook: each row gives the equivalent command on Windows, Linux and Cisco IOS.
+> - Start with the configuration and addressing (`ipconfig /all`, `ip a`, `show ip interface brief`), then test connectivity, DNS, sessions and ports.
+> - To check that a service answers, test the TCP port from another machine (`Test-NetConnection <host> -Port 22`, `nc -zv <host> 22`).
+> - On a Linux server, a container port listed on `0.0.0.0` by `ss` is reachable even when `ufw` denies it.
+> - Capture traffic only on networks you are authorized to analyze: captures can contain passwords and personal data.
+
 ## Objective
 
 Keep one page open during a diagnosis instead of searching for syntax. Use it with the [troubleshooting runbook](README.md).
