@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Copy this list into the ticket and tick each item, so every workstation leaves the bench in the same known state.
+> - Run Windows Update until nothing is left, then the manufacturer's drivers and firmware; Device Manager must show no device with a yellow warning sign.
+> - Rename the PC according to the organization's naming convention before the domain join or the Entra ID / Intune join.
+> - Save the BitLocker recovery key to AD / Entra ID, never only on the PC itself, and make the daily-use account a standard user, not a local administrator.
+> - Finish with one more restart without error, then close the ticket only with the user's confirmation.
+
 ## Objective
 
 A checklist removes "I forgot" from the job: every workstation leaves the bench in the same known state. Copy this list into the ticket and tick each item.
