@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Une voix hachée, robotique ou en retard est rarement la faute du téléphone : vérifiez la bande passante, le marquage DSCP, le VLAN voix et le budget PoE avant d'accuser un téléphone.
+> - La gigue et la perte viennent de la congestion : c'est pourquoi la QoS et la planification de la bande passante comptent plus que la vitesse brute.
+> - Dimensionnez la bande passante dans chaque sens : un appel G.711 demande 87,2 kbps par sens sur Ethernet, avant tout surcoût de VPN.
+> - Le média de la voix (RTP) est marqué EF (46), mais le marquage n'aide que là où le réseau lui fait confiance et dispose d'une file prioritaire ; l'Internet public ignore le DSCP.
+> - Un téléphone qui obtient une adresse de données n'a pas appris le VLAN voix : vérifiez que CDP ou LLDP est activé sur le port.
+> - Utilisez `show power inline` pour confirmer que le téléphone est alimenté, avec du budget restant sur le commutateur, car un commutateur de 24 ports ne peut pas toujours fournir la pleine puissance à tous les ports en même temps.
+
 ## Objectif
 
 Une voix hachée, robotique ou en retard est rarement la faute du téléphone. La voix a besoin d'un flux de paquets petit mais **régulier** : quelques paquets perdus ou en retard s'entendent immédiatement, alors qu'un téléchargement de fichier ne le remarquerait pas. Cette page liste ce qu'il faut vérifier du côté du réseau, avec les valeurs de comparaison.
