@@ -22,6 +22,15 @@ Retour à [07 Soutien à distance](README.fr.md).
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Activer le Bureau à distance avec **NLA**, pour que les identifiants soient vérifiés avant la création de la session à distance.
+> - Autoriser seulement les bons comptes, idéalement par un groupe de sécurité dans **Remote Desktop Users**, et restreindre la règle de pare-feu au sous-réseau des TI ou à la plage du VPN.
+> - Ne jamais rediriger le port 3389 d'Internet vers un poste : atteindre RDP par un VPN ou une passerelle Bureau à distance (Remote Desktop Gateway).
+> - Tester avec `Test-NetConnection <host> -Port 3389`, qui doit réussir depuis une adresse autorisée et échouer depuis un autre réseau, et vérifier que la demande d'identifiants apparaît avant le bureau à distance.
+> - Terminer par **Se déconnecter**, car fermer la fenêtre avec le **X** ne fait que déconnecter et la session continue de tourner sur l'hôte.
+
 ## Objectif
 
 Le Bureau à distance ouvre une **session Windows complète** sur un autre ordinateur, avec le compte du technicien. Contrairement à Quick Assist, personne n'a besoin d'être devant l'écran, ce qui en fait l'outil des serveurs et du travail en dehors des heures, et aussi une cible favorite des attaquants. L'état final visé : RDP activé avec **NLA**, joignable seulement depuis le réseau interne ou un VPN, et limité à des comptes nommés.

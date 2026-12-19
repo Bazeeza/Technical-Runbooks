@@ -22,6 +22,15 @@ Fait partie de [08 Câblage réseau et terminaison](README.fr.md), étape 6.
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Tester chaque câble terminé avant de le brancher à un équipement, avec le testeur réglé sur le schéma de câblage du site (T568A ou T568B) et les deux extrémités branchées par des cordons de brassage réputés bons.
+> - Un test de schéma de câblage n'est que de la vérification : un câble qui le réussit est correctement câblé, mais seul un test de certification prouve qu'il atteint les performances Cat 6 ou Cat 6A.
+> - La paire séparée est le piège : un simple testeur de continuité la montre comme bonne, et seul un testeur qui mesure la diaphonie la détecte.
+> - Le résultat attendu : les broches 1 à 8 en droit, chaque paire **pass** (réussie) et une longueur jamais supérieure à 90 m pour un lien permanent.
+> - Noter le résultat au nom de l'étiquette du câble, et ne jamais laisser un câble en échec branché « parce que le lien monte ».
+
 ## Objectif
 
 Un câble qui « a l'air correct » peut quand même être mauvais : deux paires échangées, un fil sur la mauvaise broche, ou une paire séparée (*split pair*) qui réussit un test de continuité et échoue sous un vrai trafic. Chaque câble terminé est testé **avant** d'être branché à un équipement, et le résultat est noté dans le billet ou dans le registre de câblage.

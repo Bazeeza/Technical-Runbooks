@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Lire le mode de chaque extrémité avec `show interfaces GigabitEthernet1/0/25 switchport` sur les deux commutateurs du lien, car la moitié de la réponse se trouve à l'extrémité distante.
+> - `dynamic auto` aux deux extrémités ne forme jamais de liaison trunk, et `trunk` face à `access` donne un lien où seul le trafic d'un VLAN passe.
+> - Le VLAN natif doit être identique aux deux extrémités : la correction d'une incohérence consiste à aligner les deux extrémités sur la norme du site, jamais à ramener la liaison trunk sur un VLAN d'utilisateurs.
+> - La configuration de base ne compte pas sur la négociation : les deux extrémités sont définies de façon statique avec `switchport mode trunk` et `switchport nonegotiate`, le même VLAN natif et la même liste des VLAN autorisés.
+> - Sur une liaison trunk en service, une liste sans `add` remplace la liste existante et peut couper des VLAN encore utilisés : utiliser `switchport trunk allowed vlan add <vlan>`.
+> - Vérifier avec `show interfaces trunk` sur les deux commutateurs : le port est `trunking`, avec le même VLAN natif et les mêmes VLAN autorisés.
+
 ## Objectif
 
 L'étape 3 du [runbook sur les VLAN et les liaisons trunk](README.fr.md) a trouvé un port montant absent de la sortie de `show interfaces trunk`, ou l'étape 4 a trouvé une incohérence de VLAN natif. Les deux viennent de la façon dont les deux extrémités du lien sont configurées. Cette page explique ce que décide chaque extrémité, pourquoi certaines combinaisons ne forment jamais de liaison trunk, et pourquoi la [configuration de base](../11-Cisco-Switch-Baseline/README.fr.md) définit les liaisons trunk de façon statique, avec la négociation désactivée.

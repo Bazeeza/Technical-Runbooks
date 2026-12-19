@@ -22,6 +22,16 @@ Back to [15 Microsoft 365 and Outlook Basics](README.md).
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Grant only the permission the ticket asks for, and record who approved it: access to a mailbox is access to its data.
+> - Full Access lets the user read the mailbox but not send mail from it; a support team usually needs Full Access + Send As.
+> - Keep the shared mailbox unlicensed up to 50 GB and block sign-in for its account: people use their own account and permissions.
+> - Changes take effect after up to 60 minutes, so a "You do not have the permission to send..." error right after a change usually disappears by itself.
+> - Verify with `Get-MailboxPermission`, `Get-RecipientPermission` and a test message sent from the shared mailbox.
+> - When a user changes team or leaves, remove the permissions the same day.
+
 ## What to know first
 
 | Fact | Consequence for the ticket |

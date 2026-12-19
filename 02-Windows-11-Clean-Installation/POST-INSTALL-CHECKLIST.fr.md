@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Copier cette liste dans le billet et cocher chaque élément, pour que chaque poste quitte l'atelier dans le même état connu.
+> - Lancer Windows Update jusqu'à ce qu'il ne reste rien, puis les pilotes et le firmware du fabricant ; le Gestionnaire de périphériques ne doit afficher aucun appareil avec un triangle jaune d'avertissement.
+> - Renommer le PC selon la convention de nommage de l'organisation avant la jonction au domaine ou à Entra ID / Intune.
+> - Enregistrer la clé de récupération BitLocker dans AD / Entra ID, jamais seulement sur le PC lui-même, et faire du compte d'usage quotidien un utilisateur standard, pas un administrateur local.
+> - Terminer par un dernier redémarrage sans erreur, puis fermer le billet seulement avec la confirmation de l'utilisateur.
+
 ## Objectif
 
 Une liste de vérification retire le « j'ai oublié » du travail : chaque poste quitte l'atelier dans le même état connu. Copiez cette liste dans le billet et cochez chaque élément.

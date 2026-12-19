@@ -22,6 +22,16 @@ Fait partie de [09 Dépannage Wi-Fi](README.fr.md), étape 7.
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Lancez `netsh wlan show wlanreport` dans une invite de commandes ou un PowerShell en mode administrateur, car le rapport échoue sans droits d'administrateur.
+> - Le rapport ne garde que les trois derniers jours : générez-le dès que l'utilisateur appelle.
+> - Lisez d'abord le graphique de synthèse et cherchez une tendance avant de lire les détails.
+> - Classez chaque raison de déconnexion et copiez le texte exact de la raison et son heure dans le billet, car la formulation est plus utile à l'équipe réseau qu'un résumé.
+> - Après la correction, un nouveau rapport un ou deux jours plus tard ne montre aucune nouvelle erreur du même type.
+> - Supprimez la copie du rapport quand le billet est fermé, car elle contient des noms de réseaux et des adresses matérielles.
+
 ## Objectif
 
 Un problème intermittent est rarement présent quand le technicien regarde. Windows garde un historique des événements Wi-Fi, et `netsh wlan show wlanreport` transforme les **trois derniers jours** de cet historique en une seule page HTML : chaque session de connexion, sa durée et la raison de sa fin. Ce sont les preuves dont l'équipe réseau a besoin.

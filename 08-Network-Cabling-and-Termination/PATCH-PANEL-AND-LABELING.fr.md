@@ -22,6 +22,15 @@ Fait partie de [08 Câblage réseau et terminaison](README.fr.md), étape 5.
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Terminez le port du panneau de brassage et la prise murale avec le même schéma, T568A ou T568B, en suivant l'étiquette de couleurs imprimée sur la pièce elle-même.
+> - Mélanger A à une extrémité et B à l'autre crée des paires croisées.
+> - Ne détorsadez pas chaque paire de plus de 13 mm (0,5 po), car ce sont les torsades qui annulent la diaphonie et un long détorsadage peut à lui seul faire échouer une certification Cat 6.
+> - Mettez le même identifiant imprimé aux deux extrémités, par exemple `1A-B02` au format fs-an, et gardez le plan d'étiquetage écrit avec le port du commutateur de chaque port du panneau.
+> - Vérifiez que chaque port réussit le test du câble entre le port du panneau et sa prise murale, et que le plan d'étiquetage est mis à jour.
+
 ## Objectif
 
 Une installation de câblage structuré a trois parties : le **panneau de brassage** dans la baie, le **lien permanent** dans les murs et la **prise murale** au poste de travail. Des cordons de brassage relient le panneau au commutateur et la prise au PC. Quand le panneau et la prise sont terminés avec le même schéma et étiquetés avec le même identifiant, un technicien passe de « le poste 2-14 n'a pas de réseau » au bon port du commutateur en une minute.

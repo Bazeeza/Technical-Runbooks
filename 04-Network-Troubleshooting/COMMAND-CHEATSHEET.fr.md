@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Garder cette seule page ouverte pendant un diagnostic et l'utiliser avec le runbook de dépannage : chaque ligne donne la commande équivalente sous Windows, Linux et Cisco IOS.
+> - Commencer par la configuration et l'adressage (`ipconfig /all`, `ip a`, `show ip interface brief`), puis tester la connectivité, le DNS, les sessions et les ports.
+> - Pour vérifier qu'un service répond, tester le port TCP depuis une autre machine (`Test-NetConnection <host> -Port 22`, `nc -zv <host> 22`).
+> - Sur un serveur Linux, un port de conteneur que `ss` affiche sur `0.0.0.0` est joignable même quand `ufw` le refuse.
+> - Ne capturer le trafic que sur des réseaux que vous êtes autorisé à analyser : les captures peuvent contenir des mots de passe et des données personnelles.
+
 ## Objectif
 
 Garder une seule page ouverte pendant un diagnostic au lieu de chercher la syntaxe. À utiliser avec le [runbook de dépannage](README.fr.md).

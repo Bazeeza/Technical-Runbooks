@@ -38,6 +38,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - README index, connection diagram, structure and error report form list runbook 22.
 - *Previous · Contents · Next* links at the end of runbooks 01 to 22, and a link back to the runbook (with the sibling guide, when there are two) at the end of each companion guide, in both languages, as the style guide asks for a series. The contributing guide gives the rule for the next runbook.
 - *Key points* box at the top of runbooks 01 to 22, in both languages: four to six sentences taken from each runbook (method, key decision, main warning, verification). The template and the style guide now include it.
+- *Key points* box at the top of the 27 companion guides, in both languages, written with the same rule: only facts and commands already in each guide.
 
 ### Changed
 

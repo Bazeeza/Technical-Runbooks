@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Check in order that the server runs and is authorized, that the scope is active and not full, that its options are right, and that the relay forwards the requests.
+> - In a domain, a Windows DHCP server that is not authorized does not hand out addresses.
+> - Enlarging the range, shortening the lease or correcting a scope option is a decision for the administrators: escalate with `PercentageInUse` and `LeaseDuration`.
+> - No lease at all for the client's MAC address means the request never reached the server: check `ip helper-address` on the SVI, often missing after a network change.
+> - Steps 1 to 4 only read; record the old value in the change ticket before any administrator change.
+> - Verify that after `ipconfig /renew`, an affected PC gets a lease and `Get-DhcpServerv4Lease` shows it on the server.
+
 ## Objective
 
 Step 3 of the [DNS and DHCP runbook](README.md) found that the problem is not one PC: a known good laptop gets no address either, or a whole VLAN is affected. This page checks the four things that can break DHCP for many users at once, from the server to the network, and says which ones the help desk may fix and which ones are decisions for the administrators.

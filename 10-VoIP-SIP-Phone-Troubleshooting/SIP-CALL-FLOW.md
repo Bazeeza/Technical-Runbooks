@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - SIP sets up, changes and ends calls; the voice travels separately in RTP packets, to the addresses and ports announced in the SDP body.
+> - First decide whether SIP failed (a response code says why) or SIP succeeded and RTP failed (the call connects with no audio).
+> - A `401 Unauthorized` is normal once during registration; repeated, the password or user name is wrong.
+> - For a no-audio call, collect the `c=` address and `m=audio` port of both sides: a private address sent to a party outside the site means one-way audio is coming.
+> - The SIP logger prints user names, numbers and addresses: limit it to one host, turn it off with `pjsip set logger off` when done, and mask names and numbers before attaching an extract to a ticket.
+
 ## Objective
 
 **SIP** sets up, changes and ends calls; it does not carry the voice. The voice travels separately in **RTP** packets, to the addresses and ports announced in the **SDP** body of the SIP messages. Most phone tickets come down to one question: did SIP fail (a response code says why), or did SIP succeed and RTP fail (the call connects with no audio)? This page shows what each looks like.

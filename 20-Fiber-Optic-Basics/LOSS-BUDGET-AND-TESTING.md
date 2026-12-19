@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Calculate the loss budget before testing, as the sum of the fiber, connection and splice losses, using the maximum values of the cabling standard.
+> - The loss of the link must also stay lower than the power budget of the transceivers, with some margin left: check both numbers.
+> - The light source and power meter test is the reference test: inspect and clean every connector first, and write down the reference method with the result.
+> - Connectors dominate short links: a dirty connector can add several dB and is enough to take a short link down while the fiber itself is fine.
+> - The readings of `show interfaces TenGigabitEthernet1/1/1 transceiver detail` are a quick estimate to decide where to look, not to certify a link.
+> - Compare the measured loss with the budget, per fiber and per wavelength: lower is a pass, higher is a fail.
+
 ## Objective
 
 "Is this link good?" has a numeric answer. Every fiber, connection and splice loses a little light, and the sum must stay below what the cabling standard allows and what the transceivers can tolerate. This guide shows how to calculate that number before testing, so that a measurement can be read as **pass** or **fail** instead of "looks OK".

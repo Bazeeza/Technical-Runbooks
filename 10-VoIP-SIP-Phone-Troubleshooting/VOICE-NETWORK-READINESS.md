@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Choppy, robotic or delayed voice is rarely the phone's fault: check bandwidth, DSCP marking, the voice VLAN and the PoE budget before blaming a phone.
+> - Jitter and loss come from congestion, which is why QoS and bandwidth planning matter more than raw speed.
+> - Size bandwidth in each direction: a G.711 call needs 87.2 kbps per direction on Ethernet, before any VPN overhead.
+> - Voice media (RTP) is marked EF (46), but marking only helps where the network trusts it and has a priority queue; the public Internet ignores DSCP.
+> - A phone that gets a data address did not learn the voice VLAN: check that CDP or LLDP is enabled on the port.
+> - Use `show power inline` to confirm the phone is powered with budget left on the switch, because a 24-port switch cannot always give full power to every port at once.
+
 ## Objective
 
 Choppy, robotic or delayed voice is rarely the phone's fault. Voice needs a small but **steady** flow of packets: a few lost or late packets are heard immediately, while a file download would not notice. This page lists what to check on the network side, with the numbers to compare against.

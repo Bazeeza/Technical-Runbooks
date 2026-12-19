@@ -22,6 +22,15 @@ Back to [07 Remote Support](README.md).
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Enable Remote Desktop with **NLA**, so the credentials are checked before the remote session is created.
+> - Allow only the right accounts, ideally through a security group in **Remote Desktop Users**, and restrict the firewall rule to the IT subnet or the VPN range.
+> - Never forward port 3389 from the Internet to a workstation: reach RDP through a VPN or a Remote Desktop Gateway.
+> - Test with `Test-NetConnection <host> -Port 3389`, which must succeed from an allowed address and fail from another network, and check that the credential prompt appears before the remote desktop.
+> - End with **Sign out**, because closing the window with the **X** only disconnects and the session keeps running on the host.
+
 ## Objective
 
 Remote Desktop opens a **full Windows session** on another computer, with the technician's own account. Unlike Quick Assist, nobody needs to be in front of the screen, which makes it the tool for servers and after-hours work, and also a favourite target of attackers. The end state: RDP enabled with **NLA**, reachable only from the internal network or a VPN, and limited to named accounts.

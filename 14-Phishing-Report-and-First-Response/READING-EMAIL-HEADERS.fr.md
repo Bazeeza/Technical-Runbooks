@@ -22,6 +22,16 @@ Retour à [14 Signalement d'hameçonnage et première intervention](README.fr.md
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Travailler seulement sur les en-têtes : ne cliquer sur aucun lien, n'ouvrir aucune pièce jointe, ne scanner aucun code QR et ne pas répondre, même « pour tester ».
+> - Copier les en-têtes dans `headers.txt` et lancer `Get-EmailHeaderSummary.ps1`, qui ne se connecte jamais au réseau et liste les signaux d'alerte en langage clair.
+> - Comparer les adresses `From:`, `Reply-To:` et `Return-Path:` : un Reply-To dans un autre domaine que le From est un signe classique de vol d'identifiants ou de fraude à la facture.
+> - Se fier seulement au premier en-tête `Authentication-Results` (le plus haut), et noter les résultats SPF, DKIM, DMARC et compauth.
+> - Des vérifications réussies prouvent seulement que le message vient du domaine de l'adresse From, pas que ce domaine est honnête : lire toujours le domaine lui-même.
+> - Lire les lignes `Received:` de bas en haut, inscrire les constats dans le billet, puis continuer avec la liste de vérification de première intervention.
+
 ## Pourquoi les en-têtes comptent
 
 Le nom et l'adresse affichés dans la liste des messages sont écrits par l'expéditeur : ils peuvent donc dire n'importe quoi. Les en-têtes sont ajoutés par les **serveurs de messagerie** en cours de route, et la ligne `Authentication-Results` est écrite par le système de messagerie destinataire après qu'il a vérifié le domaine de l'expéditeur. Les lire répond à deux questions avec des faits plutôt qu'avec des impressions :

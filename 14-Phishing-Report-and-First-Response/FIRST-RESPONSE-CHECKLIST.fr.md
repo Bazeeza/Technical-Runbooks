@@ -22,6 +22,16 @@ Retour à [14 Signalement d'hameçonnage et première intervention](README.fr.md
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Poser d'abord une seule question, « Qu'avez-vous fait avec le message ? », puis suivre la liste correspondante : A signalé, B a cliqué sur un lien, C a tapé un mot de passe ou approuvé une demande MFA inattendue, E a ouvert une pièce jointe.
+> - Remercier l'utilisateur et ne jamais le blâmer : un utilisateur qui a peur d'être blâmé signale tard, ou pas du tout.
+> - Pour la liste C, escalader, réinitialiser le mot de passe, révoquer les sessions avec `Revoke-MgUserSignInSession`, examiner les méthodes MFA et vérifier le transfert et les règles de boîte de réception, car une réinitialisation seule ne met pas fin aux sessions déjà ouvertes.
+> - Une demande MFA que l'utilisateur a approuvée sans avoir lancé de connexion équivaut à un mot de passe volé et à un second facteur volé : la traiter comme la liste C.
+> - Pour la liste E, déconnecter l'appareil du réseau sans l'éteindre, et escalader immédiatement à l'équipe de sécurité, par téléphone.
+> - Ne pas supprimer les règles, fichiers ou courriels suspects avant que l'équipe de sécurité les ait vus : ce sont les preuves qui montrent ce que l'attaquant a fait.
+
 ## La première question
 
 > **« Qu'avez-vous fait avec le message ? »**

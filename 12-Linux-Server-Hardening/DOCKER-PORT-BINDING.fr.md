@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Un port publié par Docker est accessible depuis le réseau même quand ufw le refuse, parce que la règle NAT de Docker détourne le trafic avant que les règles d'entrée d'ufw soient vérifiées.
+> - Sans adresse, `-p 8080:80` publie sur toutes les adresses de l'hôte, IPv4 et IPv6 : listez ce qui écoute réellement avec `sudo ss -tlnp`.
+> - Publiez sur l'adresse de bouclage, par exemple `-p 127.0.0.1:8080:80`, puis recréez le conteneur avec `docker compose up -d`.
+> - Faites d'un mandataire inverse sur l'hôte, ou d'un tunnel SSH, le seul point d'entrée ; redémarrer le démon Docker pour changer sa valeur par défaut arrête les conteneurs sans politique de redémarrage.
+> - Vérifiez depuis une autre machine, pas depuis le serveur lui-même : le port du conteneur doit être refusé ou expiré, tandis que `curl -I http://127.0.0.1:8080` sur le serveur répond toujours.
+
 ## Objectif
 
 Sur un serveur avec `ufw default deny incoming`, un technicien démarre un conteneur avec `-p 8080:80` et suppose que le pare-feu le protège. Ce n'est pas le cas. Ce guide explique pourquoi, montre comment vérifier ce qui est réellement exposé, et comment publier les ports pour que seul l'hôte puisse les atteindre.

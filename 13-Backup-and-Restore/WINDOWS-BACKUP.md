@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Choose the tool that fits the machine: File History for a user workstation, Windows Server Backup (`wbadmin`) for a file server, robocopy to a NAS only as a second copy.
+> - On a domain, the company backup software, if there is one, comes first.
+> - Always restore a test to another folder: without `-recoveryTarget`, files are restored to their original location.
+> - A mirror copies mistakes too: `/MIR` also deletes in the destination, so run `/L` first and never use robocopy as the only backup.
+> - Robocopy's exit code 0 to 7 means no failure, and 8 or more means at least one file failed.
+> - Prove the restore with `Test-RestoredFiles.ps1`: exit code 0 and `Restore test PASSED` mean every file came back with an identical SHA-256 hash.
+
 ## Objective
 
 Give every Windows machine a backup that matches what it holds, and a restore that has been **tested**. This guide is part of [runbook 13](README.md), which explains the 3-2-1 rule and the restore test record.

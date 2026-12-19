@@ -22,6 +22,15 @@ Part of [08 Network Cabling and Termination](README.md), step 6.
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Test every terminated cable before it is connected to equipment, with the tester set to the site's wiring scheme (T568A or T568B) and both ends connected through known-good patch cords.
+> - A wire map test is verification only: a cable that passes is correctly wired, but only a certification test proves that it meets Cat 6 or Cat 6A performance.
+> - A split pair is the trap: a simple continuity tester shows it as good, and only a tester that measures crosstalk detects it.
+> - The expected result is pins 1 to 8 straight-through, every pair **pass**, and a length never more than 90 m for a permanent link.
+> - Record the result against the cable label, and never leave a failed cable connected "because it links".
+
 ## Objective
 
 A cable that "looks right" can still be wrong: two pairs swapped, one wire on the wrong pin, or a split pair that passes a continuity check and fails under real traffic. Every terminated cable is tested **before** it is connected to equipment, and the result goes in the ticket or the cabling record.

@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Use restic, not rsync alone: rsync is a copy, not a backup with history, while restic keeps encrypted, deduplicated snapshots.
+> - The repository password encrypts everything: without it, the backup cannot be read by anyone, so store a copy in the team password manager now.
+> - The repository must not live on the disk it protects: create it on another machine, for example a backup server reached over SFTP.
+> - Schedule the backup with `restic-backup.timer` and `Persistent=true`, keep a retention policy with `forget --prune`, and check after the first night, because a backup that fails silently is the worst case.
+> - Verify with `restic check`, then restore to a separate folder, never over the live data, and compare with `diff -r`.
+
 ## Objective
 
 Produce, every night, an encrypted copy of the server's important folders that keeps **several past versions**, on another machine, and prove once a month that it restores. This is part of [runbook 13](README.md), which explains the 3-2-1 rule and the restore test record.

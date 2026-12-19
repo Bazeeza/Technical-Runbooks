@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Commencez par `show interfaces status err-disabled` pour obtenir la raison, puis `show port-security interface GigabitEthernet1/0/7` pour les compteurs et la dernière adresse source.
+> - En mode `restrict`, le port reste `connected` : les compteurs de la sécurité des ports sont donc le seul moyen de voir qu'un appareil est refusé.
+> - Identifiez l'appareil en trop avant de rétablir le port : un appareil inconnu est escaladé comme incident de sécurité possible, et le port n'est pas rétabli.
+> - Ne corrigez jamais une violation en retirant `switchport port-security` ou `spanning-tree bpduguard enable` du port : retirez la cause, puis rétablissez le port avec `shutdown` et `no shutdown`.
+> - Vérifiez que `show interfaces status` affiche le port `connected` dans le bon VLAN, et que le billet nomme l'appareil qui a causé la violation et ce qui en a été fait.
+
 ## Objectif
 
 La [configuration de base](README.fr.md) protège chaque port utilisateur avec la **sécurité des ports** (un nombre maximal d'adresses MAC) et **BPDU guard** (aucun commutateur ne peut être branché sur un port utilisateur). Quand l'une d'elles réagit, l'utilisateur voit seulement que « le réseau est en panne ». Cette page explique ce que le commutateur a fait, comment le prouver et comment rétablir le port sans simplement désactiver la protection.

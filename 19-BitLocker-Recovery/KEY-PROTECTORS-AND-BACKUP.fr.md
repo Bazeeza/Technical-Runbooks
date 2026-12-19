@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - La procédure de récupération ne fonctionne que si la clé a été sauvegardée avant le problème : vérifier que chaque ID `RecoveryPassword` du disque se trouve dans l'emplacement des clés de l'organisation.
+> - `manage-bde -protectors -get` affiche à l'écran le mot de passe complet de 48 chiffres : ne jamais coller sa sortie dans un billet, copier seulement l'ID.
+> - Avant un changement manuel du firmware, exécuter `Suspend-BitLocker -MountPoint C: -RebootCount 1` avec le plus petit nombre dont les travaux ont besoin, pour que les vérifications du TPM soient sautées pour les prochains redémarrages.
+> - Après les travaux, `manage-bde -status C:` doit afficher `Protection On` ; sinon, exécuter `Resume-BitLocker -MountPoint C:`.
+> - Remplacer un mot de passe de récupération lu au téléphone, sauf si une stratégie le renouvelle déjà après son utilisation.
+> - Ajouter et sauvegarder le nouveau mot de passe avant de retirer l'ancien, car un mot de passe de récupération retiré ne peut pas être annulé.
+
 ## Objectif
 
 La [procédure de récupération](README.fr.md) ne fonctionne que si la clé a été sauvegardée **avant** le problème, et la meilleure récupération est celle qui n'arrive jamais. Ce guide couvre le travail fait pendant que le PC démarre encore : vérifier la sauvegarde, suspendre la protection avant des changements planifiés et remplacer une clé qui n'est plus secrète. Toutes les commandes exigent un PowerShell **élevé** (**Run as administrator**, Exécuter en tant qu'administrateur).
