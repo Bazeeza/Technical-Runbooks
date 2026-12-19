@@ -22,6 +22,15 @@ Part of [08 Network Cabling and Termination](README.md), step 5.
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Terminate the patch panel port and the wall jack with the same scheme, T568A or T568B, following the colour label printed on the part itself.
+> - Mixing A at one end and B at the other creates crossed pairs.
+> - Untwist each pair no more than 13 mm (0.5 in.), because the twists are what cancel crosstalk and a long untwist can fail a Cat 6 certification on its own.
+> - Put the same printed identifier at both ends, for example `1A-B02` in the fs-an format, and keep the labeling plan written down with the switch port of each panel port.
+> - Verify that each port passes the cable test between the panel port and its wall jack, and that the labeling plan is updated.
+
 ## Objective
 
 A structured cabling installation has three parts: the **patch panel** in the rack, the **permanent link** inside the walls, and the **wall jack** at the desk. Patch cords connect the panel to the switch and the jack to the PC. When the panel and the jack are terminated with the same scheme and labeled with the same identifier, a technician can go from "desk 2-14 has no network" to the right switch port in a minute.
