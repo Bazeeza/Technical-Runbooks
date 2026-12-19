@@ -22,6 +22,16 @@ Back to [14 Phishing Report and First Response](README.md).
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Ask one question first, "What did you do with the message?", then follow the matching list: A reported, B clicked a link, C typed a password or approved an unexpected MFA prompt, E opened an attachment.
+> - Thank the user and never blame them: a user who is afraid of being blamed reports late, or not at all.
+> - For List C, escalate, reset the password, revoke sessions with `Revoke-MgUserSignInSession`, review the MFA methods and check forwarding and inbox rules, because a reset alone does not end sessions that are already open.
+> - An MFA prompt the user approved without starting a sign-in is the same as a stolen password and a stolen second factor: treat it as List C.
+> - For List E, disconnect the device from the network but do not shut it down, and escalate to the security team immediately, by phone.
+> - Do not delete suspicious rules, files or e-mails before the security team has seen them: they are the evidence that shows what the attacker did.
+
 ## The first question
 
 > **"What did you do with the message?"**
