@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - SIP établit, modifie et termine les appels ; la voix circule séparément dans des paquets RTP, vers les adresses et les ports annoncés dans le corps SDP.
+> - Déterminez d'abord si SIP a échoué (un code de réponse dit pourquoi) ou si SIP a réussi et RTP a échoué (l'appel s'établit sans audio).
+> - Un `401 Unauthorized` est normal une fois pendant l'enregistrement ; répété, le mot de passe ou le nom d'utilisateur est erroné.
+> - Pour un appel sans audio, relevez l'adresse `c=` et le port `m=audio` des deux côtés : une adresse privée envoyée à un interlocuteur à l'extérieur du site annonce un audio à sens unique.
+> - L'enregistreur SIP affiche des noms d'utilisateur, des numéros et des adresses : limitez-le à un seul hôte, désactivez-le avec `pjsip set logger off` une fois terminé, et masquez les noms et les numéros avant de joindre un extrait à un billet.
+
 ## Objectif
 
 **SIP** établit, modifie et termine les appels ; il ne transporte pas la voix. La voix circule séparément dans des paquets **RTP**, vers les adresses et les ports annoncés dans le corps **SDP** des messages SIP. La plupart des billets de téléphonie se ramènent à une seule question : est-ce que SIP a échoué (un code de réponse dit pourquoi), ou est-ce que SIP a réussi et RTP a échoué (l'appel s'établit sans audio) ? Cette page montre à quoi ressemble chaque cas.
