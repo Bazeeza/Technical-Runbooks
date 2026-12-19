@@ -20,6 +20,15 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Utilisez restic, pas rsync seul : rsync est une copie, pas une sauvegarde avec historique, alors que restic garde des instantanés chiffrés et dédupliqués.
+> - Le mot de passe du dépôt chiffre tout : sans lui, personne ne peut lire la sauvegarde, alors conservez-en une copie dans le gestionnaire de mots de passe de l'équipe maintenant.
+> - Le dépôt ne doit pas se trouver sur le disque qu'il protège : créez-le sur une autre machine, par exemple un serveur de sauvegarde joint par SFTP.
+> - Planifiez la sauvegarde avec `restic-backup.timer` et `Persistent=true`, appliquez une politique de rétention avec `forget --prune`, et vérifiez après la première nuit, car une sauvegarde qui échoue en silence est le pire des cas.
+> - Vérifiez avec `restic check`, puis restaurez dans un dossier séparé, jamais par-dessus les données en service, et comparez avec `diff -r`.
+
 ## Objectif
 
 Produire chaque nuit, sur une autre machine, une copie chiffrée des dossiers importants du serveur qui garde **plusieurs versions passées**, et prouver une fois par mois qu'elle se restaure. Ce guide fait partie du [runbook 13](README.fr.md), qui explique la règle 3-2-1 et le registre des tests de restauration.
