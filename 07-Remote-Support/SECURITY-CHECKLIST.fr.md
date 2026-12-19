@@ -22,6 +22,15 @@ Retour à [07 Soutien à distance](README.fr.md).
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Suivre la même courte liste à chaque fois : une session à distance doit être demandée, vérifiée, consentie, minimale et consignée.
+> - Avant la session, un billet existe et l'identité de l'utilisateur est confirmée par un canal connu, avec un outil approuvé par l'organisation.
+> - Les TI ne démarrent jamais une session à distance que l'utilisateur n'a pas demandée, et le technicien ne demande jamais un mot de passe.
+> - Commencer en affichage seulement, rester sur la tâche du billet, puis fermer la session depuis l'outil et vérifier avec l'utilisateur qu'elle est fermée de son côté.
+> - Si une session semble suspecte, déconnecter le réseau, ne rien supprimer et escalader à l'équipe de sécurité.
+
 ## Pourquoi une liste de contrôle
 
 Les arnaques au faux soutien technique fonctionnent parce qu'un vrai outil à distance, utilisé par un faux technicien, ressemble exactement à une vraie session de soutien. La seule différence est le **processus** : qui a établi le contact, comment les identités ont été vérifiées, et ce qu'on a dit à l'utilisateur. Suivre la même courte liste à chaque fois protège l'utilisateur, l'organisation et le technicien (qui peut prouver ce qui a été fait).

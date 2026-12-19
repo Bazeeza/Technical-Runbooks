@@ -22,6 +22,15 @@ Back to [07 Remote Support](README.md).
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Follow the same short list every time: a remote session must be requested, verified, consented, minimal and recorded.
+> - Before the session, a ticket exists and the user's identity is confirmed through a known channel, with a tool approved by the organization.
+> - IT never starts a remote session the user did not ask for, and the technician never asks for a password.
+> - Start with view only, stay on the task of the ticket, then end the session from the tool and check with the user that it is closed on their side.
+> - If a session looks suspicious, disconnect the network, delete nothing and escalate to the security team.
+
 ## Why a checklist
 
 Tech support scams work because a real remote tool, used by a fake technician, looks exactly like a real support session. The only difference is the **process**: who started the contact, how identities were checked, and what the user was told. Following the same short list every time protects the user, the organization and the technician (who can prove what was done).
