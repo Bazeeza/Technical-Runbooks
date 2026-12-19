@@ -22,6 +22,16 @@ Retour à [15 Notions de base de Microsoft 365 et d'Outlook](README.fr.md).
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Accorder seulement la permission demandée dans le billet, et noter qui l'a approuvée : l'accès à une boîte aux lettres est un accès à ses données.
+> - Full Access permet à l'utilisateur de lire la boîte aux lettres mais pas d'envoyer du courrier depuis celle-ci ; une équipe de soutien a généralement besoin de Full Access + Send As.
+> - Garder la boîte aux lettres partagée sans licence jusqu'à 50 Go et bloquer la connexion de son compte : chacun utilise son propre compte et ses permissions.
+> - Les changements prennent effet après jusqu'à 60 minutes : l'erreur « You do not have the permission to send... » juste après un changement disparaît donc généralement d'elle-même.
+> - Vérifier avec `Get-MailboxPermission`, `Get-RecipientPermission` et un message de test envoyé depuis la boîte aux lettres partagée.
+> - Quand un utilisateur change d'équipe ou quitte l'organisation, retirer les permissions le jour même.
+
 ## Ce qu'il faut savoir d'abord
 
 | Fait | Conséquence pour le billet |
