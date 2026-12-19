@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Ask for a specific record type with `Resolve-DnsName -Type <type>` and read the value and its TTL.
+> - `DNS name does not exist` is a clear answer from the server: the record is missing, the problem is not the network.
+> - After a server move, some PCs keep the old answer for up to one TTL, and `Clear-DnsClientCache` empties the PC's own cache only.
+> - A domain PC finds its domain controller through SRV records that exist only on the internal DNS servers: check `ipconfig /all` before touching the account.
+> - For a domain problem, the `_ldap._tcp.dc._msdcs` SRV records should list the domain controllers and `nltest /dsgetdc` should succeed.
+> - The ticket names the record (name and type), the value found and the value expected.
+
 ## Objective
 
 "DNS does not work" is too vague to act on. A name can have several records of different types, each answer has a lifetime, and Active Directory depends on special records that users never see. This page gives the vocabulary and the commands to say exactly which record is missing or wrong, which is what the DNS administrators need in the ticket.

@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Demander un type d'enregistrement précis avec `Resolve-DnsName -Type <type>` et lire la valeur et sa durée de vie (TTL).
+> - `DNS name does not exist` est une réponse claire du serveur : l'enregistrement manque, le problème ne vient pas du réseau.
+> - Après le déménagement d'un serveur, certains PC gardent l'ancienne réponse pendant au plus une durée de vie, et `Clear-DnsClientCache` ne vide que le cache du PC lui-même.
+> - Un PC du domaine trouve son contrôleur de domaine grâce à des enregistrements SRV qui n'existent que sur les serveurs DNS internes : vérifier `ipconfig /all` avant de toucher au compte.
+> - Pour un problème de domaine, les enregistrements SRV `_ldap._tcp.dc._msdcs` doivent lister les contrôleurs de domaine et `nltest /dsgetdc` doit réussir.
+> - Le billet nomme l'enregistrement (nom et type), la valeur trouvée et la valeur attendue.
+
 ## Objectif
 
 « Le DNS ne fonctionne pas » est trop vague pour agir. Un nom peut avoir plusieurs enregistrements de types différents, chaque réponse a une durée de vie, et Active Directory dépend d'enregistrements particuliers que les utilisateurs ne voient jamais. Cette page donne le vocabulaire et les commandes pour dire exactement quel enregistrement manque ou est erroné, ce dont les administrateurs DNS ont besoin dans le billet.
