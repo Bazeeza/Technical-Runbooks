@@ -22,6 +22,16 @@ Back to [15 Microsoft 365 and Outlook Basics](README.md).
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - This guide applies to classic Outlook: profiles and the `.ost` file do not exist in the new Outlook for Windows.
+> - Before changing anything on the PC, open Outlook on the web with the same account: the same problem there means the account or the mailbox, not the client.
+> - Start with `outlook.exe /safe`; if Outlook works in safe mode, disable the add-ins one by one.
+> - Create a new profile instead of repairing the old one, and remove the old profile only after the user confirms that nothing is missing, because a PST file exists only on this PC.
+> - Rebuild a damaged `.ost` by renaming it, not deleting it: it is only a copy of the mailbox that Outlook downloads again.
+> - After the restart, the status bar should show **Connected to: Microsoft Exchange** and **All folders are up to date**.
+
 ## Classic or new Outlook?
 
 Windows 11 can have two different Outlook applications. Ask the user which one they open, or run [`Get-OutlookClientInfo.ps1`](Get-OutlookClientInfo.ps1).

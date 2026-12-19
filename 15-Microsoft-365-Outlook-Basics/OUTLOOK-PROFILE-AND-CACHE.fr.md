@@ -22,6 +22,16 @@ Retour à [15 Notions de base de Microsoft 365 et d'Outlook](README.fr.md).
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Ce guide s'applique à Outlook classique : les profils et le fichier `.ost` n'existent pas dans le nouvel Outlook pour Windows.
+> - Avant de modifier quoi que ce soit sur le PC, ouvrir Outlook sur le web avec le même compte : le même problème sur le web signifie le compte ou la boîte aux lettres, pas le client.
+> - Commencer par `outlook.exe /safe` ; si Outlook fonctionne en mode sans échec, désactiver les compléments un par un.
+> - Créer un nouveau profil plutôt que réparer l'ancien, et ne retirer l'ancien profil qu'après que l'utilisateur a confirmé que rien ne manque, car un fichier PST n'existe que sur ce PC.
+> - Reconstruire un `.ost` endommagé en le renommant, sans le supprimer : ce n'est qu'une copie de la boîte aux lettres qu'Outlook télécharge de nouveau.
+> - Après le redémarrage, la barre d'état doit afficher **Connected to: Microsoft Exchange** et **All folders are up to date**.
+
 ## Outlook classique ou nouvel Outlook ?
 
 Windows 11 peut avoir deux applications Outlook différentes. Demandez à l'utilisateur laquelle il ouvre, ou lancez [`Get-OutlookClientInfo.ps1`](Get-OutlookClientInfo.ps1).
