@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Key points**
+>
+> - Read the mode of each end with `show interfaces GigabitEthernet1/0/25 switchport` on both switches of the link, because half of the answer is on the far end.
+> - `dynamic auto` on both ends never forms a trunk, and `trunk` facing `access` gives a link where only the traffic of one VLAN gets through.
+> - The native VLAN must be the same on both ends: the fix for a mismatch is to align both ends on the site standard, never to move the trunk back to a user VLAN.
+> - The baseline does not rely on negotiation: both ends are set statically with `switchport mode trunk` and `switchport nonegotiate`, the same native VLAN and the same allowed list.
+> - On a trunk in service, a list without `add` replaces the existing one and can cut off VLANs still in use: use `switchport trunk allowed vlan add <vlan>`.
+> - Verify with `show interfaces trunk` on both switches: the port is `trunking`, with the same native VLAN and the same allowed VLANs.
+
 ## Objective
 
 Step 3 of the [VLAN and trunk runbook](README.md) found an uplink that is not listed by `show interfaces trunk`, or step 4 found a native VLAN mismatch. Both come from the way the two ends of the link are configured. This page explains what each end decides, why some combinations never form a trunk, and why the [baseline](../11-Cisco-Switch-Baseline/README.md) sets trunks statically with negotiation turned off.
