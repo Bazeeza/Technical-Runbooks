@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Calculer le bilan de perte avant le test, comme la somme des pertes de la fibre, des raccordements et des épissures, en utilisant les valeurs maximales de la norme de câblage.
+> - La perte du lien doit aussi rester inférieure au bilan de puissance des modules optiques, avec une certaine marge : vérifier les deux chiffres.
+> - Le test avec une source lumineuse et un photomètre est le test de référence : inspecter et nettoyer d'abord chaque connecteur, et noter la méthode de référence avec le résultat.
+> - Les connecteurs dominent dans les liens courts : un connecteur sale peut ajouter plusieurs dB et suffit à faire tomber un lien court alors que la fibre elle-même est correcte.
+> - Les mesures de `show interfaces TenGigabitEthernet1/1/1 transceiver detail` sont une estimation rapide pour décider où chercher, pas pour certifier un lien.
+> - Comparer la perte mesurée avec le bilan, par fibre et par longueur d'onde : une valeur inférieure est une réussite, une valeur supérieure est un échec.
+
 ## Objectif
 
 « Ce lien est-il bon ? » a une réponse chiffrée. Chaque fibre, chaque raccordement et chaque épissure perd un peu de lumière, et la somme doit rester sous ce que permet la norme de câblage et sous ce que les modules optiques peuvent tolérer. Ce guide montre comment calculer ce chiffre avant le test, pour qu'une mesure se lise comme une **réussite** ou un **échec** plutôt que « ça a l'air correct ».
