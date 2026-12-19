@@ -20,6 +20,16 @@
 
 ---
 
+> [!NOTE]
+> **Points clés**
+>
+> - Vérifier dans l'ordre que le serveur fonctionne et est autorisé, que l'étendue est active et pas pleine, que ses options sont correctes et que le relais transmet les requêtes.
+> - Dans un domaine, un serveur DHCP Windows qui n'est pas autorisé ne distribue aucune adresse.
+> - Agrandir la plage, raccourcir le bail ou corriger une option de l'étendue relève d'une décision des administrateurs : faire une escalade avec `PercentageInUse` et `LeaseDuration`.
+> - Aucun bail pour l'adresse MAC du client signifie que la requête n'a jamais atteint le serveur : vérifier `ip helper-address` sur la SVI, souvent manquant après un changement réseau.
+> - Les étapes 1 à 4 ne font que lire ; noter l'ancienne valeur dans le billet de changement avant toute modification d'administrateur.
+> - Vérifier qu'après `ipconfig /renew`, un PC touché reçoit un bail et que `Get-DhcpServerv4Lease` l'affiche sur le serveur.
+
 ## Objectif
 
 L'étape 3 du [runbook DNS et DHCP](README.fr.md) a établi que le problème ne concerne pas un seul PC : un portable reconnu fonctionnel ne reçoit pas d'adresse non plus, ou tout un VLAN est touché. Cette page vérifie les quatre éléments qui peuvent couper le DHCP pour de nombreux utilisateurs à la fois, du serveur jusqu'au réseau, et indique lesquels le soutien technique peut corriger et lesquels relèvent d'une décision des administrateurs.
