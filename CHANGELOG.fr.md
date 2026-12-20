@@ -10,6 +10,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 
 ### Ajouté
 
+- Workflow de données personnelles (`personal-data.yml`) : échoue sur une adresse courriel autre que le contact public et les domaines d'exemple, sur une adresse de VPN maillé, ou sur un motif privé du secret facultatif `PRIVATE_PATTERNS`, dans n'importe quel fichier suivi ; n'affiche que le fichier et la ligne.
 - 04 Network Troubleshooting : section *Automated check* qui exécute les étapes 1 à 6 avec `Test-NetworkHealth` du module Helpdesk Toolkit.
 - 03 Software Deployment : section *Automated check* qui liste les logiciels installés depuis les clés de registre 64 bits, 32 bits et par utilisateur avec `Get-InstalledSoftware` du module Helpdesk Toolkit.
 - 01 PC Boot Process, dépannage : section *Automated check* qui vérifie l'état du disque et l'espace libre avec `Get-DiskHealth` du module Helpdesk Toolkit, et une ligne correspondante dans la liste de vérification.
