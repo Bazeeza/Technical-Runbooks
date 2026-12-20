@@ -279,6 +279,7 @@ Every push and pull request is checked automatically by GitHub Actions, and exte
 | **Windows PowerShell 5.1** | Scripts that would not parse in the default shell of Windows 11 |
 | **Test-ReadmePair** | Documents without their French twin (`-RequireTwin`, since every document outside `archive/` is translated), documents without their language buttons, and relative links to a missing file ([script](scripts/Test-ReadmePair.ps1), [style guide](docs/STYLE.md)) |
 | **Pester** | Regressions in the repository scripts, tested on PowerShell 7 and Windows PowerShell 5.1 ([tests](scripts/tests/Test-ReadmePair.Tests.ps1)) |
+| **Personal data** | E-mail addresses outside the public contact and the example domains (`example.*`, `contoso`), mesh VPN addresses (`100.64/10`), and optional private patterns kept in a repository secret; only the file and line are printed ([workflow](.github/workflows/personal-data.yml)) |
 
 ## Contributing
 

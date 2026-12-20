@@ -55,6 +55,7 @@ Chaque pull request lance les mêmes vérifications que la branche `main` :
 | [Markdown](.github/workflows/markdown.yml) | Les règles markdownlint listées dans [`.markdownlint-cli2.jsonc`](.markdownlint-cli2.jsonc), chaque lien relatif entre fichiers, et les paires de langues du [guide de style](docs/STYLE.fr.md) avec [`Test-ReadmePair.ps1`](scripts/Test-ReadmePair.ps1) |
 | [PowerShell](.github/workflows/powershell.yml) | PSScriptAnalyzer (erreurs et avertissements), l'analyse de chaque script par Windows PowerShell 5.1, et les tests Pester de [`scripts/tests/`](scripts/tests/) sous PowerShell 7 et Windows PowerShell 5.1 |
 | [External links](.github/workflows/external-links.yml) | Chaque lundi, et à la demande : chaque lien externe répond encore. Pas lancé sur les pull requests, pour qu'un site de fabricant lent ne bloque jamais une correction |
+| [Personal data](.github/workflows/personal-data.yml) | Aucune adresse courriel autre que le contact public et les domaines d'exemple, aucune adresse de VPN maillé, et aucun des motifs privés facultatifs du secret `PRIVATE_PATTERNS`, dans aucun fichier suivi. Utiliser des adresses `contoso.com` ou `example.com` dans les exemples |
 
 Pour lancer les vérifications Markdown en local (Node.js nécessaire) :
 

@@ -55,6 +55,7 @@ Every pull request runs the same checks as the `main` branch:
 | [Markdown](.github/workflows/markdown.yml) | markdownlint rules listed in [`.markdownlint-cli2.jsonc`](.markdownlint-cli2.jsonc), every relative link between files, and the language pairs of [`docs/STYLE.md`](docs/STYLE.md) with [`Test-ReadmePair.ps1`](scripts/Test-ReadmePair.ps1) |
 | [PowerShell](.github/workflows/powershell.yml) | PSScriptAnalyzer (errors and warnings), parsing of every script by Windows PowerShell 5.1, and the Pester tests in [`scripts/tests/`](scripts/tests/) on PowerShell 7 and Windows PowerShell 5.1 |
 | [External links](.github/workflows/external-links.yml) | Every Monday, and on demand: each external link still answers. Not run on pull requests, so a slow vendor site never blocks a fix |
+| [Personal data](.github/workflows/personal-data.yml) | No e-mail address outside the public contact and the example domains, no mesh VPN address, and none of the optional private patterns of the `PRIVATE_PATTERNS` secret, in any tracked file. Use `contoso.com` or `example.com` addresses in examples |
 
 To run the Markdown checks locally (Node.js required):
 
