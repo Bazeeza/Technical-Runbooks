@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- 16 DNS and DHCP Troubleshooting: `Get-DnsDhcpStatus.ps1`, a read-only report of the lease, the DNS settings, the `hosts` file and the name tests, with 21 Pester tests that never touch the real computer or the network; a table of the DHCP client event IDs; the error codes that tell a missing name from a silent server.
+- 18 Windows Event Viewer, common event IDs: failed Wi-Fi connections (8002), DHCP client events, and how to look up any other ID with `Get-WinEvent -ListProvider`.
 - Personal data workflow (`personal-data.yml`): fails on an e-mail address outside the public contact and the example domains, on a mesh VPN address, or on a private pattern from the optional `PRIVATE_PATTERNS` secret, in any tracked file; prints only the file and line.
 - 04 Network Troubleshooting: section *Automated check* that runs steps 1 to 6 with `Test-NetworkHealth` from the Helpdesk Toolkit module.
 - 03 Software Deployment: section *Automated check* that lists installed software from the 64-bit, 32-bit and per-user registry keys with `Get-InstalledSoftware` from the Helpdesk Toolkit module.
@@ -48,6 +50,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Runbooks 02, 03, 05 and 18 gain a diagram in both languages: installation steps, choice of installation method, account lifecycle, and the narrowing of an event log search.
 - Seventeen companion guides gain a diagram in both languages, so every guide of runbooks 01 to 22 except the command cheat sheet now has one: post-installation checklist, Remote Desktop with NLA, cable testing, RJ45 termination, wireless report, port security, restic, Windows backups, e-mail headers, Outlook profiles, DHCP scope and relay, native VLAN mismatch, common event IDs, BitLocker key protectors, loss budget, DHCP option 150 and onboarding role groups.
 - README: levels and area colours are plain text (the colour table gives the hex code used by the diagram) instead of emoji, which screen readers announce one by one and which render differently on each platform.
+
+### Fixed
+
+- 16 DNS and DHCP Troubleshooting and the runbook 04 cheat sheet said that `Resolve-DnsName -DnsOnly -NoHostsFile` skips the resolver cache. The Microsoft reference does not say so: the runbook now reads the cache with `-CacheOnly` and clears it before the test.
 
 ## [1.0.0] - 2026-11-02
 
