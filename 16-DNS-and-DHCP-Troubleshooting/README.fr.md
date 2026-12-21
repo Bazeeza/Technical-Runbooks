@@ -26,7 +26,7 @@
 > - Vérifier le DHCP en premier, car les adresses des serveurs DNS arrivent généralement dans le bail DHCP.
 > - Lire le bail avec `ipconfig /all` : une adresse `169.254.x.x` signifie qu'aucun serveur DHCP n'a répondu.
 > - Localiser la panne en demandant si un autre appareil branché sur la même prise murale ou dans le même VLAN reçoit une adresse, et faire une escalade tout de suite si tout un VLAN est touché.
-> - Utiliser `Resolve-DnsName` avec `-DnsOnly -NoHostsFile` pour prouver si la réponse vient du DNS ou du fichier `hosts` et du cache.
+> - Vider le cache du résolveur, puis utiliser `Resolve-DnsName` avec `-DnsOnly -NoHostsFile` pour prouver si la réponse vient du DNS ou du fichier `hosts` et du cache.
 > - Copier dans le billet les lignes inattendues du fichier `hosts` au lieu de les supprimer, et laisser les enregistrements périmés du serveur aux administrateurs DNS.
 > - Faire une escalade avec les faits dont l'équipe systèmes ou réseau a besoin : adresse, serveur DHCP, serveurs DNS et nom testé.
 
@@ -150,7 +150,15 @@ Resolve-DnsName www.microsoft.com -Server 1.1.1.1 -DnsOnly
 | Échoue | Échoue | Échoue | Aucun trafic DNS ne sort du PC : pare-feu, RPV (VPN) ou proxy qui filtre le port 53 en UDP et en TCP |
 | Fonctionne, mauvaise adresse | Fonctionne, mauvaise adresse | — | Enregistrement périmé sur le serveur : voir l'étape 7 |
 
-`Resolve-DnsName` utilise normalement le fichier `hosts` et le cache du résolveur, comme n'importe quelle application. `-DnsOnly -NoHostsFile` force une vraie requête au serveur DNS, ce qu'il faut pour prouver d'où vient la réponse.
+`Resolve-DnsName` utilise normalement le fichier `hosts` et le cache du résolveur, comme n'importe quelle application. `-DnsOnly` n'utilise que le protocole DNS et `-NoHostsFile` ignore le fichier `hosts`, mais la référence de Microsoft ne dit pas que l'une ou l'autre option ignore le cache du résolveur. Pour prouver que la réponse vient du serveur, lire ce que contient le cache, le vider, puis refaire la requête :
+
+```powershell
+Resolve-DnsName intranet.corp.example.com -CacheOnly
+Clear-DnsClientCache
+Resolve-DnsName intranet.corp.example.com -DnsOnly -NoHostsFile
+```
+
+Une erreur à la première commande signifie seulement que le nom n'est pas dans le cache. Si la première et la dernière commande renvoient des adresses différentes, le cache gardait une ancienne réponse : noter les deux dans le billet.
 
 > [!NOTE]
 > Les noms internes n'existent que sur les serveurs DNS internes. `Resolve-DnsName intranet.corp.example.com -Server 1.1.1.1` **doit** échouer : ce n'est pas un test du service interne. Utiliser un nom public pour la comparaison avec un résolveur public.

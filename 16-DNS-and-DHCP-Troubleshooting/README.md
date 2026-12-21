@@ -26,7 +26,7 @@
 > - Check DHCP first, because the DNS server addresses usually arrive inside the DHCP lease.
 > - Read the lease with `ipconfig /all`: a `169.254.x.x` address means no DHCP server answered.
 > - Locate the fault by asking whether another device on the same wall jack or the same VLAN gets an address, and escalate at once if a whole VLAN is affected.
-> - Use `Resolve-DnsName` with `-DnsOnly -NoHostsFile` to prove whether the answer comes from DNS or from the `hosts` file and the cache.
+> - Clear the resolver cache, then use `Resolve-DnsName` with `-DnsOnly -NoHostsFile` to prove whether the answer comes from DNS or from the `hosts` file and the cache.
 > - Copy unexpected `hosts` file lines into the ticket instead of deleting them, and leave stale server records to the DNS administrators.
 > - Escalate with the facts the system or network team needs: address, DHCP server, DNS servers and the name tested.
 
@@ -150,7 +150,15 @@ Resolve-DnsName www.microsoft.com -Server 1.1.1.1 -DnsOnly
 | Fails | Fails | Fails | No DNS traffic leaves the PC: firewall, VPN or proxy filtering UDP and TCP port 53 |
 | Works, wrong address | Works, wrong address | — | Stale record on the server: see step 7 |
 
-`Resolve-DnsName` normally uses the `hosts` file and the resolver cache like any application. `-DnsOnly -NoHostsFile` forces a real query to the DNS server, which is what you need to prove where the answer comes from.
+`Resolve-DnsName` normally uses the `hosts` file and the resolver cache like any application. `-DnsOnly` uses only the DNS protocol and `-NoHostsFile` skips the `hosts` file, but the Microsoft reference does not say that either one skips the resolver cache. To prove that the answer comes from the server, read what the cache holds, clear it, then query again:
+
+```powershell
+Resolve-DnsName intranet.corp.example.com -CacheOnly
+Clear-DnsClientCache
+Resolve-DnsName intranet.corp.example.com -DnsOnly -NoHostsFile
+```
+
+An error on the first command only means that the name is not in the cache. If the first and the last command return different addresses, the cache held an old answer: write both in the ticket.
 
 > [!NOTE]
 > Internal names exist only on the internal DNS servers. `Resolve-DnsName intranet.corp.example.com -Server 1.1.1.1` **must** fail: it is not a test of the internal service. Use a public name for the comparison with a public resolver.
