@@ -118,6 +118,16 @@ Get-WinEvent -LogName 'Microsoft-Windows-Dhcp-Client/Admin' -MaxEvents 20 |
     Format-Table TimeCreated, Id, Message -Wrap
 ```
 
+| ID | Niveau | Ce que dit le client | Interprétation |
+|---|---|---|---|
+| 1001 | Error | Le serveur DHCP n'a attribué aucune adresse | Même cas que `169.254.x.x` : passer à l'étape 3 |
+| 1002 | Error | Le serveur DHCP a refusé le bail (DHCPNACK) | Le PC a demandé une adresse que le serveur refuse : souvent un PC déplacé dans un autre sous-réseau. Comparer le serveur DHCP avec celui qui est attendu |
+| 1003 | Warning | L'adresse n'a pas pu être renouvelée | Le serveur ou le relais ne répond pas ; le PC garde son adresse jusqu'à l'expiration du bail |
+| 1005 | Warning | L'adresse est déjà utilisée sur le réseau | Conflit avec un autre appareil : voir `(Duplicate)` dans le tableau de dépannage |
+| 1007 | Information | Le PC a configuré lui-même son adresse | La date où le PC s'est donné une adresse, utile à comparer avec un changement réseau |
+
+Un événement 1003 avant l'appel de l'utilisateur montre que le DHCP échouait déjà pendant que l'ancien bail fonctionnait encore.
+
 ## Étape 3 — Localiser la panne : client, chemin ou serveur
 
 Une seule question sépare les trois cas : **un autre appareil branché sur la même prise murale ou dans le même VLAN reçoit-il une adresse ?**

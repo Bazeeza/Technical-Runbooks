@@ -118,6 +118,16 @@ Get-WinEvent -LogName 'Microsoft-Windows-Dhcp-Client/Admin' -MaxEvents 20 |
     Format-Table TimeCreated, Id, Message -Wrap
 ```
 
+| ID | Level | What the client says | Reading |
+|---|---|---|---|
+| 1001 | Error | No address was assigned by the DHCP server | Same case as `169.254.x.x`: go to step 3 |
+| 1002 | Error | The DHCP server denied the lease (DHCPNACK) | The PC asked for an address the server refuses: often a PC moved to another subnet. Compare the DHCP server with the expected one |
+| 1003 | Warning | The address could not be renewed | The server or the relay does not answer; the PC keeps its address until the lease expires |
+| 1005 | Warning | The address is already in use on the network | Conflict with another device: see `(Duplicate)` in the troubleshooting table |
+| 1007 | Information | The PC configured its own address | The date the PC gave itself an address, useful to compare with a network change |
+
+A 1003 event before the user's call shows that DHCP was already failing while the old lease still worked.
+
 ## Step 3 — Locate the fault: client, path or server
 
 One question separates the three cases: **does another device on the same wall jack or the same VLAN get an address?**
