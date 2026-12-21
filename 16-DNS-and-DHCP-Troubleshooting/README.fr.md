@@ -34,6 +34,12 @@
 
 Les étapes 2 et 5 du runbook [04 Dépannage réseau](../04-Network-Troubleshooting/README.fr.md) indiquent **que** le DHCP ou le DNS échoue. Ce runbook va un niveau plus loin et indique **où** : sur le poste de travail, sur le chemin vers le serveur ou sur le serveur lui-même. À la fin, le poste de travail a un bail valide et résout les noms internes comme les noms publics, ou le billet contient les faits exacts dont l'équipe systèmes ou réseau a besoin.
 
+Fichiers associés :
+
+- [`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1) : rapport en lecture seule du bail, des paramètres DNS, du fichier `hosts` et des tests de noms, pour le billet.
+- [Étendues DHCP, baux et relais](DHCP-SCOPE-AND-RELAY.fr.md) : vérifications côté serveur quand tout un VLAN est sans adresse.
+- [Enregistrements DNS et localisateur de contrôleur de domaine](DNS-RECORDS-AND-DC-LOCATOR.fr.md) : types d'enregistrements, TTL et enregistrements SRV d'un domaine.
+
 ## Prérequis
 
 - [ ] Un accès au poste de travail (sur place ou par [soutien à distance](../07-Remote-Support/README.fr.md)), PowerShell, des droits d'administrateur pour les commandes de réparation
@@ -205,6 +211,29 @@ Get-DnsServerResourceRecord -ZoneName 'corp.example.com' -Name 'pc-042' -RRType 
 ```
 
 **Résultat attendu :** un seul enregistrement A, avec l'adresse affichée par `ipconfig /all` sur le PC. Deux enregistrements, ou un seul avec une ancienne adresse, signalent un problème de réglages de vieillissement et de nettoyage (aging and scavenging) de la zone : c'est une décision des administrateurs DNS, pas un enregistrement à supprimer depuis le soutien technique. Le [guide des enregistrements DNS](DNS-RECORDS-AND-DC-LOCATOR.fr.md) explique les types d'enregistrements et comment un PC trouve son contrôleur de domaine.
+
+## Vérification automatisée
+
+[`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1) lance en une seule commande les vérifications du client des étapes 1, 4 et 5, et celle du fichier `hosts` de l'étape 6, sans droits d'administrateur :
+
+```powershell
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com -OutputPath "$env:USERPROFILE\Desktop\dns-dhcp.txt"
+```
+
+Si la stratégie d'exécution refuse le fichier, autoriser les scripts pour cette fenêtre seulement : `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+
+| Partie du rapport | Contenu |
+|---|---|
+| **Active adapters** | Adresses avec leur état, passerelle, serveur DHCP, dates du bail, serveurs DNS et suffixe |
+| **Active lines of the hosts file** | Chaque ligne qui n'est pas un commentaire |
+| **Name tests** | `Answered`, `NameNotFound`, `NoAnswer`, `NoAddress` (le nom existe sans enregistrement A), `NotInCache`, ou le code d'une autre erreur |
+| **Findings** | Ce que les faits indiquent, et l'étape à lire ensuite |
+
+Il lit des objets Windows au lieu du texte de `ipconfig` : il fonctionne donc de la même façon sur un Windows en français. Il ne change rien : il ne renouvelle pas le bail et ne vide pas le cache, si bien que les étapes 2 et 6 restent des décisions manuelles. Il lit le cache avant toute requête, parce que la requête suivante pourrait le remplir.
+
+> [!NOTE]
+> Le test de comparaison envoie un nom public à `1.1.1.1`. Là où les résolveurs externes ne sont pas permis, ajouter `-PublicResolver ''`. Le rapport contient des noms et des adresses internes : le joindre au billet, ne pas le publier.
 
 ---
 

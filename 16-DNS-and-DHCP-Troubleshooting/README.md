@@ -34,6 +34,12 @@
 
 Steps 2 and 5 of [04 Network Troubleshooting](../04-Network-Troubleshooting/README.md) tell you **that** DHCP or DNS fails. This runbook goes one level deeper and tells you **where**: on the workstation, on the way to the server, or on the server itself. At the end, the workstation has a valid lease and resolves both internal and public names, or the ticket holds the exact facts the system or network team needs.
 
+Companion files:
+
+- [`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1): read-only report of the lease, the DNS settings, the `hosts` file and the name tests, for the ticket.
+- [DHCP scopes, leases and relay](DHCP-SCOPE-AND-RELAY.md): server-side checks for a whole VLAN without addresses.
+- [DNS records and the domain controller locator](DNS-RECORDS-AND-DC-LOCATOR.md): record types, TTL and the SRV records of a domain.
+
 ## Prerequisites
 
 - [ ] Access to the workstation (on site or with [remote support](../07-Remote-Support/README.md)), PowerShell, administrator rights for the repair commands
@@ -205,6 +211,29 @@ Get-DnsServerResourceRecord -ZoneName 'corp.example.com' -Name 'pc-042' -RRType 
 ```
 
 **Expected result:** a single A record with the address shown by `ipconfig /all` on the PC. Two records, or one with an old address, point to aging and scavenging settings on the zone: that is a decision for the DNS administrators, not a record to delete from the help desk. The [DNS records guide](DNS-RECORDS-AND-DC-LOCATOR.md) explains the record types and how a PC finds its domain controller.
+
+## Automated check
+
+[`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1) runs the client checks of steps 1, 4, 5 and the `hosts` file check of step 6 in one command, without administrator rights:
+
+```powershell
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com -OutputPath "$env:USERPROFILE\Desktop\dns-dhcp.txt"
+```
+
+If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+
+| Part of the report | What it holds |
+|---|---|
+| **Active adapters** | Addresses with their state, gateway, DHCP server, lease dates, DNS servers and suffix |
+| **Active lines of the hosts file** | Every line that is not a comment |
+| **Name tests** | `Answered`, `NameNotFound`, `NoAnswer`, `NoAddress` (the name exists without an A record), `NotInCache`, or the code of another error |
+| **Findings** | What the facts point to, and the step to read next |
+
+It reads Windows objects instead of the text of `ipconfig`, so it works the same on a French Windows. It changes nothing: it does not renew the lease and does not clear the cache, so steps 2 and 6 stay manual decisions. It reads the cache before any query, because the next query could fill it.
+
+> [!NOTE]
+> The comparison test sends one public name to `1.1.1.1`. Where outside resolvers are not allowed, add `-PublicResolver ''`. The report contains internal names and addresses: attach it to the ticket, do not post it publicly.
 
 ---
 
