@@ -165,6 +165,21 @@ Get-WinEvent -FilterHashtable @{
 > [!NOTE]
 > Quelques événements 4625 pour un utilisateur qui a mal tapé son mot de passe, c'est normal. De nombreux événements 4625 pour de nombreux noms de comptes différents, ou provenant d'une source inconnue, ne le sont pas : copier les événements dans le billet et faire une escalade à l'équipe de sécurité sans communiquer avec les titulaires des comptes concernés.
 
+## Un ID absent de ces tableaux
+
+La plupart des composants de Windows publient la liste de leurs événements. Interroger le PC lui-même avant de chercher sur le Web :
+
+```powershell
+(Get-WinEvent -ListProvider 'Microsoft-Windows-Dhcp-Client').Events |
+    Where-Object Id -in 1001, 1002, 1003 |
+    Format-List Id, @{ Name = 'Level'; Expression = { $_.Level.DisplayName } }, Description
+```
+
+Remplacer le nom du fournisseur par la **Source** de l'événement, telle que l'affiche `ProviderName` dans `Get-WinEvent`. Dans la description, `%1`, `%2`... sont les endroits où l'événement écrit ses valeurs.
+
+> [!NOTE]
+> Les sources plus anciennes, comme `EventLog` et `disk`, ne publient pas leurs définitions : une réponse vide ne veut pas dire que l'ID est erroné. Lire le message de l'événement, puis la documentation du fournisseur.
+
 ---
 
 ## Vérification

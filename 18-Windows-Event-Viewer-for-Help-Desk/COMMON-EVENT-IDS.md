@@ -165,6 +165,21 @@ Get-WinEvent -FilterHashtable @{
 > [!NOTE]
 > A handful of 4625 events for one user who mistyped a password is normal. Many 4625 events for many different account names, or from an unknown source, is not: copy the events into the ticket and escalate to the security team without contacting the accounts concerned.
 
+## An ID that is not in these tables
+
+Most Windows components publish the list of their events. Ask the PC itself before you search the web:
+
+```powershell
+(Get-WinEvent -ListProvider 'Microsoft-Windows-Dhcp-Client').Events |
+    Where-Object Id -in 1001, 1002, 1003 |
+    Format-List Id, @{ Name = 'Level'; Expression = { $_.Level.DisplayName } }, Description
+```
+
+Replace the provider name with the **Source** of the event, as shown by `ProviderName` in `Get-WinEvent`. In the description, `%1`, `%2`... are the places where the event writes its values.
+
+> [!NOTE]
+> Older sources such as `EventLog` and `disk` do not publish their definitions: an empty answer does not mean that the ID is wrong. Read the message of the event, then the vendor's documentation.
+
 ---
 
 ## Verification
