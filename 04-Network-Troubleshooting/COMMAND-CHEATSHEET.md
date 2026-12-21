@@ -72,7 +72,7 @@ The configuration behind these Cisco commands is explained in [11 Cisco Switch B
 | Query a record type | `Resolve-DnsName example.com -Type MX` | `dig example.com MX` |
 | Clear the DNS cache | `ipconfig /flushdns` | `sudo resolvectl flush-caches` |
 | Show DNS servers in use | `Get-DnsClientServerAddress` | `resolvectl status` |
-| Query the DNS server only, without the hosts file or the cache | `Resolve-DnsName example.com -DnsOnly -NoHostsFile` | `dig example.com` |
+| Query with DNS only, without the hosts file (clear the DNS cache first to rule it out) | `Resolve-DnsName example.com -DnsOnly -NoHostsFile` | `dig example.com` |
 | Reverse lookup (PTR) | `Resolve-DnsName 192.0.2.10` | `dig -x 192.0.2.10` |
 
 The meaning of each answer, and the order in which to run these commands, is explained in [16 DNS and DHCP Troubleshooting](../16-DNS-and-DHCP-Troubleshooting/README.md).

@@ -85,6 +85,7 @@
 | 16 | [**Dépannage DNS et DHCP (Windows)**](16-DNS-and-DHCP-Troubleshooting/README.fr.md) | Lire le bail et les paramètres DNS, distinguer une panne du client d'une panne du chemin ou du serveur, tester la résolution avec `Resolve-DnsName` | Beginner–Intermediate | 10–30 min |
 | | ↳ [Étendues DHCP, baux et relais](16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.fr.md) | Vérifier le service, une étendue pleine, les options de l'étendue, le bail d'un client et le relais `ip helper-address` | Intermediate | 10–20 min |
 | | ↳ [Enregistrements DNS et localisateur de contrôleur de domaine](16-DNS-and-DHCP-Troubleshooting/DNS-RECORDS-AND-DC-LOCATOR.fr.md) | Demander le bon type d'enregistrement, lire le TTL, vérifier les enregistrements SRV dont un PC du domaine a besoin | Beginner–Intermediate | 10 min |
+| | ↳ [`Get-DnsDhcpStatus.ps1`](16-DNS-and-DHCP-Troubleshooting/Get-DnsDhcpStatus.ps1) | Produire un rapport du bail, des paramètres DNS, du fichier `hosts` et des tests de noms pour le billet, en lecture seule | Beginner | 1 min |
 | 17 | [**Dépannage des VLAN et des liaisons trunk (Cisco IOS)**](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) | Suivre un VLAN du port d'accès jusqu'à la passerelle, trouver le maillon manquant, le corriger sans couper la liaison trunk | Intermediate | 10–30 min |
 | | ↳ [Négociation des liaisons trunk et VLAN natif](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) | Prévoir le résultat de DTP, corriger un VLAN natif différent aux deux extrémités, configurer une liaison trunk statique | Intermediate | 10–20 min |
 | 18 | [**L'Observateur d'événements de Windows pour le soutien technique**](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) | Partir de l'heure du symptôme pour trouver le bon événement, filtrer avec `Get-WinEvent`, joindre au billet seulement les événements utiles | Beginner | 10–20 min |
@@ -216,7 +217,7 @@ Technical-Runbooks/
 ├── 13-Backup-and-Restore/                   3-2-1, sauvegardes Windows et restic, Test-RestoredFiles.ps1
 ├── 14-Phishing-Report-and-First-Response/   signaler, contenir, lire les en-têtes, Get-EmailHeaderSummary.ps1
 ├── 15-Microsoft-365-Outlook-Basics/         vérifications du compte, profils Outlook, boîtes partagées
-├── 16-DNS-and-DHCP-Troubleshooting/         bail et client DNS, étendues DHCP et relais, enregistrements DNS
+├── 16-DNS-and-DHCP-Troubleshooting/         bail et client DNS, Get-DnsDhcpStatus.ps1, relais DHCP, enregistrements DNS
 ├── 17-VLAN-and-Trunk-Troubleshooting/       du port d'accès à la passerelle, négociation trunk, VLAN natif
 ├── 18-Windows-Event-Viewer-for-Help-Desk/   filtrage avec Get-WinEvent, ID d'événements courants
 ├── 19-BitLocker-Recovery/                   clé de récupération par ID de clé, protecteurs, sauvegarde et remplacement
@@ -225,7 +226,7 @@ Technical-Runbooks/
 ├── 22-New-Employee-Workstation-Onboarding/  demande, comptes et licence, groupes de rôle, séance du premier jour
 ├── archive/                                 anciennes notes d'étude tirées de sources externes, créditées
 ├── docs/                                    guide de style de la documentation (anglais et français)
-├── scripts/                                 Test-ReadmePair.ps1 et ses tests Pester (tests/)
+├── scripts/                                 Test-ReadmePair.ps1 et les tests Pester des scripts (tests/)
 ├── .github/                                 workflows de CI, formulaire d'issue, Dependabot
 ├── .markdownlint-cli2.jsonc                 règles markdownlint
 ├── PSScriptAnalyzerSettings.psd1            règles d'analyse PowerShell
@@ -278,7 +279,7 @@ Chaque push et chaque pull request sont vérifiés automatiquement par GitHub Ac
 | **PSScriptAnalyzer** | Erreurs et avertissements PowerShell, comme des verbes non approuvés ou des variables inutilisées ([paramètres](PSScriptAnalyzerSettings.psd1)) |
 | **Windows PowerShell 5.1** | Scripts qui ne seraient pas analysés par le shell par défaut de Windows 11 |
 | **Test-ReadmePair** | Documents sans leur jumelle française (`-RequireTwin`, puisque tous les documents hors de `archive/` sont traduits), documents sans leurs boutons de langue, et liens relatifs vers un fichier absent ([script](scripts/Test-ReadmePair.ps1), [guide de style](docs/STYLE.fr.md)) |
-| **Pester** | Régressions dans les scripts du dépôt, testées sous PowerShell 7 et Windows PowerShell 5.1 ([tests](scripts/tests/Test-ReadmePair.Tests.ps1)) |
+| **Pester** | Régressions dans les scripts du dépôt, testées sous PowerShell 7 et Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1)) |
 | **Données personnelles** | Adresses courriel autres que le contact public et les domaines d'exemple (`example.*`, `contoso`), adresses de VPN maillé (`100.64/10`), et motifs privés facultatifs gardés dans un secret du dépôt ; seuls le fichier et la ligne sont affichés ([workflow](.github/workflows/personal-data.yml)) |
 
 ## Contribuer

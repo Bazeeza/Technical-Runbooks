@@ -85,6 +85,7 @@
 | 16 | [**DNS and DHCP Troubleshooting (Windows)**](16-DNS-and-DHCP-Troubleshooting/README.md) | Read the lease and the DNS settings, tell a client fault from a path or server fault, test resolution with `Resolve-DnsName` | Beginner–Intermediate | 10–30 min |
 | | ↳ [DHCP scopes, leases and relay](16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.md) | Check the service, a full scope, the scope options, one client's lease and the `ip helper-address` relay | Intermediate | 10–20 min |
 | | ↳ [DNS records and the domain controller locator](16-DNS-and-DHCP-Troubleshooting/DNS-RECORDS-AND-DC-LOCATOR.md) | Ask for the right record type, read the TTL, check the SRV records a domain PC needs | Beginner–Intermediate | 10 min |
+| | ↳ [`Get-DnsDhcpStatus.ps1`](16-DNS-and-DHCP-Troubleshooting/Get-DnsDhcpStatus.ps1) | Report the lease, the DNS settings, the `hosts` file and the name tests for the ticket, read-only | Beginner | 1 min |
 | 17 | [**VLAN and Trunk Troubleshooting (Cisco IOS)**](17-VLAN-and-Trunk-Troubleshooting/README.md) | Follow a VLAN from the access port to the gateway, find the missing link, fix it without cutting the trunk | Intermediate | 10–30 min |
 | | ↳ [Trunk negotiation and the native VLAN](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md) | Predict the DTP result, fix a native VLAN mismatch, configure a static trunk | Intermediate | 10–20 min |
 | 18 | [**Windows Event Viewer for Help Desk**](18-Windows-Event-Viewer-for-Help-Desk/README.md) | Go from the time of the symptom to the right event, filter with `Get-WinEvent`, attach only the useful events to the ticket | Beginner | 10–20 min |
@@ -216,7 +217,7 @@ Technical-Runbooks/
 ├── 13-Backup-and-Restore/                   3-2-1, Windows and restic backups, Test-RestoredFiles.ps1
 ├── 14-Phishing-Report-and-First-Response/   report, contain, read headers, Get-EmailHeaderSummary.ps1
 ├── 15-Microsoft-365-Outlook-Basics/         account checks, Outlook profiles, shared mailboxes
-├── 16-DNS-and-DHCP-Troubleshooting/         lease and DNS client checks, DHCP scopes and relay, DNS records
+├── 16-DNS-and-DHCP-Troubleshooting/         lease and DNS client checks, Get-DnsDhcpStatus.ps1, DHCP relay, DNS records
 ├── 17-VLAN-and-Trunk-Troubleshooting/       access port to gateway, trunk negotiation, native VLAN
 ├── 18-Windows-Event-Viewer-for-Help-Desk/   filtering with Get-WinEvent, common event IDs
 ├── 19-BitLocker-Recovery/                   recovery key by key ID, key protectors, backup and rotation
@@ -225,7 +226,7 @@ Technical-Runbooks/
 ├── 22-New-Employee-Workstation-Onboarding/  request, accounts and license, role groups, first-day session
 ├── archive/                                 early study notes from external sources, credited
 ├── docs/                                    documentation style guide (English and French)
-├── scripts/                                 Test-ReadmePair.ps1 and its Pester tests (tests/)
+├── scripts/                                 Test-ReadmePair.ps1 and the Pester tests of the scripts (tests/)
 ├── .github/                                 CI workflows, issue form, Dependabot
 ├── .markdownlint-cli2.jsonc                 markdownlint rules
 ├── PSScriptAnalyzerSettings.psd1            PowerShell analysis rules
@@ -278,7 +279,7 @@ Every push and pull request is checked automatically by GitHub Actions, and exte
 | **PSScriptAnalyzer** | PowerShell errors and warnings, such as unapproved verbs or unused variables ([settings](PSScriptAnalyzerSettings.psd1)) |
 | **Windows PowerShell 5.1** | Scripts that would not parse in the default shell of Windows 11 |
 | **Test-ReadmePair** | Documents without their French twin (`-RequireTwin`, since every document outside `archive/` is translated), documents without their language buttons, and relative links to a missing file ([script](scripts/Test-ReadmePair.ps1), [style guide](docs/STYLE.md)) |
-| **Pester** | Regressions in the repository scripts, tested on PowerShell 7 and Windows PowerShell 5.1 ([tests](scripts/tests/Test-ReadmePair.Tests.ps1)) |
+| **Pester** | Regressions in the repository scripts, tested on PowerShell 7 and Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1)) |
 | **Personal data** | E-mail addresses outside the public contact and the example domains (`example.*`, `contoso`), mesh VPN addresses (`100.64/10`), and optional private patterns kept in a repository secret; only the file and line are printed ([workflow](.github/workflows/personal-data.yml)) |
 
 ## Contributing

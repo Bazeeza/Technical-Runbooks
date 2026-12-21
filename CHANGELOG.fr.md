@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 
 ### Ajouté
 
+- 16 Dépannage DNS et DHCP : `Get-DnsDhcpStatus.ps1`, un rapport en lecture seule du bail, des paramètres DNS, du fichier `hosts` et des tests de noms, avec 21 tests Pester qui ne touchent jamais au vrai poste ni au réseau ; un tableau des ID d'événements du client DHCP ; les codes d'erreur qui distinguent un nom inexistant d'un serveur muet.
+- 18 L'Observateur d'événements de Windows, ID d'événements courants : connexions Wi-Fi échouées (8002), événements du client DHCP, et la façon de chercher tout autre ID avec `Get-WinEvent -ListProvider`.
 - Workflow de données personnelles (`personal-data.yml`) : échoue sur une adresse courriel autre que le contact public et les domaines d'exemple, sur une adresse de VPN maillé, ou sur un motif privé du secret facultatif `PRIVATE_PATTERNS`, dans n'importe quel fichier suivi ; n'affiche que le fichier et la ligne.
 - 04 Network Troubleshooting : section *Automated check* qui exécute les étapes 1 à 6 avec `Test-NetworkHealth` du module Helpdesk Toolkit.
 - 03 Software Deployment : section *Automated check* qui liste les logiciels installés depuis les clés de registre 64 bits, 32 bits et par utilisateur avec `Get-InstalledSoftware` du module Helpdesk Toolkit.
@@ -48,6 +50,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 - Les runbooks 02, 03, 05 et 18 reçoivent un schéma dans les deux langues : étapes de l'installation, choix de la méthode d'installation, cycle de vie d'un compte, et resserrement d'une recherche dans les journaux d'événements.
 - Dix-sept guides annexes reçoivent un schéma dans les deux langues, si bien que chaque guide des runbooks 01 à 22, sauf l'aide-mémoire des commandes, en a maintenant un : liste de vérification après installation, Bureau à distance avec NLA, test des câbles, terminaison RJ45, rapport sans fil, sécurité des ports, restic, sauvegardes Windows, en-têtes de courriel, profils Outlook, étendue et relais DHCP, VLAN natif non concordant, ID d'événements courants, protecteurs de clé BitLocker, bilan de perte, option DHCP 150 et groupes de rôle de l'accueil.
 - README : les niveaux et les couleurs des domaines sont en texte simple (le tableau des couleurs donne le code hexadécimal utilisé par le schéma) au lieu d'emojis, que les lecteurs d'écran annoncent un par un et qui s'affichent différemment selon la plateforme.
+
+### Corrigé
+
+- Le runbook 16 (Dépannage DNS et DHCP) et l'aide-mémoire du runbook 04 disaient que `Resolve-DnsName -DnsOnly -NoHostsFile` ignore le cache du résolveur. La référence de Microsoft ne le dit pas : le runbook lit maintenant le cache avec `-CacheOnly` et le vide avant le test.
 
 ## [1.0.0] - 2026-11-02
 

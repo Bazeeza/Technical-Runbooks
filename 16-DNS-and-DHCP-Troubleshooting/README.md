@@ -26,13 +26,19 @@
 > - Check DHCP first, because the DNS server addresses usually arrive inside the DHCP lease.
 > - Read the lease with `ipconfig /all`: a `169.254.x.x` address means no DHCP server answered.
 > - Locate the fault by asking whether another device on the same wall jack or the same VLAN gets an address, and escalate at once if a whole VLAN is affected.
-> - Use `Resolve-DnsName` with `-DnsOnly -NoHostsFile` to prove whether the answer comes from DNS or from the `hosts` file and the cache.
+> - Clear the resolver cache, then use `Resolve-DnsName` with `-DnsOnly -NoHostsFile` to prove whether the answer comes from DNS or from the `hosts` file and the cache.
 > - Copy unexpected `hosts` file lines into the ticket instead of deleting them, and leave stale server records to the DNS administrators.
 > - Escalate with the facts the system or network team needs: address, DHCP server, DNS servers and the name tested.
 
 ## Objective
 
 Steps 2 and 5 of [04 Network Troubleshooting](../04-Network-Troubleshooting/README.md) tell you **that** DHCP or DNS fails. This runbook goes one level deeper and tells you **where**: on the workstation, on the way to the server, or on the server itself. At the end, the workstation has a valid lease and resolves both internal and public names, or the ticket holds the exact facts the system or network team needs.
+
+Companion files:
+
+- [`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1): read-only report of the lease, the DNS settings, the `hosts` file and the name tests, for the ticket.
+- [DHCP scopes, leases and relay](DHCP-SCOPE-AND-RELAY.md): server-side checks for a whole VLAN without addresses.
+- [DNS records and the domain controller locator](DNS-RECORDS-AND-DC-LOCATOR.md): record types, TTL and the SRV records of a domain.
 
 ## Prerequisites
 
@@ -112,6 +118,16 @@ Get-WinEvent -LogName 'Microsoft-Windows-Dhcp-Client/Admin' -MaxEvents 20 |
     Format-Table TimeCreated, Id, Message -Wrap
 ```
 
+| ID | Level | What the client says | Reading |
+|---|---|---|---|
+| 1001 | Error | No address was assigned by the DHCP server | Same case as `169.254.x.x`: go to step 3 |
+| 1002 | Error | The DHCP server denied the lease (DHCPNACK) | The PC asked for an address the server refuses: often a PC moved to another subnet. Compare the DHCP server with the expected one |
+| 1003 | Warning | The address could not be renewed | The server or the relay does not answer; the PC keeps its address until the lease expires |
+| 1005 | Warning | The address is already in use on the network | Conflict with another device: see `(Duplicate)` in the troubleshooting table |
+| 1007 | Information | The PC configured its own address | The date the PC gave itself an address, useful to compare with a network change |
+
+A 1003 event before the user's call shows that DHCP was already failing while the old lease still worked.
+
 ## Step 3 — Locate the fault: client, path or server
 
 One question separates the three cases: **does another device on the same wall jack or the same VLAN get an address?**
@@ -150,7 +166,28 @@ Resolve-DnsName www.microsoft.com -Server 1.1.1.1 -DnsOnly
 | Fails | Fails | Fails | No DNS traffic leaves the PC: firewall, VPN or proxy filtering UDP and TCP port 53 |
 | Works, wrong address | Works, wrong address | — | Stale record on the server: see step 7 |
 
-`Resolve-DnsName` normally uses the `hosts` file and the resolver cache like any application. `-DnsOnly -NoHostsFile` forces a real query to the DNS server, which is what you need to prove where the answer comes from.
+`Resolve-DnsName` normally uses the `hosts` file and the resolver cache like any application. `-DnsOnly` uses only the DNS protocol and `-NoHostsFile` skips the `hosts` file, but the Microsoft reference does not say that either one skips the resolver cache. To prove that the answer comes from the server, read what the cache holds, clear it, then query again:
+
+```powershell
+Resolve-DnsName intranet.corp.example.com -CacheOnly
+Clear-DnsClientCache
+Resolve-DnsName intranet.corp.example.com -DnsOnly -NoHostsFile
+```
+
+An error on the first command only means that the name is not in the cache. If the first and the last command return different addresses, the cache held an old answer: write both in the ticket.
+
+"Fails" covers different faults, so read the error before you escalate. The message follows the display language of Windows, but the code does not:
+
+```powershell
+try { Resolve-DnsName intranet.corp.example.com -DnsOnly -ErrorAction Stop }
+catch { $_.FullyQualifiedErrorId }
+```
+
+| Start of the code | Meaning | Next step |
+|---|---|---|
+| `DNS_ERROR_RCODE_NAME_ERROR` | A DNS server answered: the name does not exist | Check the spelling and that the DNS servers are the internal ones, then ask for the record |
+| `ERROR_TIMEOUT` | No DNS server answered in time | Check the lease and the gateway, then compare with a public resolver |
+| `RECORD_DOES_NOT_EXIST` | With `-CacheOnly`: the name is not in the cache | Normal, not a fault |
 
 > [!NOTE]
 > Internal names exist only on the internal DNS servers. `Resolve-DnsName intranet.corp.example.com -Server 1.1.1.1` **must** fail: it is not a test of the internal service. Use a public name for the comparison with a public resolver.
@@ -184,6 +221,29 @@ Get-DnsServerResourceRecord -ZoneName 'corp.example.com' -Name 'pc-042' -RRType 
 ```
 
 **Expected result:** a single A record with the address shown by `ipconfig /all` on the PC. Two records, or one with an old address, point to aging and scavenging settings on the zone: that is a decision for the DNS administrators, not a record to delete from the help desk. The [DNS records guide](DNS-RECORDS-AND-DC-LOCATOR.md) explains the record types and how a PC finds its domain controller.
+
+## Automated check
+
+[`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1) runs the client checks of steps 1, 4, 5 and the `hosts` file check of step 6 in one command, without administrator rights:
+
+```powershell
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com -OutputPath "$env:USERPROFILE\Desktop\dns-dhcp.txt"
+```
+
+If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`. A copy downloaded with a browser stays blocked: read the script first, then run `Unblock-File .\Get-DnsDhcpStatus.ps1`.
+
+| Part of the report | What it holds |
+|---|---|
+| **Active adapters** | Addresses with their state, gateway, DHCP server, lease dates, DNS servers and suffix |
+| **Active lines of the hosts file** | Every line that is not a comment |
+| **Name tests** | `Answered`, `NameNotFound`, `NoAnswer`, `NoAddress` (the name exists without an A record), `NotInCache`, or the code of another error |
+| **Findings** | What the facts point to, and the step to read next |
+
+It reads Windows objects instead of the text of `ipconfig`, so it works the same on a French Windows. It changes nothing: it does not renew the lease and does not clear the cache, so steps 2 and 6 stay manual decisions. It reads the cache before any query, because the next query could fill it.
+
+> [!NOTE]
+> The comparison test sends one public name to `1.1.1.1`. Where outside resolvers are not allowed, add `-PublicResolver ''`. The report contains internal names and addresses: attach it to the ticket, do not post it publicly.
 
 ---
 

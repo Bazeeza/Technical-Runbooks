@@ -26,13 +26,19 @@
 > - Vérifier le DHCP en premier, car les adresses des serveurs DNS arrivent généralement dans le bail DHCP.
 > - Lire le bail avec `ipconfig /all` : une adresse `169.254.x.x` signifie qu'aucun serveur DHCP n'a répondu.
 > - Localiser la panne en demandant si un autre appareil branché sur la même prise murale ou dans le même VLAN reçoit une adresse, et faire une escalade tout de suite si tout un VLAN est touché.
-> - Utiliser `Resolve-DnsName` avec `-DnsOnly -NoHostsFile` pour prouver si la réponse vient du DNS ou du fichier `hosts` et du cache.
+> - Vider le cache du résolveur, puis utiliser `Resolve-DnsName` avec `-DnsOnly -NoHostsFile` pour prouver si la réponse vient du DNS ou du fichier `hosts` et du cache.
 > - Copier dans le billet les lignes inattendues du fichier `hosts` au lieu de les supprimer, et laisser les enregistrements périmés du serveur aux administrateurs DNS.
 > - Faire une escalade avec les faits dont l'équipe systèmes ou réseau a besoin : adresse, serveur DHCP, serveurs DNS et nom testé.
 
 ## Objectif
 
 Les étapes 2 et 5 du runbook [04 Dépannage réseau](../04-Network-Troubleshooting/README.fr.md) indiquent **que** le DHCP ou le DNS échoue. Ce runbook va un niveau plus loin et indique **où** : sur le poste de travail, sur le chemin vers le serveur ou sur le serveur lui-même. À la fin, le poste de travail a un bail valide et résout les noms internes comme les noms publics, ou le billet contient les faits exacts dont l'équipe systèmes ou réseau a besoin.
+
+Fichiers associés :
+
+- [`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1) : rapport en lecture seule du bail, des paramètres DNS, du fichier `hosts` et des tests de noms, pour le billet.
+- [Étendues DHCP, baux et relais](DHCP-SCOPE-AND-RELAY.fr.md) : vérifications côté serveur quand tout un VLAN est sans adresse.
+- [Enregistrements DNS et localisateur de contrôleur de domaine](DNS-RECORDS-AND-DC-LOCATOR.fr.md) : types d'enregistrements, TTL et enregistrements SRV d'un domaine.
 
 ## Prérequis
 
@@ -112,6 +118,16 @@ Get-WinEvent -LogName 'Microsoft-Windows-Dhcp-Client/Admin' -MaxEvents 20 |
     Format-Table TimeCreated, Id, Message -Wrap
 ```
 
+| ID | Niveau | Ce que dit le client | Interprétation |
+|---|---|---|---|
+| 1001 | Error | Le serveur DHCP n'a attribué aucune adresse | Même cas que `169.254.x.x` : passer à l'étape 3 |
+| 1002 | Error | Le serveur DHCP a refusé le bail (DHCPNACK) | Le PC a demandé une adresse que le serveur refuse : souvent un PC déplacé dans un autre sous-réseau. Comparer le serveur DHCP avec celui qui est attendu |
+| 1003 | Warning | L'adresse n'a pas pu être renouvelée | Le serveur ou le relais ne répond pas ; le PC garde son adresse jusqu'à l'expiration du bail |
+| 1005 | Warning | L'adresse est déjà utilisée sur le réseau | Conflit avec un autre appareil : voir `(Duplicate)` dans le tableau de dépannage |
+| 1007 | Information | Le PC a configuré lui-même son adresse | La date où le PC s'est donné une adresse, utile à comparer avec un changement réseau |
+
+Un événement 1003 avant l'appel de l'utilisateur montre que le DHCP échouait déjà pendant que l'ancien bail fonctionnait encore.
+
 ## Étape 3 — Localiser la panne : client, chemin ou serveur
 
 Une seule question sépare les trois cas : **un autre appareil branché sur la même prise murale ou dans le même VLAN reçoit-il une adresse ?**
@@ -150,7 +166,28 @@ Resolve-DnsName www.microsoft.com -Server 1.1.1.1 -DnsOnly
 | Échoue | Échoue | Échoue | Aucun trafic DNS ne sort du PC : pare-feu, RPV (VPN) ou proxy qui filtre le port 53 en UDP et en TCP |
 | Fonctionne, mauvaise adresse | Fonctionne, mauvaise adresse | — | Enregistrement périmé sur le serveur : voir l'étape 7 |
 
-`Resolve-DnsName` utilise normalement le fichier `hosts` et le cache du résolveur, comme n'importe quelle application. `-DnsOnly -NoHostsFile` force une vraie requête au serveur DNS, ce qu'il faut pour prouver d'où vient la réponse.
+`Resolve-DnsName` utilise normalement le fichier `hosts` et le cache du résolveur, comme n'importe quelle application. `-DnsOnly` n'utilise que le protocole DNS et `-NoHostsFile` ignore le fichier `hosts`, mais la référence de Microsoft ne dit pas que l'une ou l'autre option ignore le cache du résolveur. Pour prouver que la réponse vient du serveur, lire ce que contient le cache, le vider, puis refaire la requête :
+
+```powershell
+Resolve-DnsName intranet.corp.example.com -CacheOnly
+Clear-DnsClientCache
+Resolve-DnsName intranet.corp.example.com -DnsOnly -NoHostsFile
+```
+
+Une erreur à la première commande signifie seulement que le nom n'est pas dans le cache. Si la première et la dernière commande renvoient des adresses différentes, le cache gardait une ancienne réponse : noter les deux dans le billet.
+
+« Échoue » regroupe des pannes différentes : lire l'erreur avant de faire une escalade. Le message suit la langue d'affichage de Windows, mais pas le code :
+
+```powershell
+try { Resolve-DnsName intranet.corp.example.com -DnsOnly -ErrorAction Stop }
+catch { $_.FullyQualifiedErrorId }
+```
+
+| Début du code | Signification | Étape suivante |
+|---|---|---|
+| `DNS_ERROR_RCODE_NAME_ERROR` | Un serveur DNS a répondu : le nom n'existe pas | Vérifier l'orthographe et que les serveurs DNS sont bien les serveurs internes, puis demander l'enregistrement |
+| `ERROR_TIMEOUT` | Aucun serveur DNS n'a répondu à temps | Vérifier le bail et la passerelle, puis comparer avec un résolveur public |
+| `RECORD_DOES_NOT_EXIST` | Avec `-CacheOnly` : le nom n'est pas dans le cache | Normal, ce n'est pas une panne |
 
 > [!NOTE]
 > Les noms internes n'existent que sur les serveurs DNS internes. `Resolve-DnsName intranet.corp.example.com -Server 1.1.1.1` **doit** échouer : ce n'est pas un test du service interne. Utiliser un nom public pour la comparaison avec un résolveur public.
@@ -184,6 +221,29 @@ Get-DnsServerResourceRecord -ZoneName 'corp.example.com' -Name 'pc-042' -RRType 
 ```
 
 **Résultat attendu :** un seul enregistrement A, avec l'adresse affichée par `ipconfig /all` sur le PC. Deux enregistrements, ou un seul avec une ancienne adresse, signalent un problème de réglages de vieillissement et de nettoyage (aging and scavenging) de la zone : c'est une décision des administrateurs DNS, pas un enregistrement à supprimer depuis le soutien technique. Le [guide des enregistrements DNS](DNS-RECORDS-AND-DC-LOCATOR.fr.md) explique les types d'enregistrements et comment un PC trouve son contrôleur de domaine.
+
+## Vérification automatisée
+
+[`Get-DnsDhcpStatus.ps1`](Get-DnsDhcpStatus.ps1) lance en une seule commande les vérifications du client des étapes 1, 4 et 5, et celle du fichier `hosts` de l'étape 6, sans droits d'administrateur :
+
+```powershell
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com
+.\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com -OutputPath "$env:USERPROFILE\Desktop\dns-dhcp.txt"
+```
+
+Si la stratégie d'exécution refuse le fichier, autoriser les scripts pour cette fenêtre seulement : `Set-ExecutionPolicy -Scope Process RemoteSigned`. Une copie téléchargée avec un navigateur reste bloquée : lire d'abord le script, puis lancer `Unblock-File .\Get-DnsDhcpStatus.ps1`.
+
+| Partie du rapport | Contenu |
+|---|---|
+| **Active adapters** | Adresses avec leur état, passerelle, serveur DHCP, dates du bail, serveurs DNS et suffixe |
+| **Active lines of the hosts file** | Chaque ligne qui n'est pas un commentaire |
+| **Name tests** | `Answered`, `NameNotFound`, `NoAnswer`, `NoAddress` (le nom existe sans enregistrement A), `NotInCache`, ou le code d'une autre erreur |
+| **Findings** | Ce que les faits indiquent, et l'étape à lire ensuite |
+
+Il lit des objets Windows au lieu du texte de `ipconfig` : il fonctionne donc de la même façon sur un Windows en français. Il ne change rien : il ne renouvelle pas le bail et ne vide pas le cache, si bien que les étapes 2 et 6 restent des décisions manuelles. Il lit le cache avant toute requête, parce que la requête suivante pourrait le remplir.
+
+> [!NOTE]
+> Le test de comparaison envoie un nom public à `1.1.1.1`. Là où les résolveurs externes ne sont pas permis, ajouter `-PublicResolver ''`. Le rapport contient des noms et des adresses internes : le joindre au billet, ne pas le publier.
 
 ---
 

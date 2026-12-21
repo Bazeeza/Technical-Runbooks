@@ -127,6 +127,8 @@ Several of these in a few days, on the same disk number, is a hardware warning. 
 | System | `Tcpip` | 4199 | IP address conflict: another device answers for the PC's address, with its MAC address ([runbook 16](../16-DNS-and-DHCP-Troubleshooting/README.md)) |
 | System | `Microsoft-Windows-DNS-Client` | 1014 | A name could not be resolved in time by the configured DNS servers ([runbook 16, step 5](../16-DNS-and-DHCP-Troubleshooting/README.md#step-5--test-resolution-then-compare-servers)) |
 | `Microsoft-Windows-WLAN-AutoConfig/Operational` | `WLAN-AutoConfig` | 8001 / 8003 | Connected to / disconnected from a wireless network: the disconnection event gives a reason ([wireless report](../09-WiFi-Troubleshooting/WLAN-REPORT.md)) |
+| `Microsoft-Windows-WLAN-AutoConfig/Operational` | `WLAN-AutoConfig` | 8002 | The connection to a wireless network failed: read **Failure Reason** and **RSSI** in the message ([runbook 09](../09-WiFi-Troubleshooting/README.md)) |
+| `Microsoft-Windows-Dhcp-Client/Admin` | `Microsoft-Windows-Dhcp-Client` | 1001 / 1002 / 1003 | No address received / lease denied by the server / lease not renewed ([runbook 16, step 2](../16-DNS-and-DHCP-Troubleshooting/README.md#step-2--request-a-new-lease)) |
 | System | `Microsoft-Windows-WindowsUpdateClient` | 19 / 20 | An update installed successfully / failed to install, with its KB number |
 
 ## Sign-ins and accounts
@@ -162,6 +164,21 @@ Get-WinEvent -FilterHashtable @{
 
 > [!NOTE]
 > A handful of 4625 events for one user who mistyped a password is normal. Many 4625 events for many different account names, or from an unknown source, is not: copy the events into the ticket and escalate to the security team without contacting the accounts concerned.
+
+## An ID that is not in these tables
+
+Most Windows components publish the list of their events. Ask the PC itself before you search the web:
+
+```powershell
+(Get-WinEvent -ListProvider 'Microsoft-Windows-Dhcp-Client').Events |
+    Where-Object Id -in 1001, 1002, 1003 |
+    Format-List Id, @{ Name = 'Level'; Expression = { $_.Level.DisplayName } }, Description
+```
+
+Replace the provider name with the **Source** of the event, as shown by `ProviderName` in `Get-WinEvent`. In the description, `%1`, `%2`... are the places where the event writes its values.
+
+> [!NOTE]
+> Older sources such as `EventLog` and `disk` do not publish their definitions: an empty answer does not mean that the ID is wrong. Read the message of the event, then the vendor's documentation.
 
 ---
 
