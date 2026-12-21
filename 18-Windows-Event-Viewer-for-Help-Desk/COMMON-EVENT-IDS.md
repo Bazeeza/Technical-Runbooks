@@ -127,6 +127,8 @@ Several of these in a few days, on the same disk number, is a hardware warning. 
 | System | `Tcpip` | 4199 | IP address conflict: another device answers for the PC's address, with its MAC address ([runbook 16](../16-DNS-and-DHCP-Troubleshooting/README.md)) |
 | System | `Microsoft-Windows-DNS-Client` | 1014 | A name could not be resolved in time by the configured DNS servers ([runbook 16, step 5](../16-DNS-and-DHCP-Troubleshooting/README.md#step-5--test-resolution-then-compare-servers)) |
 | `Microsoft-Windows-WLAN-AutoConfig/Operational` | `WLAN-AutoConfig` | 8001 / 8003 | Connected to / disconnected from a wireless network: the disconnection event gives a reason ([wireless report](../09-WiFi-Troubleshooting/WLAN-REPORT.md)) |
+| `Microsoft-Windows-WLAN-AutoConfig/Operational` | `WLAN-AutoConfig` | 8002 | The connection to a wireless network failed: read **Failure Reason** and **RSSI** in the message ([runbook 09](../09-WiFi-Troubleshooting/README.md)) |
+| `Microsoft-Windows-Dhcp-Client/Admin` | `Microsoft-Windows-Dhcp-Client` | 1001 / 1002 / 1003 | No address received / lease denied by the server / lease not renewed ([runbook 16, step 2](../16-DNS-and-DHCP-Troubleshooting/README.md#step-2--request-a-new-lease)) |
 | System | `Microsoft-Windows-WindowsUpdateClient` | 19 / 20 | An update installed successfully / failed to install, with its KB number |
 
 ## Sign-ins and accounts

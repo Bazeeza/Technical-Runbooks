@@ -127,6 +127,8 @@ Plusieurs de ces événements en quelques jours, sur le même numéro de disque,
 | System | `Tcpip` | 4199 | Conflit d'adresses IP : un autre appareil répond pour l'adresse du PC, avec son adresse MAC ([runbook 16](../16-DNS-and-DHCP-Troubleshooting/README.fr.md)) |
 | System | `Microsoft-Windows-DNS-Client` | 1014 | Un nom n'a pas pu être résolu à temps par les serveurs DNS configurés ([runbook 16, étape 5](../16-DNS-and-DHCP-Troubleshooting/README.fr.md#étape-5--tester-la-résolution-puis-comparer-les-serveurs)) |
 | `Microsoft-Windows-WLAN-AutoConfig/Operational` | `WLAN-AutoConfig` | 8001 / 8003 | Connexion à / déconnexion d'un réseau sans fil : l'événement de déconnexion donne une raison ([rapport de réseau sans fil](../09-WiFi-Troubleshooting/WLAN-REPORT.fr.md)) |
+| `Microsoft-Windows-WLAN-AutoConfig/Operational` | `WLAN-AutoConfig` | 8002 | La connexion à un réseau sans fil a échoué : lire **Failure Reason** et **RSSI** dans le message ([runbook 09](../09-WiFi-Troubleshooting/README.fr.md)) |
+| `Microsoft-Windows-Dhcp-Client/Admin` | `Microsoft-Windows-Dhcp-Client` | 1001 / 1002 / 1003 | Aucune adresse reçue / bail refusé par le serveur / bail non renouvelé ([runbook 16, étape 2](../16-DNS-and-DHCP-Troubleshooting/README.fr.md#étape-2--demander-un-nouveau-bail)) |
 | System | `Microsoft-Windows-WindowsUpdateClient` | 19 / 20 | Une mise à jour s'est installée correctement / n'a pas pu s'installer, avec son numéro KB |
 
 ## Ouvertures de session et comptes
