@@ -231,7 +231,7 @@ Get-DnsServerResourceRecord -ZoneName 'corp.example.com' -Name 'pc-042' -RRType 
 .\Get-DnsDhcpStatus.ps1 -InternalName intranet.corp.example.com -OutputPath "$env:USERPROFILE\Desktop\dns-dhcp.txt"
 ```
 
-If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`. A copy downloaded with a browser stays blocked: read the script first, then run `Unblock-File .\Get-DnsDhcpStatus.ps1`.
 
 | Part of the report | What it holds |
 |---|---|
