@@ -160,6 +160,19 @@ Resolve-DnsName intranet.corp.example.com -DnsOnly -NoHostsFile
 
 Une erreur à la première commande signifie seulement que le nom n'est pas dans le cache. Si la première et la dernière commande renvoient des adresses différentes, le cache gardait une ancienne réponse : noter les deux dans le billet.
 
+« Échoue » regroupe des pannes différentes : lire l'erreur avant de faire une escalade. Le message suit la langue d'affichage de Windows, mais pas le code :
+
+```powershell
+try { Resolve-DnsName intranet.corp.example.com -DnsOnly -ErrorAction Stop }
+catch { $_.FullyQualifiedErrorId }
+```
+
+| Début du code | Signification | Étape suivante |
+|---|---|---|
+| `DNS_ERROR_RCODE_NAME_ERROR` | Un serveur DNS a répondu : le nom n'existe pas | Vérifier l'orthographe et que les serveurs DNS sont bien les serveurs internes, puis demander l'enregistrement |
+| `ERROR_TIMEOUT` | Aucun serveur DNS n'a répondu à temps | Vérifier le bail et la passerelle, puis comparer avec un résolveur public |
+| `RECORD_DOES_NOT_EXIST` | Avec `-CacheOnly` : le nom n'est pas dans le cache | Normal, ce n'est pas une panne |
+
 > [!NOTE]
 > Les noms internes n'existent que sur les serveurs DNS internes. `Resolve-DnsName intranet.corp.example.com -Server 1.1.1.1` **doit** échouer : ce n'est pas un test du service interne. Utiliser un nom public pour la comparaison avec un résolveur public.
 
