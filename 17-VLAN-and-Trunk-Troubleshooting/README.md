@@ -25,7 +25,7 @@
 >
 > - Follow the VLAN hop by hop with `show` commands, from the access port to the VLAN database, the trunk on both ends and the gateway, and fix only the link that breaks the chain.
 > - A VLAN works only when every link of the chain carries it: the access port is in it, the VLAN exists on each switch, each trunk allows it, and its gateway interface is up.
-> - A port set to a VLAN that does not exist on the switch shows `(Inactive)` and forwards nothing: the fix is to create the VLAN on that switch, not to change the PC.
+> - A port whose VLAN was deleted from the switch stays assigned to it and shows `(Inactive)`: it forwards nothing, and the fix is to create the VLAN again on that switch, not to change the PC.
 > - Run `show interfaces trunk` on both ends of each trunk: the VLAN must appear in all three VLAN blocks, with the same native VLAN.
 > - Save the interface configuration in the ticket before any change, and never use `switchport trunk allowed vlan 10` without `add` on a trunk in service, because it replaces the whole list.
 > - After the fix, steps 1 to 5 pass, the PC gets an address in its VLAN after `ipconfig /renew`, and the configuration is saved with `copy running-config startup-config`.
@@ -98,7 +98,9 @@ show vlan brief
 **Expected result:** the access VLAN is the one expected for this jack, and `show vlan brief` lists that VLAN as `active` with this port in its line.
 
 > [!NOTE]
-> If the port is set to a VLAN that does not exist in the switch's VLAN database, the output shows it as **`(Inactive)`**, for example `Access Mode VLAN: 30 (Inactive)`, and the port forwards nothing. The fix is to create the VLAN on that switch, not to change the PC.
+> When a VLAN is deleted from the switch, by hand or by a VTP update, its ports are not moved: Cisco states that they become inactive and stay inactive until they are assigned to another VLAN. The output then shows the VLAN as **`(Inactive)`**, for example `Access Mode VLAN: 30 (Inactive)`, and the port forwards nothing. The fix is to create the VLAN again on that switch, not to change the PC.
+>
+> The reverse case does not happen from the command line: on a Catalyst 9300, `switchport access vlan 30` for a VLAN that does not exist creates VLAN 30. Cisco makes one exception, interface templates, where the VLAN must be created first. An inactive port therefore points to a VLAN that was deleted, or to a template applied before its VLAN existed.
 
 ## Step 3 — Check the trunk to the uplink switch
 

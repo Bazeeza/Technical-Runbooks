@@ -25,7 +25,7 @@
 >
 > - Suivre le VLAN saut par saut avec des commandes `show`, du port d'accès à la base de données des VLAN, à la liaison trunk aux deux extrémités et à la passerelle, et ne corriger que le maillon qui rompt la chaîne.
 > - Un VLAN ne fonctionne que si chaque maillon de la chaîne le transporte : le port d'accès en fait partie, le VLAN existe sur chaque commutateur, chaque liaison trunk l'autorise, et son interface de passerelle est active.
-> - Un port affecté à un VLAN qui n'existe pas sur le commutateur affiche `(Inactive)` et ne transmet rien : la correction consiste à créer le VLAN sur ce commutateur, pas à modifier le PC.
+> - Un port dont le VLAN a été supprimé du commutateur lui reste affecté et affiche `(Inactive)` : il ne transmet rien, et la correction consiste à recréer le VLAN sur ce commutateur, pas à modifier le PC.
 > - Lancer `show interfaces trunk` aux deux extrémités de chaque liaison trunk : le VLAN doit apparaître dans les trois blocs de VLAN, avec le même VLAN natif.
 > - Enregistrer la configuration de l'interface dans le billet avant toute modification, et ne jamais utiliser `switchport trunk allowed vlan 10` sans `add` sur une liaison trunk en service, car cette commande remplace toute la liste.
 > - Après la correction, les étapes 1 à 5 réussissent, le PC obtient une adresse dans son VLAN après `ipconfig /renew`, et la configuration est enregistrée avec `copy running-config startup-config`.
@@ -98,7 +98,9 @@ show vlan brief
 **Résultat attendu :** le VLAN d'accès est celui attendu pour cette prise, et `show vlan brief` liste ce VLAN `active` avec ce port sur sa ligne.
 
 > [!NOTE]
-> Si le port est affecté à un VLAN qui n'existe pas dans la base de données des VLAN du commutateur, la sortie l'affiche **`(Inactive)`**, par exemple `Access Mode VLAN: 30 (Inactive)`, et le port ne transmet rien. La correction consiste à créer le VLAN sur ce commutateur, pas à modifier le PC.
+> Quand un VLAN est supprimé du commutateur, à la main ou par une mise à jour VTP, ses ports ne sont pas déplacés : Cisco indique qu'ils deviennent inactifs et le restent jusqu'à leur affectation à un autre VLAN. La sortie affiche alors le VLAN **`(Inactive)`**, par exemple `Access Mode VLAN: 30 (Inactive)`, et le port ne transmet rien. La correction consiste à recréer le VLAN sur ce commutateur, pas à modifier le PC.
+>
+> Le cas inverse ne se produit pas en ligne de commande : sur un Catalyst 9300, `switchport access vlan 30` pour un VLAN qui n'existe pas crée le VLAN 30. Cisco fait une exception, les modèles d'interface (*interface templates*), où le VLAN doit être créé d'abord. Un port inactif indique donc un VLAN supprimé, ou un modèle appliqué avant que son VLAN existe.
 
 ## Étape 3 — Vérifier la liaison trunk vers le commutateur montant
 
