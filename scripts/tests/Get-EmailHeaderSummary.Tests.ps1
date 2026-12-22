@@ -96,6 +96,18 @@ Describe 'Get-EmailHeaderSummary.ps1' {
         $result.Findings -join "`n" | Should -Not -Match 'Reply-To domain'
     }
 
+    It 'flags a Reply-To in another domain under the same country second level' {
+        $lines = ($script:CleanHeaders -replace 'billing@contoso\.com', 'billing@contoso.co.uk') -replace '^Reply-To: .*$', 'Reply-To: billing@fabrikam.co.uk'
+        $result = Invoke-Summary -Lines $lines
+        $result.Findings -join "`n" | Should -Match 'Reply-To domain \(fabrikam\.co\.uk\) differs from the From domain \(contoso\.co\.uk\)'
+    }
+
+    It 'does not flag a subdomain under a country second level' {
+        $lines = ($script:CleanHeaders -replace 'billing@contoso\.com', 'billing@contoso.co.uk') -replace '^Reply-To: .*$', 'Reply-To: replies@mail.contoso.co.uk'
+        $result = Invoke-Summary -Lines $lines
+        $result.Findings -join "`n" | Should -Not -Match 'Reply-To domain'
+    }
+
     It 'accepts bestguesspass as a DMARC result' {
         $lines = $script:CleanHeaders -replace 'dmarc=pass', 'dmarc=bestguesspass'
         $result = Invoke-Summary -Lines $lines
