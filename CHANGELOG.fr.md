@@ -10,6 +10,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 
 ### Ajouté
 
+- 17 Dépannage des VLAN et des liaisons trunk : `Compare-TrunkOutput.ps1`, une comparaison hors ligne de la sortie de `show interfaces trunk` des deux extrémités d'une liaison trunk, qui trouve une incohérence de VLAN natif, les VLAN autorisés à une seule extrémité et le bloc où un VLAN disparaît, avec 19 tests Pester sur des exemples de texte inventés ; la vérification `show vtp status` avant de créer un VLAN ; le mode DTP par défaut du Catalyst 9300, la règle du même domaine VTP pour DTP, l'avertissement de Cisco sur les boucles en cas de VLAN natif différent, et les valeurs par défaut d'une liaison trunk et la syntaxe des listes de VLAN.
+- Tests Pester pour `Get-EmailHeaderSummary.ps1` (runbook 14) et `Test-RestoredFiles.ps1` (runbook 13), lancés sous PowerShell 7 et Windows PowerShell 5.1 comme les autres tests.
 - 16 Dépannage DNS et DHCP : `Get-DnsDhcpStatus.ps1`, un rapport en lecture seule du bail, des paramètres DNS, du fichier `hosts` et des tests de noms, avec 21 tests Pester qui ne touchent jamais au vrai poste ni au réseau ; un tableau des ID d'événements du client DHCP ; les codes d'erreur qui distinguent un nom inexistant d'un serveur muet.
 - 18 L'Observateur d'événements de Windows, ID d'événements courants : connexions Wi-Fi échouées (8002), événements du client DHCP, et la façon de chercher tout autre ID avec `Get-WinEvent -ListProvider`.
 - Workflow de données personnelles (`personal-data.yml`) : échoue sur une adresse courriel autre que le contact public et les domaines d'exemple, sur une adresse de VPN maillé, ou sur un motif privé du secret facultatif `PRIVATE_PATTERNS`, dans n'importe quel fichier suivi ; n'affiche que le fichier et la ligne.
@@ -54,6 +56,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 ### Corrigé
 
 - Le runbook 16 (Dépannage DNS et DHCP) et l'aide-mémoire du runbook 04 disaient que `Resolve-DnsName -DnsOnly -NoHostsFile` ignore le cache du résolveur. La référence de Microsoft ne le dit pas : le runbook lit maintenant le cache avec `-CacheOnly` et le vide avant le test.
+- Le runbook 17 (Dépannage des VLAN et des liaisons trunk) disait qu'un port affecté à un VLAN qui n'existe pas affiche `(Inactive)`. Le guide des VLAN du Catalyst 9300 indique que cette commande crée le VLAN, sauf avec les modèles d'interface, et que les ports deviennent inactifs quand leur VLAN est supprimé : la note le dit maintenant.
+- `Get-EmailHeaderSummary.ps1` comparait les domaines par leurs deux dernières étiquettes seulement : un Reply-To dans `fabrikam.co.uk` semblait donc du même domaine qu'un From dans `contoso.co.uk`, sans signal d'alerte. Il garde maintenant trois étiquettes sous les deuxièmes niveaux de pays courants (`co.uk`, `com.au` et semblables).
 
 ## [1.0.0] - 2026-11-02
 

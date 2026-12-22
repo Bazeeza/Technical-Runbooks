@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- 17 VLAN and Trunk Troubleshooting: `Compare-TrunkOutput.ps1`, an offline comparison of the `show interfaces trunk` output of both ends of a trunk that finds a native VLAN mismatch, the VLANs allowed on one end only and the block where a VLAN goes missing, with 19 Pester tests on made-up sample text; the `show vtp status` check before creating a VLAN; the Catalyst 9300 default DTP mode, the same VTP domain rule of DTP, Cisco's loop warning for a native VLAN mismatch, and the trunk defaults and VLAN list syntax.
+- Pester tests for `Get-EmailHeaderSummary.ps1` (runbook 14) and `Test-RestoredFiles.ps1` (runbook 13), run on PowerShell 7 and Windows PowerShell 5.1 like the other tests.
 - 16 DNS and DHCP Troubleshooting: `Get-DnsDhcpStatus.ps1`, a read-only report of the lease, the DNS settings, the `hosts` file and the name tests, with 21 Pester tests that never touch the real computer or the network; a table of the DHCP client event IDs; the error codes that tell a missing name from a silent server.
 - 18 Windows Event Viewer, common event IDs: failed Wi-Fi connections (8002), DHCP client events, and how to look up any other ID with `Get-WinEvent -ListProvider`.
 - Personal data workflow (`personal-data.yml`): fails on an e-mail address outside the public contact and the example domains, on a mesh VPN address, or on a private pattern from the optional `PRIVATE_PATTERNS` secret, in any tracked file; prints only the file and line.
@@ -54,6 +56,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - 16 DNS and DHCP Troubleshooting and the runbook 04 cheat sheet said that `Resolve-DnsName -DnsOnly -NoHostsFile` skips the resolver cache. The Microsoft reference does not say so: the runbook now reads the cache with `-CacheOnly` and clears it before the test.
+- 17 VLAN and Trunk Troubleshooting said that a port set to a VLAN that does not exist shows `(Inactive)`. The Catalyst 9300 VLAN guide states that this command creates the VLAN, except through interface templates, and that ports become inactive when their VLAN is deleted: the note now says so.
+- `Get-EmailHeaderSummary.ps1` compared domains by their last two labels only, so a Reply-To in `fabrikam.co.uk` looked like the same domain as a From in `contoso.co.uk` and raised no red flag. It now keeps three labels under the common country second levels (`co.uk`, `com.au` and similar).
 
 ## [1.0.0] - 2026-11-02
 
