@@ -34,6 +34,11 @@
 
 A port in the wrong VLAN looks perfect from the PC: the link is up, the LEDs blink, and yet the PC gets an address from the wrong subnet, or `169.254.x.x`, or nothing works. The same happens to a whole floor when a trunk stops carrying its VLAN. This runbook follows the VLAN hop by hop with `show` commands, so the broken link is found with proof. The configuration commands are given for the network team; the examples use the VLANs of the [switch baseline](../11-Cisco-Switch-Baseline/README.md).
 
+Companion files:
+
+- [Trunk negotiation and the native VLAN](TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md): why a trunk does not come up, DTP modes, native VLAN mismatches.
+- [`Compare-TrunkOutput.ps1`](Compare-TrunkOutput.ps1): offline comparison of the `show interfaces trunk` output of both ends, for steps 3 and 4.
+
 ## Prerequisites
 
 - [ ] Console or SSH access to the access switch and its uplink switch; privileged EXEC (`enable`) for `show running-config`, `show logging` and any change
@@ -166,6 +171,33 @@ Then apply only the fix that matches the finding:
 > `switchport trunk allowed vlan 10` **without** `add` replaces the whole list with VLAN 10 alone: every other VLAN, including the management VLAN of the switch, is cut off at once. Always use `add` or `remove` on a trunk in service, and read the result with `show interfaces trunk` before leaving.
 
 **Expected result:** after the fix, steps 1 to 5 pass, and the PC gets an address in its VLAN after `ipconfig /renew`.
+
+## Automated check
+
+Steps 3 and 4 ask you to read two long outputs side by side. [`Compare-TrunkOutput.ps1`](Compare-TrunkOutput.ps1) does that comparison on a workstation, from text you have already copied: it never connects to a switch.
+
+1. On each switch, run `terminal length 0` (no `--More--` pauses for this session), then `show interfaces trunk`.
+2. Save each output in a text file, for example `access-trunk.txt` and `dist-trunk.txt`. A whole session log also works: only the four blocks of `show interfaces trunk` are read.
+3. Run the script with the uplink port of each end and the VLAN of the user:
+
+```powershell
+.\Compare-TrunkOutput.ps1 -LocalPath .\access-trunk.txt -RemotePath .\dist-trunk.txt -LocalPort Gi1/0/25 -RemotePort Gi1/0/3 -Vlan 10
+.\Compare-TrunkOutput.ps1 -LocalPath .\access-trunk.txt -RemotePath .\dist-trunk.txt -OutputPath .\trunk-report.txt
+```
+
+The port names may be short or long (`Gi1/0/25` or `GigabitEthernet1/0/25`). They are optional when a file lists only one trunk port. If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`. A copy downloaded with a browser stays blocked: read the script first, then run `Unblock-File .\Compare-TrunkOutput.ps1`.
+
+| Part of the report | What it holds |
+|---|---|
+| **Local end / Remote end** | Mode, encapsulation, status, native VLAN, and the allowed, active and forwarding VLANs of the port |
+| **Allowed on one end only** | The VLANs that one end allows and the other does not: they do not cross the trunk |
+| **VLANs followed** | For each `-Vlan`, whether it is allowed, active and forwarding on each end |
+| **Findings** | The first block where each VLAN goes missing, a native VLAN mismatch, a port that is not trunking, and the step to read next |
+
+The findings follow the order of step 3: a VLAN that is **not allowed** needs `allowed vlan add`; **allowed but not active** means the VLAN does not exist on that switch (step 2); **active but not forwarding** points to spanning tree or pruning. The script reads only what the switches printed, so it cannot see the access port or the gateway: steps 2 and 5 stay manual.
+
+> [!NOTE]
+> The outputs and the report contain the internal port and VLAN plan of the site: attach them to the ticket, do not post them publicly.
 
 ---
 

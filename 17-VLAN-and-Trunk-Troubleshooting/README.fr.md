@@ -34,6 +34,11 @@
 
 Vu du PC, un port dans le mauvais VLAN semble parfait : le lien est actif, les voyants clignotent, et pourtant le PC reçoit une adresse du mauvais sous-réseau, ou `169.254.x.x`, ou rien ne fonctionne. La même chose arrive à tout un étage quand une liaison trunk cesse de transporter son VLAN. Ce runbook suit le VLAN saut par saut avec des commandes `show`, pour trouver le maillon rompu avec des preuves. Les commandes de configuration sont données pour l'équipe réseau ; les exemples utilisent les VLAN de la [configuration de base du commutateur](../11-Cisco-Switch-Baseline/README.fr.md).
 
+Fichiers associés :
+
+- [Négociation des liaisons trunk et VLAN natif](TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) : pourquoi une liaison trunk ne monte pas, modes DTP, incohérences de VLAN natif.
+- [`Compare-TrunkOutput.ps1`](Compare-TrunkOutput.ps1) : comparaison hors ligne de la sortie de `show interfaces trunk` des deux extrémités, pour les étapes 3 et 4.
+
 ## Prérequis
 
 - [ ] Un accès console ou SSH au commutateur d'accès et à son commutateur montant ; le mode EXEC privilégié (`enable`) pour `show running-config`, `show logging` et toute modification
@@ -166,6 +171,33 @@ Appliquer ensuite seulement la correction qui correspond au constat :
 > `switchport trunk allowed vlan 10` **sans** `add` remplace toute la liste par le seul VLAN 10 : tous les autres VLAN, y compris le VLAN de gestion du commutateur, sont coupés d'un coup. Toujours utiliser `add` ou `remove` sur une liaison trunk en service, et lire le résultat avec `show interfaces trunk` avant de partir.
 
 **Résultat attendu :** après la correction, les étapes 1 à 5 réussissent, et le PC obtient une adresse dans son VLAN après `ipconfig /renew`.
+
+## Vérification automatisée
+
+Les étapes 3 et 4 demandent de lire deux longues sorties côte à côte. [`Compare-TrunkOutput.ps1`](Compare-TrunkOutput.ps1) fait cette comparaison sur un poste de travail, à partir du texte déjà copié : il ne se connecte jamais à un commutateur.
+
+1. Sur chaque commutateur, lancer `terminal length 0` (pas de pause `--More--` pour cette session), puis `show interfaces trunk`.
+2. Enregistrer chaque sortie dans un fichier texte, par exemple `access-trunk.txt` et `dist-trunk.txt`. Un journal de session complet fonctionne aussi : seuls les quatre blocs de `show interfaces trunk` sont lus.
+3. Lancer le script avec le port montant de chaque extrémité et le VLAN de l'utilisateur :
+
+```powershell
+.\Compare-TrunkOutput.ps1 -LocalPath .\access-trunk.txt -RemotePath .\dist-trunk.txt -LocalPort Gi1/0/25 -RemotePort Gi1/0/3 -Vlan 10
+.\Compare-TrunkOutput.ps1 -LocalPath .\access-trunk.txt -RemotePath .\dist-trunk.txt -OutputPath .\trunk-report.txt
+```
+
+Les noms de port peuvent être courts ou longs (`Gi1/0/25` ou `GigabitEthernet1/0/25`). Ils sont facultatifs quand un fichier ne liste qu'un seul port trunk. Si la stratégie d'exécution refuse le fichier, autoriser les scripts pour cette fenêtre seulement : `Set-ExecutionPolicy -Scope Process RemoteSigned`. Une copie téléchargée avec un navigateur reste bloquée : lire d'abord le script, puis lancer `Unblock-File .\Compare-TrunkOutput.ps1`.
+
+| Partie du rapport | Ce qu'elle contient |
+|---|---|
+| **Local end / Remote end** | Mode, encapsulation, état, VLAN natif, et les VLAN autorisés, actifs et transmis du port |
+| **Allowed on one end only** | Les VLAN qu'une extrémité autorise et l'autre non : ils ne traversent pas la liaison trunk |
+| **VLANs followed** | Pour chaque `-Vlan`, s'il est autorisé, actif et transmis à chaque extrémité |
+| **Findings** | Le premier bloc où chaque VLAN disparaît, une incohérence de VLAN natif, un port qui n'est pas en trunk, et l'étape à lire ensuite |
+
+Les constats suivent l'ordre de l'étape 3 : un VLAN **non autorisé** demande `allowed vlan add` ; **autorisé mais pas actif** signifie que le VLAN n'existe pas sur ce commutateur (étape 2) ; **actif mais pas transmis** désigne le spanning tree ou l'élagage. Le script ne lit que ce que les commutateurs ont affiché : il ne voit donc ni le port d'accès ni la passerelle, et les étapes 2 et 5 restent manuelles.
+
+> [!NOTE]
+> Les sorties et le rapport contiennent le plan des ports et des VLAN du site : les joindre au billet, ne pas les publier.
 
 ---
 
