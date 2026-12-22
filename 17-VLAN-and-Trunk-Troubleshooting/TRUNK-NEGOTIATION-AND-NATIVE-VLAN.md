@@ -92,7 +92,8 @@ show spanning-tree inconsistentports
 The native VLAN is the only VLAN sent **untagged** on the trunk. If one end uses 998 and the other 1, untagged frames leave the first switch from VLAN 998 and enter the second switch in VLAN 1: the two VLANs are joined by accident. That is why the two ends must match:
 
 - CDP reports the mismatch with a `%CDP-4-NATIVE_VLAN_MISMATCH` log message;
-- spanning tree can also put the port in an inconsistent state for the VLANs concerned, listed by `show spanning-tree inconsistentports`, and stop forwarding them until the ends agree.
+- spanning tree can also put the port in an inconsistent state for the VLANs concerned, listed by `show spanning-tree inconsistentports`, and stop forwarding them until the ends agree;
+- the Cisco trunk guide lists a matching native VLAN as a prerequisite of every 802.1Q trunk, and warns that a native VLAN that differs between the two ends can result in **spanning-tree loops**. A mismatch is therefore fixed in the same change window, not left for later.
 
 ```mermaid
 flowchart LR

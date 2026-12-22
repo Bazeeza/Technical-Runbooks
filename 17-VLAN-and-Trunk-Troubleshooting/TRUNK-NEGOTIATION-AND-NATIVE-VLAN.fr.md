@@ -92,7 +92,8 @@ show spanning-tree inconsistentports
 Le VLAN natif est le seul VLAN envoyé **sans étiquette** sur la liaison trunk. Si une extrémité utilise 998 et l'autre 1, les trames non étiquetées quittent le premier commutateur depuis le VLAN 998 et entrent dans le second commutateur dans le VLAN 1 : les deux VLAN sont reliés par accident. C'est pourquoi les deux extrémités doivent concorder :
 
 - CDP signale l'incohérence par un message de journal `%CDP-4-NATIVE_VLAN_MISMATCH` ;
-- le spanning tree peut aussi placer le port dans un état incohérent pour les VLAN concernés, listés par `show spanning-tree inconsistentports`, et cesser de les transmettre jusqu'à ce que les extrémités concordent.
+- le spanning tree peut aussi placer le port dans un état incohérent pour les VLAN concernés, listés par `show spanning-tree inconsistentports`, et cesser de les transmettre jusqu'à ce que les extrémités concordent ;
+- le guide des liaisons trunk de Cisco fait d'un VLAN natif identique un prérequis de toute liaison trunk 802.1Q, et avertit qu'un VLAN natif différent aux deux extrémités peut provoquer des **boucles de spanning tree**. Une incohérence se corrige donc dans la même fenêtre de changement, pas plus tard.
 
 ```mermaid
 flowchart LR
