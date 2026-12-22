@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens réseau débutants avec un accès en lecture aux commutateurs, techniciens du soutien technique qui font l'escalade d'une panne réseau. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · Cisco IOS CLI |
-| **Référence** | [Cisco: Configuring VLANs, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VLAN Trunks, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) |
+| **Référence** | [Cisco: Configuring VLANs, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VLAN Trunks, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VTP, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vtp.html) |
 
 ---
 
@@ -102,6 +102,9 @@ show vlan brief
 >
 > Le cas inverse ne se produit pas en ligne de commande : sur un Catalyst 9300, `switchport access vlan 30` pour un VLAN qui n'existe pas crée le VLAN 30. Cisco fait une exception, les modèles d'interface (*interface templates*), où le VLAN doit être créé d'abord. Un port inactif indique donc un VLAN supprimé, ou un modèle appliqué avant que son VLAN existe.
 
+> [!TIP]
+> Avant de créer un VLAN manquant, lancer `show vtp status` et lire **VTP Operating Mode** et **VTP Domain Name**. Le mode serveur VTP est le mode par défaut, mais sur un **client** VTP on ne peut ni créer, ni modifier, ni supprimer de VLAN : le VLAN se crée sur le serveur VTP du domaine. Les VLAN de la plage étendue (1006 à 4094) ne sont pas enregistrés dans la base de données des VLAN et ne sont pas reconnus par VTP, sauf si le commutateur utilise VTP version 3.
+
 ## Étape 3 — Vérifier la liaison trunk vers le commutateur montant
 
 ```text
@@ -155,7 +158,7 @@ Appliquer ensuite seulement la correction qui correspond au constat :
 | Constat | Correction |
 |---|---|
 | Port d'accès dans le mauvais VLAN | `interface Gi1/0/7` puis `switchport access vlan 10` |
-| VLAN absent de la base de données des VLAN | `vlan 10` puis `name USERS` sur ce commutateur |
+| VLAN absent de la base de données des VLAN | `vlan 10` puis `name USERS` sur ce commutateur, ou sur le serveur VTP du domaine quand `show vtp status` indique un client VTP |
 | VLAN absent de la liste des VLAN autorisés de la liaison trunk | `interface Gi1/0/25` puis `switchport trunk allowed vlan add 10`, sur **chaque** extrémité où il manque |
 | VLAN natif différent entre les deux extrémités | `switchport trunk native vlan 998` sur l'extrémité erronée, selon la norme du site |
 
@@ -201,6 +204,7 @@ show interfaces <port> switchport : Operational Mode, Access Mode VLAN, Voice VL
 Port montant et voisin               : show cdp neighbors <port> detail
 show interfaces trunk         : blocs allowed / active / forwarding pour le VLAN, aux deux extrémités
 État de la SVI                       : show ip interface brief | include Vlan
+VTP                                  : show vtp status, VTP Operating Mode et VTP Domain Name
 Actions déjà faites                  :
 ```
 

@@ -16,7 +16,7 @@
 | **Receiver** | Field technicians and junior network technicians with read access to the switches, help desk technicians escalating a network fault. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS CLI |
-| **Reference** | [Cisco: Configuring VLANs, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VLAN Trunks, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) |
+| **Reference** | [Cisco: Configuring VLANs, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VLAN Trunks, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VTP, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vtp.html) |
 
 ---
 
@@ -102,6 +102,9 @@ show vlan brief
 >
 > The reverse case does not happen from the command line: on a Catalyst 9300, `switchport access vlan 30` for a VLAN that does not exist creates VLAN 30. Cisco makes one exception, interface templates, where the VLAN must be created first. An inactive port therefore points to a VLAN that was deleted, or to a template applied before its VLAN existed.
 
+> [!TIP]
+> Before creating a missing VLAN, run `show vtp status` and read **VTP Operating Mode** and **VTP Domain Name**. VTP server is the default mode, but on a VTP **client** you cannot create, change or delete VLANs: the VLAN is created on the VTP server of the domain. Extended range VLANs (1006 to 4094) are not saved in the VLAN database and are not recognized by VTP unless the switch runs VTP version 3.
+
 ## Step 3 — Check the trunk to the uplink switch
 
 ```text
@@ -155,7 +158,7 @@ Then apply only the fix that matches the finding:
 | Finding | Fix |
 |---|---|
 | Access port in the wrong VLAN | `interface Gi1/0/7` then `switchport access vlan 10` |
-| VLAN missing from the VLAN database | `vlan 10` then `name USERS` on that switch |
+| VLAN missing from the VLAN database | `vlan 10` then `name USERS` on that switch, or on the VTP server of the domain when `show vtp status` shows a VTP client |
 | VLAN missing from the trunk's allowed list | `interface Gi1/0/25` then `switchport trunk allowed vlan add 10`, on **each** end that misses it |
 | Native VLAN differs between the two ends | `switchport trunk native vlan 998` on the end that is wrong, according to the site standard |
 
@@ -201,6 +204,7 @@ show interfaces <port> switchport : Operational Mode, Access Mode VLAN, Voice VL
 Uplink port and neighbor      : show cdp neighbors <port> detail
 show interfaces trunk         : allowed / active / forwarding blocks for the VLAN, both ends
 SVI state                     : show ip interface brief | include Vlan
+VTP                           : show vtp status, VTP Operating Mode and VTP Domain Name
 Actions already done          :
 ```
 
