@@ -16,7 +16,7 @@
 | **Receiver** | Field technicians and junior network technicians with read access to the switches, help desk technicians escalating a network fault. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS CLI |
-| **Reference** | [Cisco: Configuring VLANs, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VLAN Trunks, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) |
+| **Reference** | [Cisco: Configuring VLANs, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VLAN Trunks, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VTP, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vtp.html) |
 
 ---
 
@@ -25,7 +25,7 @@
 >
 > - Follow the VLAN hop by hop with `show` commands, from the access port to the VLAN database, the trunk on both ends and the gateway, and fix only the link that breaks the chain.
 > - A VLAN works only when every link of the chain carries it: the access port is in it, the VLAN exists on each switch, each trunk allows it, and its gateway interface is up.
-> - A port set to a VLAN that does not exist on the switch shows `(Inactive)` and forwards nothing: the fix is to create the VLAN on that switch, not to change the PC.
+> - A port whose VLAN was deleted from the switch stays assigned to it and shows `(Inactive)`: it forwards nothing, and the fix is to create the VLAN again on that switch, not to change the PC.
 > - Run `show interfaces trunk` on both ends of each trunk: the VLAN must appear in all three VLAN blocks, with the same native VLAN.
 > - Save the interface configuration in the ticket before any change, and never use `switchport trunk allowed vlan 10` without `add` on a trunk in service, because it replaces the whole list.
 > - After the fix, steps 1 to 5 pass, the PC gets an address in its VLAN after `ipconfig /renew`, and the configuration is saved with `copy running-config startup-config`.
@@ -33,6 +33,11 @@
 ## Objective
 
 A port in the wrong VLAN looks perfect from the PC: the link is up, the LEDs blink, and yet the PC gets an address from the wrong subnet, or `169.254.x.x`, or nothing works. The same happens to a whole floor when a trunk stops carrying its VLAN. This runbook follows the VLAN hop by hop with `show` commands, so the broken link is found with proof. The configuration commands are given for the network team; the examples use the VLANs of the [switch baseline](../11-Cisco-Switch-Baseline/README.md).
+
+Companion files:
+
+- [Trunk negotiation and the native VLAN](TRUNK-NEGOTIATION-AND-NATIVE-VLAN.md): why a trunk does not come up, DTP modes, native VLAN mismatches.
+- [`Compare-TrunkOutput.ps1`](Compare-TrunkOutput.ps1): offline comparison of the `show interfaces trunk` output of both ends, for steps 3 and 4.
 
 ## Prerequisites
 
@@ -98,7 +103,12 @@ show vlan brief
 **Expected result:** the access VLAN is the one expected for this jack, and `show vlan brief` lists that VLAN as `active` with this port in its line.
 
 > [!NOTE]
-> If the port is set to a VLAN that does not exist in the switch's VLAN database, the output shows it as **`(Inactive)`**, for example `Access Mode VLAN: 30 (Inactive)`, and the port forwards nothing. The fix is to create the VLAN on that switch, not to change the PC.
+> When a VLAN is deleted from the switch, by hand or by a VTP update, its ports are not moved: Cisco states that they become inactive and stay inactive until they are assigned to another VLAN. The output then shows the VLAN as **`(Inactive)`**, for example `Access Mode VLAN: 30 (Inactive)`, and the port forwards nothing. The fix is to create the VLAN again on that switch, not to change the PC.
+>
+> The reverse case does not happen from the command line: on a Catalyst 9300, `switchport access vlan 30` for a VLAN that does not exist creates VLAN 30. Cisco makes one exception, interface templates, where the VLAN must be created first. An inactive port therefore points to a VLAN that was deleted, or to a template applied before its VLAN existed.
+
+> [!TIP]
+> Before creating a missing VLAN, run `show vtp status` and read **VTP Operating Mode** and **VTP Domain Name**. VTP server is the default mode, but on a VTP **client** you cannot create, change or delete VLANs: the VLAN is created on the VTP server of the domain. Extended range VLANs (1006 to 4094) are not saved in the VLAN database and are not recognized by VTP unless the switch runs VTP version 3.
 
 ## Step 3 — Check the trunk to the uplink switch
 
@@ -153,7 +163,7 @@ Then apply only the fix that matches the finding:
 | Finding | Fix |
 |---|---|
 | Access port in the wrong VLAN | `interface Gi1/0/7` then `switchport access vlan 10` |
-| VLAN missing from the VLAN database | `vlan 10` then `name USERS` on that switch |
+| VLAN missing from the VLAN database | `vlan 10` then `name USERS` on that switch, or on the VTP server of the domain when `show vtp status` shows a VTP client |
 | VLAN missing from the trunk's allowed list | `interface Gi1/0/25` then `switchport trunk allowed vlan add 10`, on **each** end that misses it |
 | Native VLAN differs between the two ends | `switchport trunk native vlan 998` on the end that is wrong, according to the site standard |
 
@@ -161,6 +171,33 @@ Then apply only the fix that matches the finding:
 > `switchport trunk allowed vlan 10` **without** `add` replaces the whole list with VLAN 10 alone: every other VLAN, including the management VLAN of the switch, is cut off at once. Always use `add` or `remove` on a trunk in service, and read the result with `show interfaces trunk` before leaving.
 
 **Expected result:** after the fix, steps 1 to 5 pass, and the PC gets an address in its VLAN after `ipconfig /renew`.
+
+## Automated check
+
+Steps 3 and 4 ask you to read two long outputs side by side. [`Compare-TrunkOutput.ps1`](Compare-TrunkOutput.ps1) does that comparison on a workstation, from text you have already copied: it never connects to a switch.
+
+1. On each switch, run `terminal length 0` (no `--More--` pauses for this session), then `show interfaces trunk`.
+2. Save each output in a text file, for example `access-trunk.txt` and `dist-trunk.txt`. A whole session log also works: only the four blocks of `show interfaces trunk` are read.
+3. Run the script with the uplink port of each end and the VLAN of the user:
+
+```powershell
+.\Compare-TrunkOutput.ps1 -LocalPath .\access-trunk.txt -RemotePath .\dist-trunk.txt -LocalPort Gi1/0/25 -RemotePort Gi1/0/3 -Vlan 10
+.\Compare-TrunkOutput.ps1 -LocalPath .\access-trunk.txt -RemotePath .\dist-trunk.txt -OutputPath .\trunk-report.txt
+```
+
+The port names may be short or long (`Gi1/0/25` or `GigabitEthernet1/0/25`). They are optional when a file lists only one trunk port. If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`. A copy downloaded with a browser stays blocked: read the script first, then run `Unblock-File .\Compare-TrunkOutput.ps1`.
+
+| Part of the report | What it holds |
+|---|---|
+| **Local end / Remote end** | Mode, encapsulation, status, native VLAN, and the allowed, active and forwarding VLANs of the port |
+| **Allowed on one end only** | The VLANs that one end allows and the other does not: they do not cross the trunk |
+| **VLANs followed** | For each `-Vlan`, whether it is allowed, active and forwarding on each end |
+| **Findings** | The first block where each VLAN goes missing, a native VLAN mismatch, a port that is not trunking, and the step to read next |
+
+The findings follow the order of step 3: a VLAN that is **not allowed** needs `allowed vlan add`; **allowed but not active** means the VLAN does not exist on that switch (step 2); **active but not forwarding** points to spanning tree or pruning. The script reads only what the switches printed, so it cannot see the access port or the gateway: steps 2 and 5 stay manual.
+
+> [!NOTE]
+> The outputs and the report contain the internal port and VLAN plan of the site: attach them to the ticket, do not post them publicly.
 
 ---
 
@@ -199,6 +236,7 @@ show interfaces <port> switchport : Operational Mode, Access Mode VLAN, Voice VL
 Uplink port and neighbor      : show cdp neighbors <port> detail
 show interfaces trunk         : allowed / active / forwarding blocks for the VLAN, both ends
 SVI state                     : show ip interface brief | include Vlan
+VTP                           : show vtp status, VTP Operating Mode and VTP Domain Name
 Actions already done          :
 ```
 

@@ -179,6 +179,14 @@ Remplacer le nom du fournisseur par la **Source** de l'événement, telle que l'
 
 > [!NOTE]
 > Les sources plus anciennes, comme `EventLog` et `disk`, ne publient pas leurs définitions : une réponse vide ne veut pas dire que l'ID est erroné. Lire le message de l'événement, puis la documentation du fournisseur.
+>
+> Leurs textes sont tout de même sur le PC, dans le fichier de messages que le Registre indique pour chaque source : l'Observateur d'événements lit la description de ces événements dans ce fichier. Pour le trouver :
+>
+> ```powershell
+> Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\System\disk' -Name EventMessageFile
+> ```
+>
+> Pour `disk`, le fichier est `IoLogMsg.dll` ; pour `Tcpip`, `netevent.dll`.
 
 ---
 

@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens réseau débutants, étudiants en TI qui préparent des laboratoires de commutation. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · Cisco IOS CLI |
-| **Référence** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) |
+| **Référence** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VTP, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vtp.html) |
 
 ---
 
@@ -74,7 +74,9 @@ Deux cas surprennent :
 - **`dynamic auto` aux deux extrémités ne forme jamais de liaison trunk.** Chaque extrémité attend que l'autre le demande. Deux commutateurs neufs raccordés avec leurs réglages par défaut peuvent donc se retrouver avec un simple lien d'accès dans le VLAN 1.
 - **`trunk` face à `access`** donne un lien qui fonctionne à moitié : l'extrémité trunk étiquette les trames, l'extrémité accès n'attend pas d'étiquettes. Seul le trafic d'un VLAN passe, ce qui est plus difficile à diagnostiquer qu'un lien qui ne fonctionne pas du tout.
 
-Le mode par défaut d'un port dépend du modèle et de la version du logiciel : le lire avec l'étape 1 plutôt que de le supposer.
+Le mode par défaut d'un port dépend du modèle et de la version du logiciel : le lire avec l'étape 1 plutôt que de le supposer. Pour le Catalyst 9300, Cisco indique `dynamic auto` comme mode par défaut de toutes les interfaces Ethernet : deux de ces commutateurs reliés avec leurs réglages par défaut tombent dans le premier cas ci-dessus.
+
+DTP exige aussi que les deux commutateurs soient dans le **même domaine VTP** : Cisco indique que les interfaces doivent être dans le même domaine VTP pour négocier automatiquement la liaison trunk. Deux extrémités `dynamic desirable` dans des domaines VTP différents peuvent donc rester un lien d'accès. Comparer **VTP Domain Name** dans `show vtp status` sur les deux commutateurs ; une liaison trunk statique aux deux extrémités (étape 4) ne dépend pas de la négociation.
 
 > [!NOTE]
 > DTP n'existe que sur les commutateurs Cisco, et un port configuré avec `switchport nonegotiate` n'envoie aucune trame DTP. Face au commutateur d'un autre fabricant, ou à un port dont la négociation est désactivée, seul un `switchport mode trunk` statique aux deux extrémités forme la liaison trunk.
@@ -90,7 +92,8 @@ show spanning-tree inconsistentports
 Le VLAN natif est le seul VLAN envoyé **sans étiquette** sur la liaison trunk. Si une extrémité utilise 998 et l'autre 1, les trames non étiquetées quittent le premier commutateur depuis le VLAN 998 et entrent dans le second commutateur dans le VLAN 1 : les deux VLAN sont reliés par accident. C'est pourquoi les deux extrémités doivent concorder :
 
 - CDP signale l'incohérence par un message de journal `%CDP-4-NATIVE_VLAN_MISMATCH` ;
-- le spanning tree peut aussi placer le port dans un état incohérent pour les VLAN concernés, listés par `show spanning-tree inconsistentports`, et cesser de les transmettre jusqu'à ce que les extrémités concordent.
+- le spanning tree peut aussi placer le port dans un état incohérent pour les VLAN concernés, listés par `show spanning-tree inconsistentports`, et cesser de les transmettre jusqu'à ce que les extrémités concordent ;
+- le guide des liaisons trunk de Cisco fait d'un VLAN natif identique un prérequis de toute liaison trunk 802.1Q, et avertit qu'un VLAN natif différent aux deux extrémités peut provoquer des **boucles de spanning tree**. Une incohérence se corrige donc dans la même fenêtre de changement, pas plus tard.
 
 ```mermaid
 flowchart LR
@@ -102,7 +105,7 @@ flowchart LR
     J --> FIX["Aligner les deux extrémités<br/>sur la norme du site"]
 ```
 
-**Résultat attendu :** la colonne `Native vlan` de `show interfaces trunk` affiche la même valeur sur les deux commutateurs, aucun nouveau message d'incohérence, et aucun port incohérent.
+**Résultat attendu :** la colonne `Native vlan` de `show interfaces trunk` affiche la même valeur sur les deux commutateurs, aucun nouveau message d'incohérence, et aucun port incohérent. Pour comparer les deux extrémités à partir des sorties enregistrées, utiliser la [vérification automatisée du runbook 17](README.fr.md#vérification-automatisée) : elle signale une incohérence de VLAN natif et les VLAN autorisés à une seule extrémité.
 
 > [!WARNING]
 > La configuration de base déplace volontairement le VLAN natif vers un VLAN inutilisé (998). Un VLAN natif égal à un VLAN d'utilisateurs permet à un attaquant de ce VLAN d'envoyer des trames à double étiquette qui atteignent un autre VLAN (**saut de VLAN par double étiquetage**, *VLAN hopping by double tagging*). La correction d'une incohérence consiste à aligner les deux extrémités sur la norme du site, jamais à ramener la liaison trunk sur un VLAN d'utilisateurs.
@@ -132,6 +135,8 @@ Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Ca
 | `switchport trunk native vlan 998` | Le trafic non étiqueté aboutit dans un VLAN vide, le même aux deux extrémités |
 | `switchport trunk allowed vlan 10,20,99` | Seuls les VLAN dont ce commutateur a besoin traversent le lien |
 
+Sans les deux dernières lignes, les valeurs par défaut de Cisco s'appliquent : tous les VLAN de 1 à 4094 sont autorisés sur la liaison trunk, et le VLAN natif est le VLAN 1. Une liste de VLAN s'écrit **sans aucune espace** : des VLAN seuls séparés par des virgules, et des plages formées de deux numéros reliés par un trait d'union, le plus petit en premier, par exemple `10,20,30-35`.
+
 > [!WARNING]
 > La forme complète `allowed vlan 10,20,99` est destinée à une **nouvelle** liaison trunk. Sur une liaison trunk en service, une liste sans `add` remplace la liste existante et peut couper des VLAN encore utilisés : utiliser `switchport trunk allowed vlan add <vlan>` (voir l'[étape 6 du runbook](README.fr.md#étape-6--corriger-le-maillon-rompu-équipe-réseau)).
 
@@ -152,6 +157,7 @@ Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Ca
 | Symptôme | Cause probable | Correction |
 |---|---|---|
 | Port montant absent de `show interfaces trunk`, les deux extrémités en `dynamic auto` | Personne ne demande à former la liaison trunk | `switchport mode trunk` statique aux deux extrémités (étape 4) |
+| Le port montant ne passe pas en trunk alors qu'une extrémité est en `dynamic desirable` | Les deux commutateurs sont dans des domaines VTP différents, donc DTP ne négocie pas | Comparer `show vtp status` aux deux extrémités, puis liaison trunk statique aux deux extrémités (étape 4) |
 | `switchport mode trunk` refusé avec un message sur l'encapsulation | Modèle qui prend en charge ISL et 802.1Q | `switchport trunk encapsulation dot1q` d'abord |
 | Un seul VLAN fonctionne à travers le lien | `trunk` à une extrémité, `access` à l'autre | Mettre les deux extrémités en trunk |
 | `%CDP-4-NATIVE_VLAN_MISMATCH` | VLAN natif différent aux deux extrémités | Aligner sur la norme du site (étape 3) |

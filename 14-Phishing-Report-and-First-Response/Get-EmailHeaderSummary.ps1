@@ -70,11 +70,18 @@ begin {
 
     # The registrable part of a domain, good enough to compare two addresses:
     # mail.contoso.com and contoso.com both give contoso.com.
+    # Under many country codes, names are sold one level lower (contoso.co.uk, contoso.com.au):
+    # keep three labels there, or every .co.uk sender would look like the same domain. This
+    # short list covers the common cases; it is not the full public suffix list.
     function Get-BaseDomain {
         param([string]$Domain)
         if (-not $Domain) { return $null }
         $labels = $Domain.Split('.')
         if ($labels.Count -le 2) { return $Domain }
+        $secondLevel = @('ac', 'co', 'com', 'edu', 'gov', 'net', 'org')
+        if ($labels[-1].Length -eq 2 -and $secondLevel -contains $labels[-2]) {
+            return ($labels[-3..-1] -join '.')
+        }
         return ($labels[-2..-1] -join '.')
     }
 }

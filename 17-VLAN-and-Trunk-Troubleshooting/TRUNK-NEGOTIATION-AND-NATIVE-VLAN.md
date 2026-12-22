@@ -16,7 +16,7 @@
 | **Receiver** | Junior network technicians, IT students preparing for switching labs. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS CLI |
-| **Reference** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) |
+| **Reference** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VTP, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vtp.html) |
 
 ---
 
@@ -74,7 +74,9 @@ Two cases surprise people:
 - **`dynamic auto` on both ends never forms a trunk.** Each end waits for the other to ask. Two new switches connected with their default settings can therefore end up as a plain access link in VLAN 1.
 - **`trunk` facing `access`** gives a link that half works: the trunk end tags frames, the access end does not expect tags. Only the traffic of one VLAN gets through, which is harder to diagnose than a link that does not work at all.
 
-The default mode of a port depends on the model and the software version: read it with step 1 rather than assuming it.
+The default mode of a port depends on the model and the software version: read it with step 1 rather than assuming it. For the Catalyst 9300, Cisco gives `dynamic auto` as the default mode of all Ethernet interfaces: two of these switches linked with their default settings fall in the first case above.
+
+DTP also needs the two switches to be in the **same VTP domain**: Cisco states that the interfaces must be in the same VTP domain to autonegotiate trunking. Two `dynamic desirable` ends in different VTP domains can therefore stay an access link. Compare **VTP Domain Name** in `show vtp status` on both switches; a static trunk on both ends (step 4) does not rely on negotiation.
 
 > [!NOTE]
 > DTP exists only on Cisco switches, and a port set with `switchport nonegotiate` sends no DTP frames. Facing another vendor's switch, or a port with negotiation off, only a static `switchport mode trunk` on both ends forms the trunk.
@@ -90,7 +92,8 @@ show spanning-tree inconsistentports
 The native VLAN is the only VLAN sent **untagged** on the trunk. If one end uses 998 and the other 1, untagged frames leave the first switch from VLAN 998 and enter the second switch in VLAN 1: the two VLANs are joined by accident. That is why the two ends must match:
 
 - CDP reports the mismatch with a `%CDP-4-NATIVE_VLAN_MISMATCH` log message;
-- spanning tree can also put the port in an inconsistent state for the VLANs concerned, listed by `show spanning-tree inconsistentports`, and stop forwarding them until the ends agree.
+- spanning tree can also put the port in an inconsistent state for the VLANs concerned, listed by `show spanning-tree inconsistentports`, and stop forwarding them until the ends agree;
+- the Cisco trunk guide lists a matching native VLAN as a prerequisite of every 802.1Q trunk, and warns that a native VLAN that differs between the two ends can result in **spanning-tree loops**. A mismatch is therefore fixed in the same change window, not left for later.
 
 ```mermaid
 flowchart LR
@@ -102,7 +105,7 @@ flowchart LR
     J --> FIX["Align both ends<br/>on the site standard"]
 ```
 
-**Expected result:** the `Native vlan` column of `show interfaces trunk` shows the same value on both switches, no new mismatch message, and no inconsistent port.
+**Expected result:** the `Native vlan` column of `show interfaces trunk` shows the same value on both switches, no new mismatch message, and no inconsistent port. To compare the two ends from saved outputs, use the [automated check of runbook 17](README.md#automated-check): it reports a native VLAN mismatch and the VLANs allowed on one end only.
 
 > [!WARNING]
 > The baseline moves the native VLAN to an unused VLAN (998) on purpose. A native VLAN equal to a user VLAN lets an attacker in that VLAN send double-tagged frames that reach another VLAN (**VLAN hopping by double tagging**). The fix for a mismatch is to align both ends on the site standard, never to move the trunk back to a user VLAN.
@@ -132,6 +135,8 @@ On models that support both ISL and 802.1Q (for example Catalyst 3560 or 3750), 
 | `switchport trunk native vlan 998` | Untagged traffic lands in an empty VLAN, the same on both ends |
 | `switchport trunk allowed vlan 10,20,99` | Only the VLANs this switch needs cross the link |
 
+Without the last two lines, Cisco's defaults apply: every VLAN from 1 to 4094 is allowed on the trunk, and the native VLAN is VLAN 1. A VLAN list is written **without any space**: single VLANs separated by commas, and ranges as two numbers joined by a hyphen, the lower one first, for example `10,20,30-35`.
+
 > [!WARNING]
 > The full `allowed vlan 10,20,99` form is for a **new** trunk. On a trunk in service, a list without `add` replaces the existing one and can cut off VLANs still in use: use `switchport trunk allowed vlan add <vlan>` (see [step 6 of the runbook](README.md#step-6--fix-the-broken-link-network-team)).
 
@@ -152,6 +157,7 @@ On models that support both ISL and 802.1Q (for example Catalyst 3560 or 3750), 
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Uplink not listed by `show interfaces trunk`, both ends `dynamic auto` | Nobody asks to form the trunk | Static `switchport mode trunk` on both ends (step 4) |
+| Uplink not trunking although one end is `dynamic desirable` | The two switches are in different VTP domains, so DTP does not negotiate | Compare `show vtp status` on both ends, then static trunk on both ends (step 4) |
 | `switchport mode trunk` refused with an encapsulation message | Model that supports ISL and 802.1Q | `switchport trunk encapsulation dot1q` first |
 | Only one VLAN works across the link | `trunk` on one end, `access` on the other | Set both ends to trunk |
 | `%CDP-4-NATIVE_VLAN_MISMATCH` | Different native VLAN on the two ends | Align on the site standard (step 3) |

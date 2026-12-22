@@ -179,6 +179,14 @@ Replace the provider name with the **Source** of the event, as shown by `Provide
 
 > [!NOTE]
 > Older sources such as `EventLog` and `disk` do not publish their definitions: an empty answer does not mean that the ID is wrong. Read the message of the event, then the vendor's documentation.
+>
+> Their texts are still on the PC, in the message file that the registry names for each source: Event Viewer reads the description of these events from that file. To find it:
+>
+> ```powershell
+> Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\System\disk' -Name EventMessageFile
+> ```
+>
+> For `disk`, the file is `IoLogMsg.dll`; for `Tcpip`, `netevent.dll`.
 
 ---
 

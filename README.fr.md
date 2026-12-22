@@ -88,6 +88,7 @@
 | | ↳ [`Get-DnsDhcpStatus.ps1`](16-DNS-and-DHCP-Troubleshooting/Get-DnsDhcpStatus.ps1) | Produire un rapport du bail, des paramètres DNS, du fichier `hosts` et des tests de noms pour le billet, en lecture seule | Beginner | 1 min |
 | 17 | [**Dépannage des VLAN et des liaisons trunk (Cisco IOS)**](17-VLAN-and-Trunk-Troubleshooting/README.fr.md) | Suivre un VLAN du port d'accès jusqu'à la passerelle, trouver le maillon manquant, le corriger sans couper la liaison trunk | Intermediate | 10–30 min |
 | | ↳ [Négociation des liaisons trunk et VLAN natif](17-VLAN-and-Trunk-Troubleshooting/TRUNK-NEGOTIATION-AND-NATIVE-VLAN.fr.md) | Prévoir le résultat de DTP, corriger un VLAN natif différent aux deux extrémités, configurer une liaison trunk statique | Intermediate | 10–20 min |
+| | ↳ [`Compare-TrunkOutput.ps1`](17-VLAN-and-Trunk-Troubleshooting/Compare-TrunkOutput.ps1) | Comparer la sortie de `show interfaces trunk` des deux extrémités et trouver où un VLAN disparaît, hors ligne | Intermediate | 1 min |
 | 18 | [**L'Observateur d'événements de Windows pour le soutien technique**](18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) | Partir de l'heure du symptôme pour trouver le bon événement, filtrer avec `Get-WinEvent`, joindre au billet seulement les événements utiles | Beginner | 10–20 min |
 | | ↳ [ID d'événements courants pour le soutien technique](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md) | Distinguer un redémarrage prévu d'un plantage, lire les plantages d'applications et les événements de services, de disques, de réseau et d'ouverture de session | Beginner–Intermediate | 5–15 min |
 | 19 | [**Procédure de récupération BitLocker**](19-BitLocker-Recovery/README.fr.md) | Vérifier l'appelant, trouver la clé qui correspond à l'ID affiché à l'écran, la transmettre de façon sécuritaire, trouver la cause et remplacer la clé utilisée | Beginner–Intermediate | 10–20 min |
@@ -218,7 +219,7 @@ Technical-Runbooks/
 ├── 14-Phishing-Report-and-First-Response/   signaler, contenir, lire les en-têtes, Get-EmailHeaderSummary.ps1
 ├── 15-Microsoft-365-Outlook-Basics/         vérifications du compte, profils Outlook, boîtes partagées
 ├── 16-DNS-and-DHCP-Troubleshooting/         bail et client DNS, Get-DnsDhcpStatus.ps1, relais DHCP, enregistrements DNS
-├── 17-VLAN-and-Trunk-Troubleshooting/       du port d'accès à la passerelle, négociation trunk, VLAN natif
+├── 17-VLAN-and-Trunk-Troubleshooting/       du port d'accès à la passerelle, négociation trunk, VLAN natif, Compare-TrunkOutput.ps1
 ├── 18-Windows-Event-Viewer-for-Help-Desk/   filtrage avec Get-WinEvent, ID d'événements courants
 ├── 19-BitLocker-Recovery/                   clé de récupération par ID de clé, protecteurs, sauvegarde et remplacement
 ├── 20-Fiber-Optic-Basics/                   types de fibres et de connecteurs, nettoyage, polarité, bilan de perte
@@ -279,7 +280,7 @@ Chaque push et chaque pull request sont vérifiés automatiquement par GitHub Ac
 | **PSScriptAnalyzer** | Erreurs et avertissements PowerShell, comme des verbes non approuvés ou des variables inutilisées ([paramètres](PSScriptAnalyzerSettings.psd1)) |
 | **Windows PowerShell 5.1** | Scripts qui ne seraient pas analysés par le shell par défaut de Windows 11 |
 | **Test-ReadmePair** | Documents sans leur jumelle française (`-RequireTwin`, puisque tous les documents hors de `archive/` sont traduits), documents sans leurs boutons de langue, et liens relatifs vers un fichier absent ([script](scripts/Test-ReadmePair.ps1), [guide de style](docs/STYLE.fr.md)) |
-| **Pester** | Régressions dans les scripts du dépôt, testées sous PowerShell 7 et Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1)) |
+| **Pester** | Régressions dans les scripts du dépôt, testées sous PowerShell 7 et Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1), [Compare-TrunkOutput](scripts/tests/Compare-TrunkOutput.Tests.ps1), [Get-EmailHeaderSummary](scripts/tests/Get-EmailHeaderSummary.Tests.ps1), [Test-RestoredFiles](scripts/tests/Test-RestoredFiles.Tests.ps1)) |
 | **Données personnelles** | Adresses courriel autres que le contact public et les domaines d'exemple (`example.*`, `contoso`), adresses de VPN maillé (`100.64/10`), et motifs privés facultatifs gardés dans un secret du dépôt ; seuls le fichier et la ligne sont affichés ([workflow](.github/workflows/personal-data.yml)) |
 
 ## Contribuer
