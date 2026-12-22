@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens réseau débutants, étudiants en TI qui préparent des laboratoires de commutation. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · Cisco IOS CLI |
-| **Référence** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) |
+| **Référence** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VTP, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vtp.html) |
 
 ---
 
@@ -74,7 +74,9 @@ Deux cas surprennent :
 - **`dynamic auto` aux deux extrémités ne forme jamais de liaison trunk.** Chaque extrémité attend que l'autre le demande. Deux commutateurs neufs raccordés avec leurs réglages par défaut peuvent donc se retrouver avec un simple lien d'accès dans le VLAN 1.
 - **`trunk` face à `access`** donne un lien qui fonctionne à moitié : l'extrémité trunk étiquette les trames, l'extrémité accès n'attend pas d'étiquettes. Seul le trafic d'un VLAN passe, ce qui est plus difficile à diagnostiquer qu'un lien qui ne fonctionne pas du tout.
 
-Le mode par défaut d'un port dépend du modèle et de la version du logiciel : le lire avec l'étape 1 plutôt que de le supposer.
+Le mode par défaut d'un port dépend du modèle et de la version du logiciel : le lire avec l'étape 1 plutôt que de le supposer. Pour le Catalyst 9300, Cisco indique `dynamic auto` comme mode par défaut de toutes les interfaces Ethernet : deux de ces commutateurs reliés avec leurs réglages par défaut tombent dans le premier cas ci-dessus.
+
+DTP exige aussi que les deux commutateurs soient dans le **même domaine VTP** : Cisco indique que les interfaces doivent être dans le même domaine VTP pour négocier automatiquement la liaison trunk. Deux extrémités `dynamic desirable` dans des domaines VTP différents peuvent donc rester un lien d'accès. Comparer **VTP Domain Name** dans `show vtp status` sur les deux commutateurs ; une liaison trunk statique aux deux extrémités (étape 4) ne dépend pas de la négociation.
 
 > [!NOTE]
 > DTP n'existe que sur les commutateurs Cisco, et un port configuré avec `switchport nonegotiate` n'envoie aucune trame DTP. Face au commutateur d'un autre fabricant, ou à un port dont la négociation est désactivée, seul un `switchport mode trunk` statique aux deux extrémités forme la liaison trunk.
@@ -152,6 +154,7 @@ Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Ca
 | Symptôme | Cause probable | Correction |
 |---|---|---|
 | Port montant absent de `show interfaces trunk`, les deux extrémités en `dynamic auto` | Personne ne demande à former la liaison trunk | `switchport mode trunk` statique aux deux extrémités (étape 4) |
+| Le port montant ne passe pas en trunk alors qu'une extrémité est en `dynamic desirable` | Les deux commutateurs sont dans des domaines VTP différents, donc DTP ne négocie pas | Comparer `show vtp status` aux deux extrémités, puis liaison trunk statique aux deux extrémités (étape 4) |
 | `switchport mode trunk` refusé avec un message sur l'encapsulation | Modèle qui prend en charge ISL et 802.1Q | `switchport trunk encapsulation dot1q` d'abord |
 | Un seul VLAN fonctionne à travers le lien | `trunk` à une extrémité, `access` à l'autre | Mettre les deux extrémités en trunk |
 | `%CDP-4-NATIVE_VLAN_MISMATCH` | VLAN natif différent aux deux extrémités | Aligner sur la norme du site (étape 3) |

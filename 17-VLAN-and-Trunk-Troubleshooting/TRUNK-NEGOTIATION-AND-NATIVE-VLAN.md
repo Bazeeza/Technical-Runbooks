@@ -16,7 +16,7 @@
 | **Receiver** | Junior network technicians, IT students preparing for switching labs. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS CLI |
-| **Reference** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) |
+| **Reference** | [Cisco: Configuring VLAN Trunks, Catalyst 9300 VLAN Configuration Guide (IOS XE 17.9)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlan_trunks.html) · [Cisco: Configuring VLANs, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vlans.html) · [Cisco: Configuring VTP, same guide](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_vtp.html) |
 
 ---
 
@@ -74,7 +74,9 @@ Two cases surprise people:
 - **`dynamic auto` on both ends never forms a trunk.** Each end waits for the other to ask. Two new switches connected with their default settings can therefore end up as a plain access link in VLAN 1.
 - **`trunk` facing `access`** gives a link that half works: the trunk end tags frames, the access end does not expect tags. Only the traffic of one VLAN gets through, which is harder to diagnose than a link that does not work at all.
 
-The default mode of a port depends on the model and the software version: read it with step 1 rather than assuming it.
+The default mode of a port depends on the model and the software version: read it with step 1 rather than assuming it. For the Catalyst 9300, Cisco gives `dynamic auto` as the default mode of all Ethernet interfaces: two of these switches linked with their default settings fall in the first case above.
+
+DTP also needs the two switches to be in the **same VTP domain**: Cisco states that the interfaces must be in the same VTP domain to autonegotiate trunking. Two `dynamic desirable` ends in different VTP domains can therefore stay an access link. Compare **VTP Domain Name** in `show vtp status` on both switches; a static trunk on both ends (step 4) does not rely on negotiation.
 
 > [!NOTE]
 > DTP exists only on Cisco switches, and a port set with `switchport nonegotiate` sends no DTP frames. Facing another vendor's switch, or a port with negotiation off, only a static `switchport mode trunk` on both ends forms the trunk.
@@ -152,6 +154,7 @@ On models that support both ISL and 802.1Q (for example Catalyst 3560 or 3750), 
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Uplink not listed by `show interfaces trunk`, both ends `dynamic auto` | Nobody asks to form the trunk | Static `switchport mode trunk` on both ends (step 4) |
+| Uplink not trunking although one end is `dynamic desirable` | The two switches are in different VTP domains, so DTP does not negotiate | Compare `show vtp status` on both ends, then static trunk on both ends (step 4) |
 | `switchport mode trunk` refused with an encapsulation message | Model that supports ISL and 802.1Q | `switchport trunk encapsulation dot1q` first |
 | Only one VLAN works across the link | `trunk` on one end, `access` on the other | Set both ends to trunk |
 | `%CDP-4-NATIVE_VLAN_MISMATCH` | Different native VLAN on the two ends | Align on the site standard (step 3) |
