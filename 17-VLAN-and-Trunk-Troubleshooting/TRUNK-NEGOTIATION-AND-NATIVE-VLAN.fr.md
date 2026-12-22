@@ -105,7 +105,7 @@ flowchart LR
     J --> FIX["Aligner les deux extrémités<br/>sur la norme du site"]
 ```
 
-**Résultat attendu :** la colonne `Native vlan` de `show interfaces trunk` affiche la même valeur sur les deux commutateurs, aucun nouveau message d'incohérence, et aucun port incohérent.
+**Résultat attendu :** la colonne `Native vlan` de `show interfaces trunk` affiche la même valeur sur les deux commutateurs, aucun nouveau message d'incohérence, et aucun port incohérent. Pour comparer les deux extrémités à partir des sorties enregistrées, utiliser la [vérification automatisée du runbook 17](README.fr.md#vérification-automatisée) : elle signale une incohérence de VLAN natif et les VLAN autorisés à une seule extrémité.
 
 > [!WARNING]
 > La configuration de base déplace volontairement le VLAN natif vers un VLAN inutilisé (998). Un VLAN natif égal à un VLAN d'utilisateurs permet à un attaquant de ce VLAN d'envoyer des trames à double étiquette qui atteignent un autre VLAN (**saut de VLAN par double étiquetage**, *VLAN hopping by double tagging*). La correction d'une incohérence consiste à aligner les deux extrémités sur la norme du site, jamais à ramener la liaison trunk sur un VLAN d'utilisateurs.

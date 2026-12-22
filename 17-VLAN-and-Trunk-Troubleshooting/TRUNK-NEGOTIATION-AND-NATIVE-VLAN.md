@@ -105,7 +105,7 @@ flowchart LR
     J --> FIX["Align both ends<br/>on the site standard"]
 ```
 
-**Expected result:** the `Native vlan` column of `show interfaces trunk` shows the same value on both switches, no new mismatch message, and no inconsistent port.
+**Expected result:** the `Native vlan` column of `show interfaces trunk` shows the same value on both switches, no new mismatch message, and no inconsistent port. To compare the two ends from saved outputs, use the [automated check of runbook 17](README.md#automated-check): it reports a native VLAN mismatch and the VLANs allowed on one end only.
 
 > [!WARNING]
 > The baseline moves the native VLAN to an unused VLAN (998) on purpose. A native VLAN equal to a user VLAN lets an attacker in that VLAN send double-tagged frames that reach another VLAN (**VLAN hopping by double tagging**). The fix for a mismatch is to align both ends on the site standard, never to move the trunk back to a user VLAN.
