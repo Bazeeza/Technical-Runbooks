@@ -135,6 +135,8 @@ On models that support both ISL and 802.1Q (for example Catalyst 3560 or 3750), 
 | `switchport trunk native vlan 998` | Untagged traffic lands in an empty VLAN, the same on both ends |
 | `switchport trunk allowed vlan 10,20,99` | Only the VLANs this switch needs cross the link |
 
+Without the last two lines, Cisco's defaults apply: every VLAN from 1 to 4094 is allowed on the trunk, and the native VLAN is VLAN 1. A VLAN list is written **without any space**: single VLANs separated by commas, and ranges as two numbers joined by a hyphen, the lower one first, for example `10,20,30-35`.
+
 > [!WARNING]
 > The full `allowed vlan 10,20,99` form is for a **new** trunk. On a trunk in service, a list without `add` replaces the existing one and can cut off VLANs still in use: use `switchport trunk allowed vlan add <vlan>` (see [step 6 of the runbook](README.md#step-6--fix-the-broken-link-network-team)).
 

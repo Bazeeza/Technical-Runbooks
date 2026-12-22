@@ -135,6 +135,8 @@ Sur les modèles qui prennent en charge à la fois ISL et 802.1Q (par exemple Ca
 | `switchport trunk native vlan 998` | Le trafic non étiqueté aboutit dans un VLAN vide, le même aux deux extrémités |
 | `switchport trunk allowed vlan 10,20,99` | Seuls les VLAN dont ce commutateur a besoin traversent le lien |
 
+Sans les deux dernières lignes, les valeurs par défaut de Cisco s'appliquent : tous les VLAN de 1 à 4094 sont autorisés sur la liaison trunk, et le VLAN natif est le VLAN 1. Une liste de VLAN s'écrit **sans aucune espace** : des VLAN seuls séparés par des virgules, et des plages formées de deux numéros reliés par un trait d'union, le plus petit en premier, par exemple `10,20,30-35`.
+
 > [!WARNING]
 > La forme complète `allowed vlan 10,20,99` est destinée à une **nouvelle** liaison trunk. Sur une liaison trunk en service, une liste sans `add` remplace la liste existante et peut couper des VLAN encore utilisés : utiliser `switchport trunk allowed vlan add <vlan>` (voir l'[étape 6 du runbook](README.fr.md#étape-6--corriger-le-maillon-rompu-équipe-réseau)).
 
