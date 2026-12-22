@@ -280,7 +280,7 @@ Chaque push et chaque pull request sont vérifiés automatiquement par GitHub Ac
 | **PSScriptAnalyzer** | Erreurs et avertissements PowerShell, comme des verbes non approuvés ou des variables inutilisées ([paramètres](PSScriptAnalyzerSettings.psd1)) |
 | **Windows PowerShell 5.1** | Scripts qui ne seraient pas analysés par le shell par défaut de Windows 11 |
 | **Test-ReadmePair** | Documents sans leur jumelle française (`-RequireTwin`, puisque tous les documents hors de `archive/` sont traduits), documents sans leurs boutons de langue, et liens relatifs vers un fichier absent ([script](scripts/Test-ReadmePair.ps1), [guide de style](docs/STYLE.fr.md)) |
-| **Pester** | Régressions dans les scripts du dépôt, testées sous PowerShell 7 et Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1), [Compare-TrunkOutput](scripts/tests/Compare-TrunkOutput.Tests.ps1)) |
+| **Pester** | Régressions dans les scripts du dépôt, testées sous PowerShell 7 et Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1), [Compare-TrunkOutput](scripts/tests/Compare-TrunkOutput.Tests.ps1), [Get-EmailHeaderSummary](scripts/tests/Get-EmailHeaderSummary.Tests.ps1), [Test-RestoredFiles](scripts/tests/Test-RestoredFiles.Tests.ps1)) |
 | **Données personnelles** | Adresses courriel autres que le contact public et les domaines d'exemple (`example.*`, `contoso`), adresses de VPN maillé (`100.64/10`), et motifs privés facultatifs gardés dans un secret du dépôt ; seuls le fichier et la ligne sont affichés ([workflow](.github/workflows/personal-data.yml)) |
 
 ## Contribuer
