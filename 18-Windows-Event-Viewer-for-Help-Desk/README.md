@@ -162,6 +162,31 @@ wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)
 > [!NOTE]
 > Event logs contain user names, computer names and sometimes addresses and file paths. Attach exports to the ticket only, never to an e-mail outside the organization or a public forum post.
 
+## Automated check
+
+[`Get-EventTimeline.ps1`](Get-EventTimeline.ps1) runs steps 1 to 5 in one command for the events of the [common event IDs guide](COMMON-EVENT-IDS.md): restarts, program crashes, services, disks, network and Windows Update. It needs no administrator rights, except for the sign-in events:
+
+```powershell
+.\Get-EventTimeline.ps1
+.\Get-EventTimeline.ps1 -Start '2026-01-05 09:00' -End '2026-01-05 10:00' -OutputPath "$env:USERPROFILE\Desktop\events.txt"
+# In a PowerShell run as administrator, with the sign-in events of the Security log
+.\Get-EventTimeline.ps1 -Start (Get-Date).AddDays(-7) -IncludeSecurity
+```
+
+Without `-Start` and `-End`, the window is the last 24 hours. If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`. A copy downloaded with a browser stays blocked: read the script first, then run `Unblock-File .\Get-EventTimeline.ps1`.
+
+| Part of the report | What it holds |
+|---|---|
+| **Timeline** | Every matching event in time order: time, log, source, ID, meaning, and the fields to read (stop code of event 41, process of event 1074, faulting module of event 1000, service name, DNS name, update title, account and status of a failed sign-in) |
+| **Program crashes by program and module** | How many 1000 events for each program and faulting module |
+| **Not read** | The queries that failed, and why, for example the Security log without administrator rights |
+| **Findings** | What the events point to, and the guide or runbook to read next |
+
+Each query names the source and the IDs together, so a 1001 crash report of the Application log is never shown as a blue screen. A window with no event is reported as an answer, not as an error. Without administrator rights, the script reports that the Security log was not read instead of reporting no failed sign-in (see [Troubleshooting](#troubleshooting)). It only reads the logs: it changes nothing and never clears a log. By default it reads at most 500 events per query (`-MaxEvents`), and says so when a query reaches this limit.
+
+> [!NOTE]
+> The report contains computer names, account names and file paths: attach it to the ticket, do not post it publicly. It covers the events of the guide only: for an event that is not in it, use steps 2 and 3.
+
 ---
 
 ## Verification
