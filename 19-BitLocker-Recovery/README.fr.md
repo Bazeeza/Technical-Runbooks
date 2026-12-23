@@ -142,7 +142,15 @@ Comparer ensuite avec ce qui a changé avant la récupération :
 | Trop d'essais de NIP erronés (PC avec un NIP de démarrage) | Le récit de l'utilisateur |
 | Le disque a été déplacé dans un autre PC | La fiche d'inventaire de l'appareil |
 
-Les journaux d'événements indiquent quand BitLocker est passé en récupération : dans l'Observateur d'événements, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** (le [runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) explique comment filtrer un journal autour d'une heure donnée).
+Les journaux d'événements indiquent quand BitLocker est passé en récupération : dans l'Observateur d'événements, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** (le [runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) explique comment filtrer un journal autour d'une heure donnée). Dans PowerShell, ce journal s'appelle `Microsoft-Windows-BitLocker/BitLocker Management`, et il peut se lire sans droits d'administrateur. Les événements 773 et 774 indiquent quand BitLocker a été suspendu puis a repris, par exemple par une mise à jour avant un changement de firmware : une suspension sans reprise explique un `ProtectionStatus` à `Off`. Les autres ID de ce journal sont dans le [guide complémentaire](KEY-PROTECTORS-AND-BACKUP.fr.md#lire-les-événements-de-sauvegarde-sur-le-pc).
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName   = 'Microsoft-Windows-BitLocker/BitLocker Management'
+    Id        = 773, 774
+    StartTime = (Get-Date).AddDays(-7)
+} | Select-Object TimeCreated, Id, Message | Format-List
+```
 
 **Résultat attendu :** une cause inscrite dans le billet, ou « cause inconnue » avec les événements trouvés.
 

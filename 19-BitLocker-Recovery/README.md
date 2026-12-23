@@ -142,7 +142,15 @@ Then compare with what changed before the recovery:
 | Too many wrong PIN attempts (PCs with a startup PIN) | The user's account of what happened |
 | The drive was moved to another PC | The asset record |
 
-The event logs show when BitLocker went into recovery: in Event Viewer, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** ([runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.md) explains how to filter a log around a time).
+The event logs show when BitLocker went into recovery: in Event Viewer, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** ([runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.md) explains how to filter a log around a time). In PowerShell, the name of this log is `Microsoft-Windows-BitLocker/BitLocker Management`, and it can be read without administrator rights. Events 773 and 774 show when BitLocker was suspended and resumed, for example by an update before a firmware change: a suspension with no resume explains `ProtectionStatus` `Off`. The other IDs of this log are in the [companion guide](KEY-PROTECTORS-AND-BACKUP.md#read-the-backup-events-on-the-pc).
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName   = 'Microsoft-Windows-BitLocker/BitLocker Management'
+    Id        = 773, 774
+    StartTime = (Get-Date).AddDays(-7)
+} | Select-Object TimeCreated, Id, Message | Format-List
+```
 
 **Expected result:** a cause written in the ticket, or "cause unknown" with the events found.
 
