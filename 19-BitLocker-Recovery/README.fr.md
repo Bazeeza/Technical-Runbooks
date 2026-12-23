@@ -95,6 +95,8 @@ Utiliser l'emplacement qu'utilise votre organisation. Chercher par nom d'apparei
 
 La consultation d'une clé est enregistrée dans les journaux d'audit de Microsoft Entra ID. C'est voulu : cela prouve qui a lu quelle clé, et quand.
 
+Une organisation peut aussi donner ce droit avec un rôle personnalisé qui contient la permission `microsoft.directory/bitlockerKeys/key/read`, et le limiter aux appareils d'une **unité administrative**. Quand l'appareil est listé mais que **Show Recovery Key** est refusé, l'appareil est peut-être hors de la portée de votre rôle : faire une escalade plutôt que de demander un rôle plus large.
+
 **Résultat attendu :** une clé de 48 chiffres dont l'ID correspond à l'ID affiché à l'écran. L'écran peut n'afficher que les premiers caractères de l'ID : ils doivent être identiques au début de l'ID de la clé.
 
 ## Étape 3 — Donner la clé de façon sécuritaire

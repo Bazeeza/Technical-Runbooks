@@ -95,6 +95,8 @@ Use the location your organization uses. Search by device name, then compare the
 
 Viewing a key is recorded in the audit logs of Microsoft Entra ID. That is expected: it proves who read which key, and when.
 
+An organization can also give this right with a custom role that holds the permission `microsoft.directory/bitlockerKeys/key/read`, and limit it to the devices of an **administrative unit**. When the device is listed but **Show Recovery Key** is refused, the device may be outside the scope of your role: escalate instead of asking for a wider role.
+
 **Expected result:** a 48-digit key whose ID matches the ID on the screen. The screen may show only the first characters of the ID: they must be identical to the start of the key's ID.
 
 ## Step 3 — Give the key safely
