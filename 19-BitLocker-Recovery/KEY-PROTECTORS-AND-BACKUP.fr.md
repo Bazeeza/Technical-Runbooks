@@ -98,6 +98,28 @@ Exécuter seulement la ligne qui correspond au type de jonction du PC. Si le dis
 
 **Résultat attendu :** après une actualisation, la clé portant cet ID apparaît sous l'appareil dans le centre d'administration ou dans l'onglet **BitLocker Recovery** de l'objet ordinateur.
 
+### Lire les événements de sauvegarde sur le PC
+
+Le PC enregistre chaque tentative de sauvegarde dans le journal **BitLocker Management** (**Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** dans l'Observateur d'événements). Ce journal peut se lire sans droits d'administrateur. La source `Microsoft-Windows-BitLocker-API` publie ces événements sous Windows 11 :
+
+| ID | Niveau | Signification |
+|---|---|---|
+| 845 / 846 | Information / Error | Informations de récupération sauvegardées dans Microsoft Entra ID / échec de la sauvegarde dans Microsoft Entra ID |
+| 784 / 785 | Information / Error | Informations de récupération sauvegardées dans AD DS / échec de la sauvegarde dans AD DS |
+| 828 / 829 | Information / Error | Informations de récupération sauvegardées dans le compte Microsoft / échec de la sauvegarde dans le compte Microsoft |
+| 773 / 774 | Warning / Information | BitLocker a été suspendu / a repris pour un volume |
+| 855 / 857 / 858 | Information / Information / Error | Rotation du mot de passe de récupération commencée / terminée / en échec |
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName   = 'Microsoft-Windows-BitLocker/BitLocker Management'
+    Id        = 773, 774, 784, 785, 828, 829, 845, 846, 855, 857, 858
+    StartTime = (Get-Date).AddDays(-30)
+} | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List
+```
+
+Le message d'un événement de sauvegarde donne le **GUID du protecteur**, qui est l'ID du mot de passe de récupération : le comparer à l'ID relevé à l'étape précédente. Une sauvegarde en échec (846, 785 ou 829) explique une clé absente de l'emplacement des clés. Pour lire la liste complète sur un PC, utiliser la méthode du [guide des ID d'événements courants](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md#un-id-absent-de-ces-tableaux) avec la source `Microsoft-Windows-BitLocker-API`.
+
 ## Suspendre la protection avant des travaux planifiés sur le firmware
 
 Une mise à jour du firmware (BIOS / UEFI) ou un changement des paramètres de démarrage est exactement ce qui pousse le TPM à refuser de libérer la clé. Suspendre la protection laisse le disque **chiffré**, mais stocke la clé en clair sur le disque jusqu'à la reprise de la protection : les vérifications du TPM sont donc sautées pour les prochains redémarrages.
