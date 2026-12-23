@@ -91,6 +91,8 @@ winget list --id Mozilla.Firefox --exact
 
 **Expected result:** a line with the name, the ID and the installed version.
 
+A script can read the exit code instead of the text: `winget list --id <Id> --exact` returns `0` when the package is installed, and `-1978335212` (`0x8A150014`, no installed package found) when it is not (checked with winget 1.30 on Windows 11). [`Install-StandardApps.ps1`](Install-StandardApps.ps1) runs this check after each installation, because the exit code of `winget install` alone does not prove that the application is there.
+
 ### Maintenance
 
 ```powershell

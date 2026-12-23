@@ -96,6 +96,28 @@ Run only the line that matches how the PC is joined. If the drive has several re
 
 **Expected result:** after a refresh, the key with that ID appears under the device in the admin center or on the **BitLocker Recovery** tab of the computer object.
 
+### Read the backup events on the PC
+
+The PC records each backup attempt in the **BitLocker Management** log (**Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** in Event Viewer). This log can be read without administrator rights. The source `Microsoft-Windows-BitLocker-API` publishes these events on Windows 11:
+
+| ID | Level | Meaning |
+|---|---|---|
+| 845 / 846 | Information / Error | Recovery information backed up to Microsoft Entra ID / backup to Microsoft Entra ID failed |
+| 784 / 785 | Information / Error | Recovery information backed up to AD DS / backup to AD DS failed |
+| 828 / 829 | Information / Error | Recovery information backed up to the Microsoft account / backup to the Microsoft account failed |
+| 773 / 774 | Warning / Information | BitLocker was suspended / resumed for a volume |
+| 855 / 857 / 858 | Information / Information / Error | Recovery password rotation started / done / failed |
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName   = 'Microsoft-Windows-BitLocker/BitLocker Management'
+    Id        = 773, 774, 784, 785, 828, 829, 845, 846, 855, 857, 858
+    StartTime = (Get-Date).AddDays(-30)
+} | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List
+```
+
+The message of a backup event gives the **protector GUID**, which is the ID of the recovery password: compare it with the ID listed in the previous step. A failed backup (846, 785 or 829) explains a key that is missing from the key location. To read the full list on a PC, use the method of the [common event IDs guide](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#an-id-that-is-not-in-these-tables) with the source `Microsoft-Windows-BitLocker-API`.
+
 ## Suspend before planned firmware work
 
 A firmware (BIOS / UEFI) update or a change of boot settings is exactly what makes the TPM refuse to release the key. Suspending protection leaves the drive **encrypted**, but stores the key in clear on the drive until protection resumes, so the TPM checks are skipped for the next restarts.

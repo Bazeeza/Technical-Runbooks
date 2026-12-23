@@ -95,6 +95,8 @@ Utiliser l'emplacement qu'utilise votre organisation. Chercher par nom d'apparei
 
 La consultation d'une clé est enregistrée dans les journaux d'audit de Microsoft Entra ID. C'est voulu : cela prouve qui a lu quelle clé, et quand.
 
+Une organisation peut aussi donner ce droit avec un rôle personnalisé qui contient la permission `microsoft.directory/bitlockerKeys/key/read`, et le limiter aux appareils d'une **unité administrative**. Quand l'appareil est listé mais que **Show Recovery Key** est refusé, l'appareil est peut-être hors de la portée de votre rôle : faire une escalade plutôt que de demander un rôle plus large.
+
 **Résultat attendu :** une clé de 48 chiffres dont l'ID correspond à l'ID affiché à l'écran. L'écran peut n'afficher que les premiers caractères de l'ID : ils doivent être identiques au début de l'ID de la clé.
 
 ## Étape 3 — Donner la clé de façon sécuritaire
@@ -102,6 +104,7 @@ La consultation d'une clé est enregistrée dans les journaux d'audit de Microso
 - Lire la clé à l'utilisateur **vérifié** au téléphone, groupe par groupe, et le laisser la taper. Ne jamais l'envoyer par courriel, clavardage ou texto : ces copies restent dans les boîtes aux lettres et les sauvegardes.
 - Ne pas coller la clé dans le billet. Inscrire seulement l'ID de clé et « clé donnée à l'utilisateur vérifié ».
 - Si l'utilisateur fait une erreur de frappe, l'écran permet un nouvel essai : la relire, groupe par groupe.
+- Chaque bloc de 6 chiffres contient une somme de contrôle : la console de récupération détecte une erreur de frappe dans un bloc et propose de la corriger. Un bloc signalé pendant la saisie est une erreur de frappe : relire ce bloc seulement. Une clé d'un autre appareil a des blocs valides et n'est refusée qu'à la fin (voir [Dépannage](#dépannage)).
 
 **Résultat attendu :** l'utilisateur appuie sur Entrée et Windows démarre normalement.
 
@@ -142,7 +145,15 @@ Comparer ensuite avec ce qui a changé avant la récupération :
 | Trop d'essais de NIP erronés (PC avec un NIP de démarrage) | Le récit de l'utilisateur |
 | Le disque a été déplacé dans un autre PC | La fiche d'inventaire de l'appareil |
 
-Les journaux d'événements indiquent quand BitLocker est passé en récupération : dans l'Observateur d'événements, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** (le [runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) explique comment filtrer un journal autour d'une heure donnée).
+Les journaux d'événements indiquent quand BitLocker est passé en récupération : dans l'Observateur d'événements, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** (le [runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) explique comment filtrer un journal autour d'une heure donnée). Dans PowerShell, ce journal s'appelle `Microsoft-Windows-BitLocker/BitLocker Management`, et il peut se lire sans droits d'administrateur. Les événements 773 et 774 indiquent quand BitLocker a été suspendu puis a repris, par exemple par une mise à jour avant un changement de firmware : une suspension sans reprise explique un `ProtectionStatus` à `Off`. Les autres ID de ce journal sont dans le [guide complémentaire](KEY-PROTECTORS-AND-BACKUP.fr.md#lire-les-événements-de-sauvegarde-sur-le-pc).
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName   = 'Microsoft-Windows-BitLocker/BitLocker Management'
+    Id        = 773, 774
+    StartTime = (Get-Date).AddDays(-7)
+} | Select-Object TimeCreated, Id, Message | Format-List
+```
 
 **Résultat attendu :** une cause inscrite dans le billet, ou « cause inconnue » avec les événements trouvés.
 

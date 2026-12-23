@@ -58,6 +58,7 @@ Comment lire le résultat :
 
 - **1074 avant le redémarrage** : quelqu'un ou quelque chose l'a demandé. Le nom du processus montre souvent Windows Update ou un agent de gestion : c'est une question de stratégie, pas une panne.
 - **41 et 6008, sans 1074** : le redémarrage n'était pas planifié. Dans les détails de l'événement 41, un `BugcheckCode` autre que 0 signale un écran bleu, également indiqué par un événement `BugCheck` 1001. Un `BugcheckCode` de 0 oriente vers un blocage, un problème d'alimentation ou une mise hors tension forcée ; l'article de Microsoft sur l'Event ID 41 explique comment les distinguer.
+- **`PowerButtonTimestamp`**, dans les mêmes détails : selon cet article, une valeur autre que 0 veut dire que le PC a été redémarré en maintenant le bouton d'alimentation enfoncé. Une valeur de 0 peut vouloir dire que le courant a été coupé sur un PC qui ne répondait plus, ou un problème d'alimentation. Demander à l'utilisateur s'il a maintenu le bouton enfoncé, et inscrire la réponse dans le billet.
 
 La même lecture sous forme d'arbre de décision :
 
@@ -107,6 +108,23 @@ Journal System, source `Service Control Manager` :
 | 7036 | Information | Un service est passé à l'état en cours d'exécution ou arrêté : normal, utile pour dater l'arrêt du spouleur d'impression ou d'un autre service |
 
 Pour un problème d'impression, filtrer sur 7031, 7034 et 7036 avec les mots *Print Spooler* dans le message, puis continuer avec le [runbook 06](../06-Printer-Troubleshooting/README.fr.md).
+
+La même chose dans PowerShell, avec la source dans le filtre. Le message contient le nom affiché du service, qui change avec la langue de Windows : la commande le lit d'abord sur le PC.
+
+```powershell
+# Display name of the print spooler in the language of this Windows
+$name = (Get-Service -Name Spooler).DisplayName
+Get-WinEvent -FilterHashtable @{
+    LogName      = 'System'
+    ProviderName = 'Service Control Manager'
+    Id           = 7031, 7034, 7036
+    StartTime    = (Get-Date).AddDays(-1)
+} | Where-Object Message -like "*$name*" |
+    Select-Object TimeCreated, Id, Message | Format-List
+```
+
+> [!NOTE]
+> Sans `ProviderName`, le filtre peut renvoyer des événements d'un autre composant. Sur un PC sous Windows 11, les 16 événements 7036 du journal System sur 30 jours venaient tous d'un pilote réseau (`VfpExt`), aucun du `Service Control Manager`.
 
 ## Disques et système de fichiers
 
@@ -161,6 +179,9 @@ Get-WinEvent -FilterHashtable @{
     }
 } | Format-Table -AutoSize
 ```
+
+> [!WARNING]
+> Lancer cette commande dans un PowerShell **en tant qu'administrateur**. Sans ces droits, `-FilterHashtable` répond `No events were found...` au lieu d'une erreur d'accès (constaté sous Windows 11 avec Windows PowerShell 5.1). Un technicien pourrait alors écrire dans le billet qu'il n'y a eu aucun échec. En cas de doute, `Get-WinEvent -LogName Security -MaxEvents 1` donne une vraie erreur `UnauthorizedAccessException` quand les droits manquent.
 
 > [!NOTE]
 > Quelques événements 4625 pour un utilisateur qui a mal tapé son mot de passe, c'est normal. De nombreux événements 4625 pour de nombreux noms de comptes différents, ou provenant d'une source inconnue, ne le sont pas : copier les événements dans le billet et faire une escalade à l'équipe de sécurité sans communiquer avec les titulaires des comptes concernés.

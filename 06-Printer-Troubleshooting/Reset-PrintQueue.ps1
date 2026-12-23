@@ -53,12 +53,28 @@ if (-not $isAdmin -and -not $WhatIfPreference) {
     exit 1
 }
 
-$files = @(Get-ChildItem -Path $SpoolPath -File -ErrorAction SilentlyContinue)
+$files = @()
+$readable = $true
+try {
+    $files = @(Get-ChildItem -Path $SpoolPath -File -ErrorAction Stop)
+}
+catch {
+    # A standard user cannot list the default spool folder: 0 would be a false answer
+    if ($_.Exception -is [System.UnauthorizedAccessException]) { $readable = $false }
+    else { throw }
+}
 Write-Host "Spool folder : $SpoolPath"
-Write-Host "Pending files: $($files.Count)"
-$files | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize
+if ($readable) {
+    Write-Host "Pending files: $($files.Count)"
+    $files | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize
+}
+else {
+    Write-Host 'Pending files: unknown'
+    Write-Warning 'The spool folder cannot be read without administrator rights. Run from an elevated PowerShell to list the pending files.'
+}
 
-if (-not $PSCmdlet.ShouldProcess("Spooler service and $($files.Count) spool file(s)", 'Stop, delete pending jobs, restart')) {
+$target = if ($readable) { "Spooler service and $($files.Count) spool file(s)" } else { 'Spooler service and the spool files (number unknown)' }
+if (-not $PSCmdlet.ShouldProcess($target, 'Stop, delete pending jobs, restart')) {
     exit 0
 }
 

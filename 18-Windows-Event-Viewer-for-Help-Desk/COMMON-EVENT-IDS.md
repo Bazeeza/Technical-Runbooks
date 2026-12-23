@@ -58,6 +58,7 @@ How to read the result:
 
 - **1074 before the restart**: someone or something asked for it. The process name often shows Windows Update or a management agent: it is a policy question, not a fault.
 - **41 and 6008, no 1074**: the restart was not planned. In the details of event 41, a `BugcheckCode` other than 0 means a blue screen, also shown by a `BugCheck` 1001 event. A `BugcheckCode` of 0 points to a freeze, a power problem or a forced power off; Microsoft's Event ID 41 article explains how to tell them apart.
+- **`PowerButtonTimestamp`**, in the same details: according to that article, a value other than 0 means that the PC was restarted by pressing and holding the power button. A value of 0 can mean that the power was cut on a PC that no longer answered, or a power supply problem. Ask the user whether they held the button down, and write the answer in the ticket.
 
 The same reading as a decision flow:
 
@@ -107,6 +108,23 @@ System log, source `Service Control Manager`:
 | 7036 | Information | A service entered the running or stopped state: normal, useful to date when the print spooler or another service stopped |
 
 For a printing problem, filter on 7031, 7034 and 7036 with the word *Print Spooler* in the message, then continue with [runbook 06](../06-Printer-Troubleshooting/README.md).
+
+The same in PowerShell, with the source in the filter. The message holds the display name of the service, which changes with the language of Windows: the command reads it from the PC first.
+
+```powershell
+# Display name of the print spooler in the language of this Windows
+$name = (Get-Service -Name Spooler).DisplayName
+Get-WinEvent -FilterHashtable @{
+    LogName      = 'System'
+    ProviderName = 'Service Control Manager'
+    Id           = 7031, 7034, 7036
+    StartTime    = (Get-Date).AddDays(-1)
+} | Where-Object Message -like "*$name*" |
+    Select-Object TimeCreated, Id, Message | Format-List
+```
+
+> [!NOTE]
+> Without `ProviderName`, the filter can return events of another component. On one Windows 11 PC, the 16 events 7036 of the System log over 30 days all came from a network driver (`VfpExt`), none from the `Service Control Manager`.
 
 ## Disks and file system
 
@@ -161,6 +179,9 @@ Get-WinEvent -FilterHashtable @{
     }
 } | Format-Table -AutoSize
 ```
+
+> [!WARNING]
+> Run this command in a PowerShell **run as administrator**. Without these rights, `-FilterHashtable` answers `No events were found...` instead of an access error (seen on Windows 11 with Windows PowerShell 5.1). A technician could then write in the ticket that there was no failure. When in doubt, `Get-WinEvent -LogName Security -MaxEvents 1` gives a real `UnauthorizedAccessException` error when the rights are missing.
 
 > [!NOTE]
 > A handful of 4625 events for one user who mistyped a password is normal. Many 4625 events for many different account names, or from an unknown source, is not: copy the events into the ticket and escalate to the security team without contacting the accounts concerned.

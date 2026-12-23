@@ -95,6 +95,8 @@ Use the location your organization uses. Search by device name, then compare the
 
 Viewing a key is recorded in the audit logs of Microsoft Entra ID. That is expected: it proves who read which key, and when.
 
+An organization can also give this right with a custom role that holds the permission `microsoft.directory/bitlockerKeys/key/read`, and limit it to the devices of an **administrative unit**. When the device is listed but **Show Recovery Key** is refused, the device may be outside the scope of your role: escalate instead of asking for a wider role.
+
 **Expected result:** a 48-digit key whose ID matches the ID on the screen. The screen may show only the first characters of the ID: they must be identical to the start of the key's ID.
 
 ## Step 3 — Give the key safely
@@ -102,6 +104,7 @@ Viewing a key is recorded in the audit logs of Microsoft Entra ID. That is expec
 - Read the key to the **verified** user over the phone, group by group, and let them type it. Never send it by e-mail, chat or text message: those copies stay in mailboxes and backups.
 - Do not paste the key in the ticket. Write only the key ID and "key given to the verified user".
 - If the user types it wrong, the screen allows a new attempt: read it again, group by group.
+- Each 6-digit block holds a checksum: the recovery console detects a typing error in a block and offers to correct it. A block flagged while it is typed is a typing error: read that block again only. A key from another device has valid blocks and is refused only at the end (see [Troubleshooting](#troubleshooting)).
 
 **Expected result:** the user presses Enter and Windows starts normally.
 
@@ -142,7 +145,15 @@ Then compare with what changed before the recovery:
 | Too many wrong PIN attempts (PCs with a startup PIN) | The user's account of what happened |
 | The drive was moved to another PC | The asset record |
 
-The event logs show when BitLocker went into recovery: in Event Viewer, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** ([runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.md) explains how to filter a log around a time).
+The event logs show when BitLocker went into recovery: in Event Viewer, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** ([runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.md) explains how to filter a log around a time). In PowerShell, the name of this log is `Microsoft-Windows-BitLocker/BitLocker Management`, and it can be read without administrator rights. Events 773 and 774 show when BitLocker was suspended and resumed, for example by an update before a firmware change: a suspension with no resume explains `ProtectionStatus` `Off`. The other IDs of this log are in the [companion guide](KEY-PROTECTORS-AND-BACKUP.md#read-the-backup-events-on-the-pc).
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName   = 'Microsoft-Windows-BitLocker/BitLocker Management'
+    Id        = 773, 774
+    StartTime = (Get-Date).AddDays(-7)
+} | Select-Object TimeCreated, Id, Message | Format-List
+```
 
 **Expected result:** a cause written in the ticket, or "cause unknown" with the events found.
 

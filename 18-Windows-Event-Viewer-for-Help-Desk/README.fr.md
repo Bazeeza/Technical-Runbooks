@@ -162,6 +162,31 @@ wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)
 > [!NOTE]
 > Les journaux d'événements contiennent des noms d'utilisateurs, des noms d'ordinateurs et parfois des adresses et des chemins de fichiers. Joindre les exportations au billet seulement, jamais à un courriel envoyé à l'extérieur de l'organisation ni à un message sur un forum public.
 
+## Vérification automatisée
+
+[`Get-EventTimeline.ps1`](Get-EventTimeline.ps1) lance en une seule commande les étapes 1 à 5 pour les événements du [guide des ID d'événements courants](COMMON-EVENT-IDS.fr.md) : redémarrages, plantages de programmes, services, disques, réseau et Windows Update. Il lit aussi les suspensions de BitLocker et les sauvegardes de clé de récupération en échec du [guide complémentaire du runbook 19](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.fr.md#lire-les-événements-de-sauvegarde-sur-le-pc). Il n'a pas besoin de droits d'administrateur, sauf pour les événements d'ouverture de session :
+
+```powershell
+.\Get-EventTimeline.ps1
+.\Get-EventTimeline.ps1 -Start '2026-01-05 09:00' -End '2026-01-05 10:00' -OutputPath "$env:USERPROFILE\Desktop\events.txt"
+# In a PowerShell run as administrator, with the sign-in events of the Security log
+.\Get-EventTimeline.ps1 -Start (Get-Date).AddDays(-7) -IncludeSecurity
+```
+
+Sans `-Start` ni `-End`, la plage couvre les dernières 24 heures. Si la stratégie d'exécution refuse le fichier, autoriser les scripts pour cette fenêtre seulement : `Set-ExecutionPolicy -Scope Process RemoteSigned`. Une copie téléchargée avec un navigateur reste bloquée : lire d'abord le script, puis lancer `Unblock-File .\Get-EventTimeline.ps1`.
+
+| Partie du rapport | Contenu |
+|---|---|
+| **Timeline** | Chaque événement trouvé, dans l'ordre chronologique : heure, journal, source, ID, signification, et les champs à lire (code d'arrêt de l'événement 41, processus de l'événement 1074, module en défaut de l'événement 1000, nom du service, nom DNS, titre de la mise à jour, compte et statut d'une ouverture de session qui a échoué) |
+| **Program crashes by program and module** | Le nombre d'événements 1000 pour chaque programme et chaque module en défaut |
+| **Not read** | Les requêtes qui ont échoué, et pourquoi, par exemple le journal Security sans droits d'administrateur |
+| **Findings** | Ce que les événements indiquent, et le guide ou le runbook à lire ensuite |
+
+Chaque requête nomme la source et les ID ensemble : un rapport de plantage 1001 du journal Application n'est donc jamais présenté comme un écran bleu. Une plage sans événement est présentée comme une réponse, pas comme une erreur. Sans droits d'administrateur, le script indique que le journal Security n'a pas été lu, au lieu d'annoncer qu'aucune ouverture de session n'a échoué (voir [Dépannage](#dépannage)). Il ne fait que lire les journaux : il ne change rien et n'efface jamais un journal. Par défaut, il lit au plus 500 événements par requête (`-MaxEvents`), et le signale quand une requête atteint cette limite.
+
+> [!NOTE]
+> Le rapport contient des noms d'ordinateurs, des noms de comptes et des chemins de fichiers : le joindre au billet, ne pas le publier. Il ne couvre que les événements du guide : pour un événement qui n'y figure pas, utiliser les étapes 2 et 3.
+
 ---
 
 ## Vérification
@@ -176,6 +201,7 @@ wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)
 |---|---|---|
 | `Get-WinEvent` renvoie `No events were found...` | Le filtre ne correspond à rien : mauvais journal, mauvais ID ou mauvaise plage horaire | Élargir la plage, vérifier le nom du journal avec `-ListLog` |
 | Accès refusé au journal Security | La lecture du journal Security exige des droits d'administrateur | Lancer la console ou PowerShell en tant qu'administrateur, ou faire une escalade |
+| `Get-WinEvent -FilterHashtable` sur le journal Security renvoie `No events were found...` | Sans droits d'administrateur, `-FilterHashtable` donne cette réponse au lieu d'une erreur d'accès (constaté sous Windows 11 avec Windows PowerShell 5.1) : elle ne prouve pas qu'il n'y a eu aucun événement | Lancer `Get-WinEvent -LogName Security -MaxEvents 1` : une erreur `UnauthorizedAccessException` confirme le manque de droits. Lancer PowerShell en tant qu'administrateur et refaire la requête |
 | Des centaines de Warning, rien d'évident | Plage trop large, ou avertissements de fond normaux | Réduire aux minutes qui entourent le symptôme, filtrer d'abord sur Critical et Error |
 | Le journal est vide ou commence depuis peu | Le journal a atteint sa taille maximale et a écrasé les événements les plus anciens, ou il a été effacé | Le noter dans le billet ; la taille du journal est un paramètre de stratégie qui relève des administrateurs |
 | Le message indique que la description est introuvable | Le logiciel qui a écrit l'événement n'est pas installé sur le PC qui lit l'exportation | Lire l'onglet **Details**, ou ouvrir l'exportation sur un PC où le même logiciel est installé |

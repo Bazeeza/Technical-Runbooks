@@ -116,6 +116,8 @@ Get-Service -Name Spooler
 .\Reset-PrintQueue.ps1           # does it
 ```
 
+A standard user cannot list the spool folder: from a console that is not elevated, `-WhatIf` shows `Pending files: unknown` and a warning, not a count. Run it as administrator to see the files.
+
 > [!WARNING]
 > Emptying the spool folder deletes **every** pending job of **every** printer on this PC, not only the blocked one. On a print server, this affects all users: warn them first or do it outside business hours.
 
