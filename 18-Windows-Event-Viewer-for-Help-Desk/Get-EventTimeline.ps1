@@ -158,10 +158,14 @@ function Get-EventDetail {
     switch ($Key) {
         'Microsoft-Windows-Kernel-Power 41' {
             $code = Get-Field $Data 'BugcheckCode'
+            # Microsoft's Event ID 41 article: a PowerButtonTimestamp other than 0 means the power
+            # button was pressed and held
+            $button = Get-Field $Data 'PowerButtonTimestamp'
+            $held = if ($button -and $button -ne '0') { ' | power button held' } else { '' }
             $number = [uint64]0
-            if ($code -and [uint64]::TryParse($code, [ref]$number) -and $number -ne 0) { return ('BugcheckCode 0x{0:X}: blue screen' -f $number) }
-            if ($code) { return 'BugcheckCode 0: no stop code' }
-            return ''
+            if ($code -and [uint64]::TryParse($code, [ref]$number) -and $number -ne 0) { return ('BugcheckCode 0x{0:X}: blue screen{1}' -f $number, $held) }
+            if ($code) { return ('BugcheckCode 0: no stop code{0}' -f $held) }
+            return $held.TrimStart(' |')
         }
         'EventLog 6008' {
             $time = Get-Field $Data '' 0
@@ -272,6 +276,10 @@ if ($unclean.Count -gt 0) {
     }
     if ($stops.Count -lt $unclean.Count) {
         $findings.Add('BugcheckCode 0 or missing: a freeze, a power problem or a forced power off. Read Microsoft''s Event ID 41 article before replacing hardware.')
+    }
+    $buttons = @($unclean | Where-Object { $_.Detail -like '*power button held*' })
+    if ($buttons.Count -gt 0) {
+        $findings.Add(('{0} of them after the power button was pressed and held (PowerButtonTimestamp): ask the user why the PC was turned off this way.' -f $buttons.Count))
     }
 }
 $planned = Get-ByKey 'User32 1074'

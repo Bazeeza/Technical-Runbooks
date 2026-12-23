@@ -167,6 +167,18 @@ Describe 'Get-EventTimeline.ps1' {
             $text | Should -Not -Match ([char]0x200E)
         }
 
+        It 'says when the power button was pressed and held before event 41' {
+            $script:FakeEvents = @(
+                Get-FakeEvent -Log 'System' -Provider 'Microsoft-Windows-Kernel-Power' -Id 41 -Time $script:Day.AddHours(9) -Fields ([ordered]@{ BugcheckCode = '0'; PowerButtonTimestamp = '134000000000000000' })
+                Get-FakeEvent -Log 'System' -Provider 'Microsoft-Windows-Kernel-Power' -Id 41 -Time $script:Day.AddHours(10) -Fields ([ordered]@{ BugcheckCode = '0'; PowerButtonTimestamp = '0' })
+            )
+            $options = $script:Window
+            $text = & $script:Reporter @options | Out-String -Width 300
+
+            $text | Should -Match 'BugcheckCode 0: no stop code \| power button held'
+            $text | Should -Match '1 of them after the power button was pressed and held'
+        }
+
         It 'names the process that asked for a planned restart' {
             $script:FakeEvents = @(
                 Get-FakeEvent -Log 'System' -Provider 'User32' -Id 1074 -Time $script:Day.AddHours(9) -Fields ([ordered]@{
