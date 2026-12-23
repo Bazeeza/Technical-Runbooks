@@ -108,6 +108,23 @@ System log, source `Service Control Manager`:
 
 For a printing problem, filter on 7031, 7034 and 7036 with the word *Print Spooler* in the message, then continue with [runbook 06](../06-Printer-Troubleshooting/README.md).
 
+The same in PowerShell, with the source in the filter. The message holds the display name of the service, which changes with the language of Windows: the command reads it from the PC first.
+
+```powershell
+# Display name of the print spooler in the language of this Windows
+$name = (Get-Service -Name Spooler).DisplayName
+Get-WinEvent -FilterHashtable @{
+    LogName      = 'System'
+    ProviderName = 'Service Control Manager'
+    Id           = 7031, 7034, 7036
+    StartTime    = (Get-Date).AddDays(-1)
+} | Where-Object Message -like "*$name*" |
+    Select-Object TimeCreated, Id, Message | Format-List
+```
+
+> [!NOTE]
+> Without `ProviderName`, the filter can return events of another component. On one Windows 11 PC, the 16 events 7036 of the System log over 30 days all came from a network driver (`VfpExt`), none from the `Service Control Manager`.
+
 ## Disks and file system
 
 System log. These events announce a failing drive **before** it fails completely: escalate and plan a backup at once ([runbook 13](../13-Backup-and-Restore/README.md)).

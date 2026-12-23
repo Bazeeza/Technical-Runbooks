@@ -108,6 +108,23 @@ Journal System, source `Service Control Manager` :
 
 Pour un problème d'impression, filtrer sur 7031, 7034 et 7036 avec les mots *Print Spooler* dans le message, puis continuer avec le [runbook 06](../06-Printer-Troubleshooting/README.fr.md).
 
+La même chose dans PowerShell, avec la source dans le filtre. Le message contient le nom affiché du service, qui change avec la langue de Windows : la commande le lit d'abord sur le PC.
+
+```powershell
+# Display name of the print spooler in the language of this Windows
+$name = (Get-Service -Name Spooler).DisplayName
+Get-WinEvent -FilterHashtable @{
+    LogName      = 'System'
+    ProviderName = 'Service Control Manager'
+    Id           = 7031, 7034, 7036
+    StartTime    = (Get-Date).AddDays(-1)
+} | Where-Object Message -like "*$name*" |
+    Select-Object TimeCreated, Id, Message | Format-List
+```
+
+> [!NOTE]
+> Sans `ProviderName`, le filtre peut renvoyer des événements d'un autre composant. Sur un PC sous Windows 11, les 16 événements 7036 du journal System sur 30 jours venaient tous d'un pilote réseau (`VfpExt`), aucun du `Service Control Manager`.
+
 ## Disques et système de fichiers
 
 Journal System. Ces événements annoncent un disque défaillant **avant** qu'il ne tombe complètement en panne : faire une escalade et prévoir une sauvegarde tout de suite ([runbook 13](../13-Backup-and-Restore/README.fr.md)).
