@@ -118,6 +118,8 @@ Get-Service -Name Spooler
 
 Les commentaires signifient, dans l'ordre : affiche ce qui serait supprimé ; le fait.
 
+Un utilisateur standard ne peut pas lister le dossier de spoule : depuis une console qui n'est pas lancée en tant qu'administrateur, `-WhatIf` affiche `Pending files: unknown` et un avertissement, pas un nombre. Le lancer en tant qu'administrateur pour voir les fichiers.
+
 > [!WARNING]
 > Vider le dossier de spoule supprime **toutes** les tâches en attente de **toutes** les imprimantes de ce PC, pas seulement celle qui bloque. Sur un serveur d'impression, cela touche tous les utilisateurs : prévenez-les d'abord ou faites-le en dehors des heures de bureau.
 
