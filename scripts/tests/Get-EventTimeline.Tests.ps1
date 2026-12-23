@@ -275,6 +275,56 @@ Describe 'Get-EventTimeline.ps1' {
         }
     }
 
+    Context 'BitLocker' {
+
+        BeforeEach {
+            $script:BitLockerLog = 'Microsoft-Windows-BitLocker/BitLocker Management'
+        }
+
+        It 'warns about a suspension with no resume event after it' {
+            $script:FakeEvents = @(
+                Get-FakeEvent -Log $script:BitLockerLog -Provider 'Microsoft-Windows-BitLocker-API' -Id 774 -Time $script:Day.AddHours(8).AddMinutes(30)
+                Get-FakeEvent -Log $script:BitLockerLog -Provider 'Microsoft-Windows-BitLocker-API' -Id 773 -Time $script:Day.AddHours(9)
+            )
+            $options = $script:Window
+            $text = & $script:Reporter @options | Out-String -Width 300
+
+            $text | Should -Match 'BitLocker was suspended at 2026-01-05 09:00 and no resume event \(774\) follows'
+            $text | Should -Match 'manage-bde -status C:'
+        }
+
+        It 'treats a suspension followed by a resume as expected' {
+            $script:FakeEvents = @(
+                Get-FakeEvent -Log $script:BitLockerLog -Provider 'Microsoft-Windows-BitLocker-API' -Id 773 -Time $script:Day.AddHours(9)
+                Get-FakeEvent -Log $script:BitLockerLog -Provider 'Microsoft-Windows-BitLocker-API' -Id 774 -Time $script:Day.AddHours(9).AddMinutes(10)
+            )
+            $options = $script:Window
+            $text = & $script:Reporter @options | Out-String -Width 300
+
+            $text | Should -Match 'BitLocker was suspended 1 time\(s\) and resumed after'
+            $text | Should -Not -Match 'no resume event'
+        }
+
+        It 'reports a failed recovery key backup' {
+            $script:FakeEvents = @(
+                Get-FakeEvent -Log $script:BitLockerLog -Provider 'Microsoft-Windows-BitLocker-API' -Id 846 -Time $script:Day.AddHours(9)
+            )
+            $options = $script:Window
+            $text = & $script:Reporter @options | Out-String -Width 300
+
+            $text | Should -Match 'Recovery key backup to Microsoft Entra ID failed'
+            $text | Should -Match '1 failed recovery key backup\(s\)'
+        }
+
+        It 'says nothing when the computer has no BitLocker log' {
+            $script:FakeErrors = @{ 'Microsoft-Windows-BitLocker-API' = 'NoMatchingLogsFound,Microsoft.PowerShell.Commands.GetWinEventCommand' }
+            $options = $script:Window
+            $text = & $script:Reporter @options | Out-String -Width 300
+
+            $text | Should -Match 'Not read\s+none'
+        }
+    }
+
     Context 'Sign-ins (Security log)' {
 
         It 'says that the Security log needs administrator rights instead of reporting no failure' {

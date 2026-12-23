@@ -164,7 +164,7 @@ wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)
 
 ## Vérification automatisée
 
-[`Get-EventTimeline.ps1`](Get-EventTimeline.ps1) lance en une seule commande les étapes 1 à 5 pour les événements du [guide des ID d'événements courants](COMMON-EVENT-IDS.fr.md) : redémarrages, plantages de programmes, services, disques, réseau et Windows Update. Il n'a pas besoin de droits d'administrateur, sauf pour les événements d'ouverture de session :
+[`Get-EventTimeline.ps1`](Get-EventTimeline.ps1) lance en une seule commande les étapes 1 à 5 pour les événements du [guide des ID d'événements courants](COMMON-EVENT-IDS.fr.md) : redémarrages, plantages de programmes, services, disques, réseau et Windows Update. Il lit aussi les suspensions de BitLocker et les sauvegardes de clé de récupération en échec du [guide complémentaire du runbook 19](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.fr.md#lire-les-événements-de-sauvegarde-sur-le-pc). Il n'a pas besoin de droits d'administrateur, sauf pour les événements d'ouverture de session :
 
 ```powershell
 .\Get-EventTimeline.ps1

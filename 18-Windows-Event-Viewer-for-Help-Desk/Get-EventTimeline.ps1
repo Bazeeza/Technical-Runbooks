@@ -14,8 +14,8 @@
 
     Each query names the source and the event ID together, because the same ID can mean different
     things for two different sources. The events are those of the common event IDs guide:
-    restarts, program crashes, services, disks, network, Windows Update and, with -IncludeSecurity,
-    sign-ins.
+    restarts, program crashes, services, disks, network, Windows Update, BitLocker suspensions and
+    failed recovery key backups (runbook 19) and, with -IncludeSecurity, sign-ins.
 
     The script only reads the logs: it changes nothing, and it never clears a log. The report
     contains computer names, account names and file paths: treat it as internal ticket data.
@@ -83,6 +83,8 @@ $queries = @(
     @{ Area = 'Network'; Log = 'System'; Provider = 'Tcpip'; Ids = 4199 }
     @{ Area = 'Network'; Log = 'System'; Provider = 'Microsoft-Windows-DNS-Client'; Ids = 1014 }
     @{ Area = 'Update'; Log = 'System'; Provider = 'Microsoft-Windows-WindowsUpdateClient'; Ids = 20 }
+    # Optional: a computer without BitLocker may not have this log, which is then not reported
+    @{ Area = 'BitLocker'; Log = 'Microsoft-Windows-BitLocker/BitLocker Management'; Provider = 'Microsoft-Windows-BitLocker-API'; Ids = 773, 774, 785, 829, 846; Optional = $true }
 )
 if ($IncludeSecurity) {
     $queries += @{ Area = 'Sign-in'; Log = 'Security'; Provider = 'Microsoft-Windows-Security-Auditing'; Ids = 4625, 4740 }
@@ -108,6 +110,11 @@ $meanings = @{
     'Tcpip 4199'                                     = 'IP address conflict'
     'Microsoft-Windows-DNS-Client 1014'              = 'Name resolution timed out'
     'Microsoft-Windows-WindowsUpdateClient 20'       = 'Update failed to install'
+    'Microsoft-Windows-BitLocker-API 773'            = 'BitLocker suspended'
+    'Microsoft-Windows-BitLocker-API 774'            = 'BitLocker resumed'
+    'Microsoft-Windows-BitLocker-API 785'            = 'Recovery key backup to AD DS failed'
+    'Microsoft-Windows-BitLocker-API 829'            = 'Recovery key backup to the Microsoft account failed'
+    'Microsoft-Windows-BitLocker-API 846'            = 'Recovery key backup to Microsoft Entra ID failed'
     'Microsoft-Windows-Security-Auditing 4625'       = 'Sign-in failed'
     'Microsoft-Windows-Security-Auditing 4740'       = 'Account locked out'
     'Microsoft-Windows-Eventlog 1102'                = 'Audit log cleared'
@@ -225,7 +232,7 @@ foreach ($query in $queries) {
             'NoMatchingEventsFound'    { }
             # The source is not installed on this computer: nothing to read
             'NoMatchingProvidersFound' { }
-            'NoMatchingLogsFound'      { $notRead.Add(('{0}: the log does not exist on this computer' -f $label)) }
+            'NoMatchingLogsFound'      { if (-not $query.Optional) { $notRead.Add(('{0}: the log does not exist on this computer' -f $label)) } }
             default                    { $notRead.Add(('{0}: {1}' -f $label, $code)) }
         }
     }
@@ -317,6 +324,22 @@ $updates = Get-ByKey 'Microsoft-Windows-WindowsUpdateClient 20'
 if ($updates.Count -gt 0) {
     $titles = @($updates | ForEach-Object { Get-Field $_.Data 'updateTitle' 1 } | Where-Object { $_ } | Sort-Object -Unique)
     $findings.Add(('{0} failed update installation(s) (Windows Update 20): {1}.' -f $updates.Count, ($titles -join '; ')))
+}
+
+$suspended = Get-ByKey 'Microsoft-Windows-BitLocker-API 773'
+if ($suspended.Count -gt 0) {
+    $lastSuspend = $suspended[-1].Time
+    $resumedAfter = @((Get-ByKey 'Microsoft-Windows-BitLocker-API 774') | Where-Object { $_.Time -ge $lastSuspend })
+    if ($resumedAfter.Count -eq 0) {
+        $findings.Add(('BitLocker was suspended at {0:yyyy-MM-dd HH:mm} and no resume event (774) follows in this window: check that protection is on with manage-bde -status C: (runbook 19, step 6).' -f $lastSuspend))
+    }
+    else {
+        $findings.Add(('BitLocker was suspended {0} time(s) and resumed after: expected around firmware and system updates.' -f $suspended.Count))
+    }
+}
+$backupFailures = @($timeline | Where-Object { $_.Key -in 'Microsoft-Windows-BitLocker-API 785', 'Microsoft-Windows-BitLocker-API 829', 'Microsoft-Windows-BitLocker-API 846' })
+if ($backupFailures.Count -gt 0) {
+    $findings.Add(('{0} failed recovery key backup(s) (BitLocker 785, 829 or 846): the key may be missing from the key location. Check it with the key protectors guide of runbook 19.' -f $backupFailures.Count))
 }
 
 $failures = Get-ByKey 'Microsoft-Windows-Security-Auditing 4625'
