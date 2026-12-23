@@ -102,6 +102,7 @@ La consultation d'une clé est enregistrée dans les journaux d'audit de Microso
 - Lire la clé à l'utilisateur **vérifié** au téléphone, groupe par groupe, et le laisser la taper. Ne jamais l'envoyer par courriel, clavardage ou texto : ces copies restent dans les boîtes aux lettres et les sauvegardes.
 - Ne pas coller la clé dans le billet. Inscrire seulement l'ID de clé et « clé donnée à l'utilisateur vérifié ».
 - Si l'utilisateur fait une erreur de frappe, l'écran permet un nouvel essai : la relire, groupe par groupe.
+- Chaque bloc de 6 chiffres contient une somme de contrôle : la console de récupération détecte une erreur de frappe dans un bloc et propose de la corriger. Un bloc signalé pendant la saisie est une erreur de frappe : relire ce bloc seulement. Une clé d'un autre appareil a des blocs valides et n'est refusée qu'à la fin (voir [Dépannage](#dépannage)).
 
 **Résultat attendu :** l'utilisateur appuie sur Entrée et Windows démarre normalement.
 

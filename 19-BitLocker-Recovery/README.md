@@ -102,6 +102,7 @@ Viewing a key is recorded in the audit logs of Microsoft Entra ID. That is expec
 - Read the key to the **verified** user over the phone, group by group, and let them type it. Never send it by e-mail, chat or text message: those copies stay in mailboxes and backups.
 - Do not paste the key in the ticket. Write only the key ID and "key given to the verified user".
 - If the user types it wrong, the screen allows a new attempt: read it again, group by group.
+- Each 6-digit block holds a checksum: the recovery console detects a typing error in a block and offers to correct it. A block flagged while it is typed is a typing error: read that block again only. A key from another device has valid blocks and is refused only at the end (see [Troubleshooting](#troubleshooting)).
 
 **Expected result:** the user presses Enter and Windows starts normally.
 
