@@ -58,6 +58,7 @@ Comment lire le résultat :
 
 - **1074 avant le redémarrage** : quelqu'un ou quelque chose l'a demandé. Le nom du processus montre souvent Windows Update ou un agent de gestion : c'est une question de stratégie, pas une panne.
 - **41 et 6008, sans 1074** : le redémarrage n'était pas planifié. Dans les détails de l'événement 41, un `BugcheckCode` autre que 0 signale un écran bleu, également indiqué par un événement `BugCheck` 1001. Un `BugcheckCode` de 0 oriente vers un blocage, un problème d'alimentation ou une mise hors tension forcée ; l'article de Microsoft sur l'Event ID 41 explique comment les distinguer.
+- **`PowerButtonTimestamp`**, dans les mêmes détails : selon cet article, une valeur autre que 0 veut dire que le PC a été redémarré en maintenant le bouton d'alimentation enfoncé. Une valeur de 0 peut vouloir dire que le courant a été coupé sur un PC qui ne répondait plus, ou un problème d'alimentation. Demander à l'utilisateur s'il a maintenu le bouton enfoncé, et inscrire la réponse dans le billet.
 
 La même lecture sous forme d'arbre de décision :
 

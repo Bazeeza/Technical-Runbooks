@@ -58,6 +58,7 @@ How to read the result:
 
 - **1074 before the restart**: someone or something asked for it. The process name often shows Windows Update or a management agent: it is a policy question, not a fault.
 - **41 and 6008, no 1074**: the restart was not planned. In the details of event 41, a `BugcheckCode` other than 0 means a blue screen, also shown by a `BugCheck` 1001 event. A `BugcheckCode` of 0 points to a freeze, a power problem or a forced power off; Microsoft's Event ID 41 article explains how to tell them apart.
+- **`PowerButtonTimestamp`**, in the same details: according to that article, a value other than 0 means that the PC was restarted by pressing and holding the power button. A value of 0 can mean that the power was cut on a PC that no longer answered, or a power supply problem. Ask the user whether they held the button down, and write the answer in the ticket.
 
 The same reading as a decision flow:
 
