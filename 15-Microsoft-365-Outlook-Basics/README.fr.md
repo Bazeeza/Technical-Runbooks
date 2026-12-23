@@ -40,6 +40,7 @@ Fichiers compagnons :
 
 - [Profils Outlook et mode Exchange mis en cache](OUTLOOK-PROFILE-AND-CACHE.fr.md) : mode sans échec, profil propre, période hors connexion et reconstruction d'un fichier `.ost`.
 - [Boîtes aux lettres partagées et permissions](SHARED-MAILBOXES-AND-PERMISSIONS.fr.md) : Full Access, Send As, Send on Behalf, mappage automatique (auto-mapping) et retrait.
+- [Erreur d'activation Office 7ita9 sur un PC personnel](OFFICE-ACTIVATION-ERROR-7ITA9.fr.md) : un cas réel où un compte scolaire ne pouvait pas activer Microsoft 365 Apps sous Windows Éducation, et la stratégie qui l'a réglé.
 - [`Get-OutlookClientInfo.ps1`](Get-OutlookClientInfo.ps1) : rapport en lecture seule des clients Outlook, des profils, des fichiers de données et de l'espace libre, pour le billet.
 
 ## Prérequis

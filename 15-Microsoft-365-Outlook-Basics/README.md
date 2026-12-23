@@ -40,6 +40,7 @@ Companion files:
 
 - [Outlook profiles and Cached Exchange Mode](OUTLOOK-PROFILE-AND-CACHE.md): safe mode, a clean profile, the offline period and an `.ost` rebuild.
 - [Shared mailboxes and permissions](SHARED-MAILBOXES-AND-PERMISSIONS.md): Full Access, Send As, Send on Behalf, auto-mapping and removal.
+- [Office activation error 7ita9 on a personal PC](OFFICE-ACTIVATION-ERROR-7ITA9.md): a real case where a school account could not activate Microsoft 365 Apps on Windows Education, and the policy that fixed it.
 - [`Get-OutlookClientInfo.ps1`](Get-OutlookClientInfo.ps1): read-only report of the Outlook clients, profiles, data files and free space for the ticket.
 
 ## Prerequisites
