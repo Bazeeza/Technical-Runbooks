@@ -176,6 +176,7 @@ wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)
 |---|---|---|
 | `Get-WinEvent` returns `No events were found...` | The filter matches nothing: wrong log, ID or time window | Widen the window, check the log name with `-ListLog` |
 | Access denied on the Security log | Reading the Security log needs administrator rights | Run the console or PowerShell as administrator, or escalate |
+| `Get-WinEvent -FilterHashtable` on the Security log returns `No events were found...` | Without administrator rights, `-FilterHashtable` gives this answer instead of an access error (seen on Windows 11 with Windows PowerShell 5.1): it does not prove that there was no event | Run `Get-WinEvent -LogName Security -MaxEvents 1`: an `UnauthorizedAccessException` error confirms the missing rights. Run PowerShell as administrator and query again |
 | Hundreds of Warnings, nothing obvious | Window too wide, or normal background warnings | Narrow to the minutes around the symptom, filter on Critical and Error first |
 | The log is empty or starts recently | The log reached its maximum size and overwrote the oldest events, or it was cleared | Note it in the ticket; the log size is a policy setting for the administrators |
 | The message says the description cannot be found | The software that wrote the event is not installed on the PC reading the export | Read the **Details** tab, or open the export on a PC with the same software |

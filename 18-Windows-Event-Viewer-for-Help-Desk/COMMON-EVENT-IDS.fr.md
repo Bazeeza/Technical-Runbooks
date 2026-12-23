@@ -162,6 +162,9 @@ Get-WinEvent -FilterHashtable @{
 } | Format-Table -AutoSize
 ```
 
+> [!WARNING]
+> Lancer cette commande dans un PowerShell **en tant qu'administrateur**. Sans ces droits, `-FilterHashtable` répond `No events were found...` au lieu d'une erreur d'accès (constaté sous Windows 11 avec Windows PowerShell 5.1). Un technicien pourrait alors écrire dans le billet qu'il n'y a eu aucun échec. En cas de doute, `Get-WinEvent -LogName Security -MaxEvents 1` donne une vraie erreur `UnauthorizedAccessException` quand les droits manquent.
+
 > [!NOTE]
 > Quelques événements 4625 pour un utilisateur qui a mal tapé son mot de passe, c'est normal. De nombreux événements 4625 pour de nombreux noms de comptes différents, ou provenant d'une source inconnue, ne le sont pas : copier les événements dans le billet et faire une escalade à l'équipe de sécurité sans communiquer avec les titulaires des comptes concernés.
 
