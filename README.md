@@ -91,6 +91,7 @@
 | | ↳ [`Compare-TrunkOutput.ps1`](17-VLAN-and-Trunk-Troubleshooting/Compare-TrunkOutput.ps1) | Compare the `show interfaces trunk` output of both ends and find where a VLAN goes missing, offline | Intermediate | 1 min |
 | 18 | [**Windows Event Viewer for Help Desk**](18-Windows-Event-Viewer-for-Help-Desk/README.md) | Go from the time of the symptom to the right event, filter with `Get-WinEvent`, attach only the useful events to the ticket | Beginner | 10–20 min |
 | | ↳ [Common event IDs for the help desk](18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md) | Tell a planned restart from a crash, read application crashes, service, disk, network and sign-in events | Beginner–Intermediate | 5–15 min |
+| | ↳ [`Get-EventTimeline.ps1`](18-Windows-Event-Viewer-for-Help-Desk/Get-EventTimeline.ps1) | List the restart, crash, service, disk, network and update events of a time window with what they point to, read-only | Beginner | 1 min |
 | 19 | [**BitLocker Recovery Procedure**](19-BitLocker-Recovery/README.md) | Verify the caller, find the key that matches the key ID on the screen, give it safely, find the cause and replace the used key | Beginner–Intermediate | 10–20 min |
 | | ↳ [Key protectors, backup and rotation](19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md) | List the protectors of a drive, prove the key is backed up, suspend before firmware work, replace a recovery password | Intermediate | 10–15 min |
 | 20 | [**Fiber Optic Basics: Connectors, Testing and Cleaning**](20-Fiber-Optic-Basics/README.md) | Recognize fiber, connector and transceiver types, read optical power on the switch, inspect and clean, fix polarity | Beginner–Intermediate | 15–45 min |
@@ -220,7 +221,7 @@ Technical-Runbooks/
 ├── 15-Microsoft-365-Outlook-Basics/         account checks, Outlook profiles, shared mailboxes
 ├── 16-DNS-and-DHCP-Troubleshooting/         lease and DNS client checks, Get-DnsDhcpStatus.ps1, DHCP relay, DNS records
 ├── 17-VLAN-and-Trunk-Troubleshooting/       access port to gateway, trunk negotiation, native VLAN, Compare-TrunkOutput.ps1
-├── 18-Windows-Event-Viewer-for-Help-Desk/   filtering with Get-WinEvent, common event IDs
+├── 18-Windows-Event-Viewer-for-Help-Desk/   filtering with Get-WinEvent, common event IDs, Get-EventTimeline.ps1
 ├── 19-BitLocker-Recovery/                   recovery key by key ID, key protectors, backup and rotation
 ├── 20-Fiber-Optic-Basics/                   fiber and connector types, cleaning, polarity, loss budget
 ├── 21-IP-Phone-Provisioning/                phone boot sequence, provisioning checklist, DHCP options
@@ -280,7 +281,7 @@ Every push and pull request is checked automatically by GitHub Actions, and exte
 | **PSScriptAnalyzer** | PowerShell errors and warnings, such as unapproved verbs or unused variables ([settings](PSScriptAnalyzerSettings.psd1)) |
 | **Windows PowerShell 5.1** | Scripts that would not parse in the default shell of Windows 11 |
 | **Test-ReadmePair** | Documents without their French twin (`-RequireTwin`, since every document outside `archive/` is translated), documents without their language buttons, and relative links to a missing file ([script](scripts/Test-ReadmePair.ps1), [style guide](docs/STYLE.md)) |
-| **Pester** | Regressions in the repository scripts, tested on PowerShell 7 and Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1), [Compare-TrunkOutput](scripts/tests/Compare-TrunkOutput.Tests.ps1), [Get-EmailHeaderSummary](scripts/tests/Get-EmailHeaderSummary.Tests.ps1), [Test-RestoredFiles](scripts/tests/Test-RestoredFiles.Tests.ps1)) |
+| **Pester** | Regressions in the repository scripts, tested on PowerShell 7 and Windows PowerShell 5.1 ([Test-ReadmePair](scripts/tests/Test-ReadmePair.Tests.ps1), [Get-DnsDhcpStatus](scripts/tests/Get-DnsDhcpStatus.Tests.ps1), [Compare-TrunkOutput](scripts/tests/Compare-TrunkOutput.Tests.ps1), [Get-EventTimeline](scripts/tests/Get-EventTimeline.Tests.ps1), [Get-EmailHeaderSummary](scripts/tests/Get-EmailHeaderSummary.Tests.ps1), [Test-RestoredFiles](scripts/tests/Test-RestoredFiles.Tests.ps1)) |
 | **Personal data** | E-mail addresses outside the public contact and the example domains (`example.*`, `contoso`), mesh VPN addresses (`100.64/10`), and optional private patterns kept in a repository secret; only the file and line are printed ([workflow](.github/workflows/personal-data.yml)) |
 
 ## Contributing
