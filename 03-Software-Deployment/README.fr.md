@@ -91,6 +91,8 @@ winget list --id Mozilla.Firefox --exact
 
 **Résultat attendu :** une ligne avec le nom, l'identifiant et la version installée.
 
+Un script peut lire le code de sortie au lieu du texte : `winget list --id <Id> --exact` renvoie `0` quand le paquet est installé, et `-1978335212` (`0x8A150014`, aucun paquet installé trouvé) quand il ne l'est pas (vérifié avec winget 1.30 sous Windows 11). [`Install-StandardApps.ps1`](Install-StandardApps.ps1) fait cette vérification après chaque installation, parce que le code de sortie de `winget install` ne prouve pas à lui seul que l'application est là.
+
 ### Maintenance
 
 ```powershell
