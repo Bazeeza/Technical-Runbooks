@@ -1,4 +1,4 @@
-# Pester 5 tests for 14-Phishing-Report-and-First-Response/Get-EmailHeaderSummary.ps1
+﻿# Pester 5 tests for 14-Phishing-Report-and-First-Response/Get-EmailHeaderSummary.ps1
 # Run from the repository root:  Invoke-Pester -Path ./scripts/tests -Output Detailed
 #
 # The script only reads a text file, so the tests use the fictional sample of the runbook folder
@@ -97,9 +97,9 @@ Describe 'Get-EmailHeaderSummary.ps1' {
     }
 
     It 'flags a Reply-To in another domain under the same country second level' {
-        $lines = ($script:CleanHeaders -replace 'billing@contoso\.com', 'billing@contoso.co.uk') -replace '^Reply-To: .*$', 'Reply-To: billing@fabrikam.co.uk'
+        $lines = ($script:CleanHeaders -replace 'billing@contoso\.com', 'billing@contoso.co.uk') -replace '^Reply-To: .*$', 'Reply-To: billing@example.co.uk'
         $result = Invoke-Summary -Lines $lines
-        $result.Findings -join "`n" | Should -Match 'Reply-To domain \(fabrikam\.co\.uk\) differs from the From domain \(contoso\.co\.uk\)'
+        $result.Findings -join "`n" | Should -Match 'Reply-To domain \(example\.co\.uk\) differs from the From domain \(contoso\.co\.uk\)'
     }
 
     It 'does not flag a subdomain under a country second level' {
