@@ -16,7 +16,7 @@
 | **Receiver** | Help desk technicians, IT students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · BitLocker recovery screen, Microsoft Entra admin center, Active Directory Users and Computers, `manage-bde`, PowerShell `BitLocker` module |
-| **Reference** | [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) · [BitLocker recovery process](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process) · [Manage devices in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities) · [Find your BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) · [manage-bde status](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status) · [Get-BitLockerVolume](https://learn.microsoft.com/en-us/powershell/module/bitlocker/get-bitlockervolume) |
+| **Reference** | [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) · [BitLocker recovery process](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process) · [BitLocker preboot recovery screen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/preboot-recovery-screen) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [Manage devices in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities) · [Find your BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) · [manage-bde status](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status) · [Get-BitLockerVolume](https://learn.microsoft.com/en-us/powershell/module/bitlocker/get-bitlockervolume) |
 
 ---
 
@@ -54,7 +54,12 @@ The recovery screen is shown before Windows starts. It asks for the recovery key
 | **Recovery key ID** | Identifies which key unlocks this drive. A PC can have several keys over its life; only the one with this ID works |
 | Hint where the key may be saved | For example a Microsoft account web address, or text set by the organization (help desk number) |
 
-The **recovery key** itself is a 48-digit numerical password, in 8 groups of 6 digits. It is typed with the number keys (or the function keys F1 to F10 on the pre-boot screen, where F10 means 0).
+The **recovery key** itself is a 48-digit numerical password, in 8 groups of 6 digits. It is typed with the function keys F1 to F10 (F10 means 0), which work before Windows starts on all computers, or with the number keys: Microsoft notes that these do not work on every keyboard at this stage.
+
+Two more facts help to read this screen:
+
+- **Several keys, one hint:** when the drive has several keys, the hint is for the most recent one that was backed up. A key that was never backed up is not hinted when another one was. For a key saved in Active Directory only, there is no specific hint: the screen says to contact the help desk, or shows the message set by the organization.
+- **Why it appeared:** on Windows 11 version 24H2 and later, `Alt` shows an error category and a code. Ask for the code before the key is typed ([recovery causes guide](RECOVERY-CAUSES.md#step-1--read-the-code-on-the-recovery-screen)).
 
 ## Decision flow
 

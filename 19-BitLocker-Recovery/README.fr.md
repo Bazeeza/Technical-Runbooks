@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens du soutien technique, étudiants en TI. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · écran de récupération BitLocker, centre d'administration Microsoft Entra, Utilisateurs et ordinateurs Active Directory, `manage-bde`, module PowerShell `BitLocker` |
-| **Référence** | [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) · [BitLocker recovery process](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process) · [Manage devices in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities) · [Find your BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) · [manage-bde status](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status) · [Get-BitLockerVolume](https://learn.microsoft.com/en-us/powershell/module/bitlocker/get-bitlockervolume) |
+| **Référence** | [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) · [BitLocker recovery process](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process) · [BitLocker preboot recovery screen](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/preboot-recovery-screen) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [Manage devices in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities) · [Find your BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6) · [manage-bde status](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-status) · [Get-BitLockerVolume](https://learn.microsoft.com/en-us/powershell/module/bitlocker/get-bitlockervolume) |
 
 ---
 
@@ -54,7 +54,12 @@ L'écran de récupération s'affiche avant le démarrage de Windows. Il demande 
 | **Recovery key ID** (ID de la clé de récupération) | Indique quelle clé déverrouille ce disque. Un PC peut avoir plusieurs clés au cours de sa vie ; seule celle qui porte cet ID fonctionne |
 | Indication de l'endroit où la clé peut être enregistrée | Par exemple l'adresse web d'un compte Microsoft, ou un texte défini par l'organisation (numéro du soutien technique) |
 
-La **clé de récupération** elle-même est un mot de passe numérique de 48 chiffres, en 8 groupes de 6 chiffres. Elle se tape avec les touches numériques (ou les touches de fonction F1 à F10 sur l'écran de prédémarrage, où F10 vaut 0).
+La **clé de récupération** elle-même est un mot de passe numérique de 48 chiffres, en 8 groupes de 6 chiffres. Elle se tape avec les touches de fonction F1 à F10 (F10 vaut 0), qui fonctionnent avant le démarrage de Windows sur tous les ordinateurs, ou avec les touches numériques : Microsoft précise que celles-ci ne fonctionnent pas sur tous les claviers à ce stade.
+
+Deux autres faits aident à lire cet écran :
+
+- **Plusieurs clés, une seule indication :** quand le disque a plusieurs clés, l'indication concerne la plus récente qui a été sauvegardée. Une clé jamais sauvegardée n'est pas indiquée quand une autre l'a été. Pour une clé enregistrée seulement dans Active Directory, il n'y a pas d'indication particulière : l'écran dit de communiquer avec le soutien technique, ou affiche le message défini par l'organisation.
+- **Pourquoi il est apparu :** sous Windows 11 version 24H2 et suivantes, `Alt` affiche une catégorie et un code d'erreur. Demander le code avant la saisie de la clé ([guide des causes de récupération](RECOVERY-CAUSES.fr.md#étape-1--lire-le-code-à-lécran-de-récupération)).
 
 ## Arbre de décision
 
