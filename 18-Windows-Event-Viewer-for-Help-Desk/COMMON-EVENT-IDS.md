@@ -83,6 +83,19 @@ Get-WinEvent -FilterHashtable @{
 
 The source filter matters here: in the **Application** log, `Windows Error Reporting` also writes events with ID 1001, which are application crash reports, not blue screens.
 
+### The PC asked for its BitLocker key
+
+After a start with the recovery key, the System log says which key was used and why, with the source `Microsoft-Windows-BitLocker-Driver`:
+
+| ID | Level | Meaning |
+|---|---|---|
+| 24652 / 24654 | Warning | Windows started with a recovery password / a recovery key file: the message gives the ID of the protector |
+| 24635 | Error | The boot measurements of the TPM did not match |
+| 24637 | Error | A boot application changed |
+| 24657 / 24658 | Error | Secure Boot was disabled / its configuration changed unexpectedly |
+
+The [recovery causes guide](../19-BitLocker-Recovery/RECOVERY-CAUSES.md) of runbook 19 gives the full list and what to do for each reason.
+
 ## Program crashes and freezes
 
 Application log:

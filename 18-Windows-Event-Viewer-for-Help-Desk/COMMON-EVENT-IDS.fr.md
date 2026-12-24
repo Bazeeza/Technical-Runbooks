@@ -83,6 +83,19 @@ Get-WinEvent -FilterHashtable @{
 
 Le filtre sur la source est important ici : dans le journal **Application**, `Windows Error Reporting` écrit aussi des événements d'ID 1001, qui sont des rapports de plantage d'application, pas des écrans bleus.
 
+### Le PC a demandé sa clé BitLocker
+
+Après un démarrage avec la clé de récupération, le journal System indique quelle clé a été utilisée et pourquoi, avec la source `Microsoft-Windows-BitLocker-Driver` :
+
+| ID | Niveau | Signification |
+|---|---|---|
+| 24652 / 24654 | Warning | Windows a démarré avec un mot de passe de récupération / un fichier de clé de récupération : le message donne l'ID du protecteur |
+| 24635 | Error | Les mesures de démarrage du TPM ne correspondaient pas |
+| 24637 | Error | Une application de démarrage a changé |
+| 24657 / 24658 | Error | Secure Boot était désactivé / sa configuration a changé de façon inattendue |
+
+Le [guide des causes de récupération](../19-BitLocker-Recovery/RECOVERY-CAUSES.fr.md) du runbook 19 donne la liste complète et ce qu'il faut faire pour chaque raison.
+
 ## Plantages et blocages de programmes
 
 Journal Application :
