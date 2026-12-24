@@ -92,13 +92,15 @@ Use the location your organization uses. Search by device name, then compare the
 
 | Where the key is stored | How to find it |
 |---|---|
-| **Microsoft Entra ID** (work PCs joined or registered to Entra) | Microsoft Entra admin center → **Entra ID** → **Devices** → **All devices** → the device → **Show Recovery Key**. You must be the owner of the device or hold a role allowed to read keys, such as Helpdesk Administrator or Cloud Device Administrator. The same keys appear in the Intune admin center under the device → **Recovery keys** |
-| **Active Directory** (PCs joined to an on-premises domain, with key backup to AD DS enabled) | Active Directory Users and Computers → the computer object → **Properties** → **BitLocker Recovery** tab (the BitLocker Recovery Password Viewer feature must be installed on the admin workstation) |
-| **Self-service** (when the organization allows it) | From another device, the user signs in at `https://aka.ms/aadrecoverykey` with their work account and opens **View BitLocker Keys** for the device |
+| **Microsoft Entra ID** (work PCs joined or registered to Entra) | Microsoft Entra admin center → **Entra ID** → **Devices** → **All devices** → the device → **Show Recovery Key**. You must be the owner of the device or hold a role allowed to read keys, such as Helpdesk Administrator, Cloud Device Administrator, Intune Administrator, Security Administrator or Security Reader. The same keys appear in the Intune admin center under the device → **Recovery keys** |
+| **Active Directory** (PCs joined to an on-premises domain, with key backup to AD DS enabled) | Active Directory Users and Computers → the computer object → **Properties** → **BitLocker Recovery** tab (the BitLocker Recovery Password Viewer feature must be installed on the admin workstation). When the device name is unknown: right-click the domain → **Find BitLocker Recovery Password**, then type the first 8 characters of the key ID. By default, only the domain administrators can read these keys |
+| **Self-service** (when the organization allows it) | From another device, the user signs in at `https://aka.ms/aadrecoverykey` with their work account (or opens the **Devices** tab of `https://myaccount.microsoft.com`) and opens **View BitLocker Keys** for the device |
 | **Microsoft account** (personal PCs) | From another device, the user signs in at `https://aka.ms/myrecoverykey` and reads the key listed for the device |
 | Printed copy or file saved when BitLocker was turned on | The user or the asset record |
 
-Viewing a key is recorded in the audit logs of Microsoft Entra ID. That is expected: it proves who read which key, and when.
+Active Directory never deletes the old recovery passwords of a computer: several entries under one computer are normal. The ID decides which one to use; the date of the entry only tells which is the latest.
+
+Viewing a key is recorded in the audit logs of Microsoft Entra ID, in the **KeyManagement** category. That is expected: it proves who read which key, and when.
 
 An organization can also give this right with a custom role that holds the permission `microsoft.directory/bitlockerKeys/key/read`, and limit it to the devices of an **administrative unit**. When the device is listed but **Show Recovery Key** is refused, the device may be outside the scope of your role: escalate instead of asking for a wider role.
 
