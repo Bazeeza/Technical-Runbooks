@@ -213,6 +213,7 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 | `BackupToAAD-BitLockerKeyProtector` fails | The PC is not joined to Microsoft Entra ID, or has no connection to it | Check the join state with `dsregcmd /status`; use the AD DS backup if the PC is domain-joined |
 | `Backup-BitLockerKeyProtector` fails | Key backup to AD DS is not allowed by policy, or no domain controller is reachable | Escalate to the team that manages the BitLocker policy; check the network with [runbook 04](../04-Network-Troubleshooting/README.md) |
 | Protection stays `Off` after the planned restarts | Suspended with `-RebootCount 0`, or more restarts were planned than happened | `Resume-BitLocker -MountPoint C:` |
+| Protection does not resume on a PC joined to Microsoft Entra ID | When the key backup is required, Windows waits up to 60 seconds for a network connection at the restart; protection does not resume if the key cannot be backed up | Connect the PC to the network, preferably by cable, then `Resume-BitLocker -MountPoint C:` |
 | The recovery screen appeared even though BitLocker was suspended | The restart count ran out before the firmware change, or the change was made at a later restart | Recover with the [main runbook](README.md), then suspend with a higher count next time |
 
 ## Rollback

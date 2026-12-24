@@ -219,6 +219,7 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 | `BackupToAAD-BitLockerKeyProtector` échoue | Le PC n'est pas joint à Microsoft Entra ID, ou n'a pas de connexion vers celui-ci | Vérifier l'état de jonction avec `dsregcmd /status` ; utiliser la sauvegarde dans AD DS si le PC est joint à un domaine |
 | `Backup-BitLockerKeyProtector` échoue | La sauvegarde des clés dans AD DS n'est pas permise par la stratégie, ou aucun contrôleur de domaine n'est joignable | Faire une escalade vers l'équipe qui gère la stratégie BitLocker ; vérifier le réseau avec le [runbook 04](../04-Network-Troubleshooting/README.fr.md) |
 | La protection reste `Off` après les redémarrages prévus | Suspendue avec `-RebootCount 0`, ou plus de redémarrages ont été prévus qu'il n'y en a eu | `Resume-BitLocker -MountPoint C:` |
+| La protection ne reprend pas sur un PC joint à Microsoft Entra ID | Quand la sauvegarde de la clé est exigée, Windows attend une connexion réseau jusqu'à 60 secondes au redémarrage ; la protection ne reprend pas si la clé ne peut pas être sauvegardée | Connecter le PC au réseau, de préférence par câble, puis `Resume-BitLocker -MountPoint C:` |
 | L'écran de récupération est apparu alors que BitLocker était suspendu | Le nombre de redémarrages a été épuisé avant le changement du firmware, ou le changement a été fait lors d'un redémarrage ultérieur | Récupérer avec le [runbook principal](README.fr.md), puis suspendre avec un nombre plus élevé la prochaine fois |
 
 ## Retour arrière
