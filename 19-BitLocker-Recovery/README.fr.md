@@ -207,14 +207,14 @@ Le script ne lit jamais un mot de passe de récupération : le rapport ne contie
 | Symptôme | Cause probable | Correction |
 |---|---|---|
 | La clé est refusée | Clé d'un autre appareil ou clé plus ancienne : l'ID ne correspond pas | Comparer l'ID de clé à l'écran avec le début de l'ID de la clé, caractère par caractère |
-| L'écran de récupération revient à chaque démarrage | La cause est toujours présente : ordre de démarrage, périphérique USB, paramètre du firmware | Étape 6 ; retirer le périphérique USB ou la station d'accueil et redémarrer ; rétablir le paramètre du firmware |
+| L'écran de récupération revient à chaque démarrage | La cause est toujours présente : ordre de démarrage, périphérique USB, paramètre du firmware | Étape 6 ; retirer le périphérique USB ou la station d'accueil et redémarrer ; rétablir le paramètre du firmware ; puis [renouveler les mesures de démarrage](RECOVERY-CAUSES.fr.md#étape-4--renouveler-les-mesures-de-démarrage-quand-lécran-revient) |
 | Récupération sur de nombreux PC le même jour | Une mise à jour du firmware a été déployée sans suspendre BitLocker | Faire une escalade vers l'équipe qui l'a déployée ; voir [suspendre avant des travaux planifiés](KEY-PROTECTORS-AND-BACKUP.fr.md#suspendre-la-protection-avant-des-travaux-planifiés-sur-le-firmware) |
 | Le clavier ne fonctionne pas sur l'écran de récupération | L'écran de prédémarrage n'a pas de pilote pour ce clavier ou cette station d'accueil | Utiliser le clavier intégré du portable, ou un clavier USB filaire ; les touches de fonction F1 à F10 tapent aussi des chiffres |
 | `ProtectionStatus` vaut `Off` après le démarrage | BitLocker a été suspendu (par une personne ou une mise à jour) et n'a pas encore repris | Si la protection est toujours désactivée après les redémarrages prévus, lancer `Resume-BitLocker -MountPoint C:` ([guide complémentaire](KEY-PROTECTORS-AND-BACKUP.fr.md#suspendre-la-protection-avant-des-travaux-planifiés-sur-le-firmware)) |
 
 ## Retour arrière
 
-Taper une clé de récupération ne change rien sur le disque : cela le déverrouille seulement une fois. La seule modification de ce runbook est l'étape 7 (une nouvelle clé), dont le retour arrière est décrit dans le guide complémentaire. Une réinitialisation, un effacement du TPM ou une réinstallation **ne peut pas être annulé** et ne fait jamais partie de cette procédure.
+Taper une clé de récupération ne change ni les données ni la clé sur le disque. Cela renouvelle toutefois les mesures du TPM, pour qu'elles correspondent à la configuration actuelle du PC : c'est pourquoi le démarrage suivant ne devrait pas demander la clé. La seule autre modification de ce runbook est l'étape 7 (une nouvelle clé), dont le retour arrière est décrit dans le guide complémentaire. Une réinitialisation, un effacement du TPM ou une réinstallation **ne peut pas être annulé** et ne fait jamais partie de cette procédure.
 
 ## Informations à fournir lors d'une escalade
 

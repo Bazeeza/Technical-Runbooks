@@ -207,14 +207,14 @@ The script never reads a recovery password: the report holds the IDs only. It ch
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | The key is refused | Key from another device or an older key: the ID does not match | Compare the key ID on the screen with the start of the key's ID, character by character |
-| The recovery screen comes back at every start | The cause is still present: boot order, a USB device, a firmware setting | Step 6; remove the USB device or dock and restart; restore the firmware setting |
+| The recovery screen comes back at every start | The cause is still present: boot order, a USB device, a firmware setting | Step 6; remove the USB device or dock and restart; restore the firmware setting; then [renew the boot measurements](RECOVERY-CAUSES.md#step-4--renew-the-boot-measurements-when-the-screen-comes-back) |
 | Recovery on many PCs on the same day | A firmware update was deployed without suspending BitLocker | Escalate to the team that deployed it; see [suspend before planned work](KEY-PROTECTORS-AND-BACKUP.md#suspend-before-planned-firmware-work) |
 | The keyboard does not work on the recovery screen | The pre-boot screen has no driver for that keyboard or dock | Use the laptop's built-in keyboard, or a wired USB keyboard; the function keys F1 to F10 also type digits |
 | `ProtectionStatus` is `Off` after the start | BitLocker was suspended (by a person or an update) and has not resumed yet | If protection is still off after the planned restarts, run `Resume-BitLocker -MountPoint C:` ([companion guide](KEY-PROTECTORS-AND-BACKUP.md#suspend-before-planned-firmware-work)) |
 
 ## Rollback
 
-Typing a recovery key changes nothing on the drive: it only unlocks it once. The only change in this runbook is step 7 (a new key), whose rollback is described in the companion guide. A reset, a TPM clear or a reinstall **cannot be undone** and is never part of this procedure.
+Typing a recovery key does not change the data or the key on the drive. It does renew the measurements of the TPM, so that they match the current configuration of the PC: this is why the next start should not ask for the key. The only other change in this runbook is step 7 (a new key), whose rollback is described in the companion guide. A reset, a TPM clear or a reinstall **cannot be undone** and is never part of this procedure.
 
 ## Information to give when escalating
 
