@@ -16,7 +16,7 @@
 | **Receiver** | Help desk technicians with administrator rights on workstations, IT students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · `manage-bde`, PowerShell `BitLocker` module |
-| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [Configure BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure) · [Rotate BitLocker recovery keys with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows#rotate-bitlocker-recovery-keys) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
+| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [repair-bde](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [Configure BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure) · [Rotate BitLocker recovery keys with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows#rotate-bitlocker-recovery-keys) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
 
 ---
 
@@ -212,6 +212,23 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 ```
 
 **Expected result:** `manage-bde -protectors -get C:` lists a single `Numerical Password` with the new ID, and that ID is in the key location.
+
+## When the drive is damaged
+
+A recovery password unlocks a healthy drive. When the drive itself is damaged and Windows or the recovery screen no longer starts, `repair-bde` can still save the data that is readable, by decrypting it to **another** drive. It is a last resort, for when there is no backup: escalate first, because each attempt reads a failing drive.
+
+```cmd
+repair-bde E: F: -rp <48-digit-recovery-password> -lf C:\Temp\repair-bde.log
+```
+
+Here `E:` is the damaged drive, connected to a working PC, `F:` is an empty drive at least as large, and the log goes to an existing folder of the working PC.
+
+> [!WARNING]
+> `repair-bde` deletes and overwrites **everything** on the output drive (`F:` in the example). Check the two letters twice before pressing Enter, and never write the log to that drive.
+
+- The recovery password (`-rp`) or the recovery key file (`-rk`) is always needed: without it, the data stays unreadable.
+- If the BitLocker metadata of the drive is damaged too, a **key package** is also needed (`-kp`). It is not created automatically, works only for its own drive, and is useless without the recovery password.
+- The tool cannot repair a drive that failed during its encryption or its decryption.
 
 ---
 

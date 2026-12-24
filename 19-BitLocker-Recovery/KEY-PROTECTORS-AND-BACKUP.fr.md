@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens du soutien technique avec des droits d'administrateur sur les postes de travail, étudiants en TI. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · `manage-bde`, module PowerShell `BitLocker` |
-| **Référence** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [Configure BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure) · [Rotate BitLocker recovery keys with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows#rotate-bitlocker-recovery-keys) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
+| **Référence** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [repair-bde](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [Configure BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure) · [Rotate BitLocker recovery keys with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows#rotate-bitlocker-recovery-keys) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
 
 ---
 
@@ -218,6 +218,23 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 ```
 
 **Résultat attendu :** `manage-bde -protectors -get C:` liste un seul `Numerical Password` avec le nouvel ID, et cet ID se trouve dans l'emplacement des clés.
+
+## Quand le disque est endommagé
+
+Un mot de passe de récupération déverrouille un disque sain. Quand le disque lui-même est endommagé et que Windows ou l'écran de récupération ne démarre plus, `repair-bde` peut encore sauver les données lisibles, en les déchiffrant vers un **autre** disque. C'est un dernier recours, quand il n'y a pas de sauvegarde : faire d'abord une escalade, car chaque essai lit un disque en train de tomber en panne.
+
+```cmd
+repair-bde E: F: -rp <48-digit-recovery-password> -lf C:\Temp\repair-bde.log
+```
+
+Ici, `E:` est le disque endommagé, branché à un PC qui fonctionne, `F:` est un disque vide au moins aussi grand, et le journal va dans un dossier existant du PC qui fonctionne.
+
+> [!WARNING]
+> `repair-bde` efface et écrase **tout** le contenu du disque de sortie (`F:` dans l'exemple). Vérifier deux fois les deux lettres avant d'appuyer sur Entrée, et ne jamais écrire le journal sur ce disque.
+
+- Le mot de passe de récupération (`-rp`) ou le fichier de clé de récupération (`-rk`) est toujours nécessaire : sans lui, les données restent illisibles.
+- Si les métadonnées BitLocker du disque sont aussi endommagées, un **key package** (jeu de clés) est également nécessaire (`-kp`). Il n'est pas créé automatiquement, ne fonctionne que pour son propre disque et ne sert à rien sans le mot de passe de récupération.
+- L'outil ne peut pas réparer un disque tombé en panne pendant son chiffrement ou son déchiffrement.
 
 ---
 
