@@ -145,7 +145,9 @@ Comparer ensuite avec ce qui a changé avant la récupération :
 | Trop d'essais de NIP erronés (PC avec un NIP de démarrage) | Le récit de l'utilisateur |
 | Le disque a été déplacé dans un autre PC | La fiche d'inventaire de l'appareil |
 
-Les journaux d'événements indiquent quand BitLocker est passé en récupération : dans l'Observateur d'événements, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** (le [runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) explique comment filtrer un journal autour d'une heure donnée). Dans PowerShell, ce journal s'appelle `Microsoft-Windows-BitLocker/BitLocker Management`, et il peut se lire sans droits d'administrateur. Les événements 773 et 774 indiquent quand BitLocker a été suspendu puis a repris, par exemple par une mise à jour avant un changement de firmware : une suspension sans reprise explique un `ProtectionStatus` à `Off`. Les autres ID de ce journal sont dans le [guide complémentaire](KEY-PROTECTORS-AND-BACKUP.fr.md#lire-les-événements-de-sauvegarde-sur-le-pc).
+Le journal **System** indique quand un mot de passe de récupération a servi à démarrer Windows (événement 24652 de la source `Microsoft-Windows-BitLocker-Driver`) et pourquoi le TPM n'a pas libéré la clé : le [guide des causes de récupération](RECOVERY-CAUSES.fr.md#étape-2--lire-les-événements-de-démarrage) donne la commande et la signification de chaque ID (le [runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.fr.md) explique comment filtrer un journal autour d'une heure donnée).
+
+Un deuxième journal enregistre les suspensions et les sauvegardes de clé : dans l'Observateur d'événements, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management**. Dans PowerShell, ce journal s'appelle `Microsoft-Windows-BitLocker/BitLocker Management`. Les deux journaux peuvent se lire sans droits d'administrateur. Les événements 773 et 774 indiquent quand BitLocker a été suspendu puis a repris, par exemple par une mise à jour avant un changement de firmware : une suspension sans reprise explique un `ProtectionStatus` à `Off`. Les autres ID de ce journal sont dans le [guide complémentaire](KEY-PROTECTORS-AND-BACKUP.fr.md#lire-les-événements-de-sauvegarde-sur-le-pc).
 
 ```powershell
 Get-WinEvent -FilterHashtable @{
@@ -201,6 +203,7 @@ Actions déjà faites                          :
 ## Travaux liés
 
 - [Protecteurs de clé, sauvegarde et remplacement](KEY-PROTECTORS-AND-BACKUP.fr.md) : vérifier la sauvegarde, suspendre avant des travaux planifiés, remplacer une clé utilisée
+- [Trouver pourquoi BitLocker a demandé la clé](RECOVERY-CAUSES.fr.md) : lire le code de l'écran de récupération et les événements de démarrage, arrêter un écran qui revient toujours
 - [01 Démarrage du PC et configuration du BIOS / UEFI](../01-PC-Boot-Process-and-BIOS-UEFI/README.fr.md) : Secure Boot, TPM et ordre de démarrage, les paramètres qui déclenchent le plus souvent la récupération
 - [02 Liste de vérification après l'installation de Windows 11](../02-Windows-11-Clean-Installation/POST-INSTALL-CHECKLIST.fr.md) : l'endroit où le chiffrement est activé sur un nouveau poste de travail
 - [13 Sauvegarde et restauration](../13-Backup-and-Restore/README.fr.md) : quand la clé est perdue, la sauvegarde est le seul moyen de retrouver les données

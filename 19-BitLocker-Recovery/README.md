@@ -145,7 +145,9 @@ Then compare with what changed before the recovery:
 | Too many wrong PIN attempts (PCs with a startup PIN) | The user's account of what happened |
 | The drive was moved to another PC | The asset record |
 
-The event logs show when BitLocker went into recovery: in Event Viewer, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management** ([runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.md) explains how to filter a log around a time). In PowerShell, the name of this log is `Microsoft-Windows-BitLocker/BitLocker Management`, and it can be read without administrator rights. Events 773 and 774 show when BitLocker was suspended and resumed, for example by an update before a firmware change: a suspension with no resume explains `ProtectionStatus` `Off`. The other IDs of this log are in the [companion guide](KEY-PROTECTORS-AND-BACKUP.md#read-the-backup-events-on-the-pc).
+The **System** log shows when a recovery password was used to start Windows (event 24652 of the source `Microsoft-Windows-BitLocker-Driver`) and why the TPM did not release the key: the [recovery causes guide](RECOVERY-CAUSES.md#step-2--read-the-startup-events) gives the command and the meaning of each ID ([runbook 18](../18-Windows-Event-Viewer-for-Help-Desk/README.md) explains how to filter a log around a time).
+
+A second log records the suspensions and the key backups: in Event Viewer, **Applications and Services Logs → Microsoft → Windows → BitLocker-API → Management**. In PowerShell, the name of this log is `Microsoft-Windows-BitLocker/BitLocker Management`. Both logs can be read without administrator rights. Events 773 and 774 show when BitLocker was suspended and resumed, for example by an update before a firmware change: a suspension with no resume explains `ProtectionStatus` `Off`. The other IDs of this log are in the [companion guide](KEY-PROTECTORS-AND-BACKUP.md#read-the-backup-events-on-the-pc).
 
 ```powershell
 Get-WinEvent -FilterHashtable @{
@@ -201,6 +203,7 @@ Actions already done            :
 ## Related work
 
 - [Key protectors, backup and rotation](KEY-PROTECTORS-AND-BACKUP.md): check the backup, suspend before planned work, replace a used key
+- [Find why BitLocker asked for the key](RECOVERY-CAUSES.md): read the code of the recovery screen and the startup events, stop a screen that keeps coming back
 - [01 PC Boot Process and BIOS / UEFI](../01-PC-Boot-Process-and-BIOS-UEFI/README.md): Secure Boot, TPM and boot order, the settings that most often trigger recovery
 - [02 Windows 11 post-installation checklist](../02-Windows-11-Clean-Installation/POST-INSTALL-CHECKLIST.md): where encryption is turned on for a new workstation
 - [13 Backup and Restore](../13-Backup-and-Restore/README.md): when the key is lost, the backup is the only way back to the data
