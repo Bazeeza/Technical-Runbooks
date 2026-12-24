@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens du soutien technique avec des droits d'administrateur sur les postes de travail, étudiants en TI. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · `manage-bde`, module PowerShell `BitLocker` |
-| **Référence** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
+| **Référence** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [Configure BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure) · [Rotate BitLocker recovery keys with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows#rotate-bitlocker-recovery-keys) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
 
 ---
 
@@ -161,6 +161,22 @@ Le commentaire signifie : s'il affiche encore Protection Off après les redémar
 ## Remplacer un mot de passe de récupération après utilisation
 
 Un mot de passe de récupération lu au téléphone est connu d'au moins deux personnes. Le remplacer pour que l'ancien ne déverrouille plus le disque. Certaines organisations le font automatiquement avec une stratégie qui renouvelle le mot de passe de récupération après son utilisation ; le vérifier d'abord, et faire ce remplacement à la main seulement quand ce n'est pas le cas.
+
+### Vérifier si une stratégie le fait
+
+La stratégie s'appelle **Configure recovery password rotation**. Elle existe seulement pour les appareils joints à Microsoft Entra ID, et ne fonctionne que si la sauvegarde du mot de passe de récupération est **exigée** :
+
+| Valeur | Effet |
+|---|---|
+| `0` | Aucun renouvellement automatique |
+| `1` (par défaut) | Renouvellement après utilisation sur les appareils joints à Microsoft Entra ID |
+| `2` | Renouvellement après utilisation sur les appareils joints à Microsoft Entra ID **et** sur les appareils à jonction hybride |
+
+Un PC joint seulement à un domaine local n'a pas de renouvellement automatique. Sur le PC, l'événement 857 du [journal BitLocker Management](#lire-les-événements-de-sauvegarde-sur-le-pc) prouve qu'un renouvellement a été fait.
+
+Avec Intune, un renouvellement peut aussi être lancé depuis le centre d'administration : **Devices** → **All devices** (Appareils → Tous les appareils) → l'appareil → **BitLocker key rotation** (Rotation des clés BitLocker). La même stratégie doit être activée sur l'appareil, et le rôle doit comprendre la tâche à distance qui renouvelle les clés BitLocker, comme le rôle intégré Help Desk Operator.
+
+### Le remplacer à la main
 
 L'ordre est important : **ajouter et sauvegarder le nouveau mot de passe avant de retirer l'ancien**, pour que le disque ne reste jamais sans porte de secours sauvegardée.
 

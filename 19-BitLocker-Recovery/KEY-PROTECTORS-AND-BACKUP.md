@@ -16,7 +16,7 @@
 | **Receiver** | Help desk technicians with administrator rights on workstations, IT students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · `manage-bde`, PowerShell `BitLocker` module |
-| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
+| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [Configure BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure) · [Rotate BitLocker recovery keys with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows#rotate-bitlocker-recovery-keys) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
 
 ---
 
@@ -157,6 +157,22 @@ Resume-BitLocker -MountPoint C:
 ## Replace a recovery password after use
 
 A recovery password read over the phone is known to at least two people. Replace it so that the old one no longer unlocks the drive. Some organizations do this automatically with a policy that rotates the recovery password after it has been used; check that first, and do this by hand only when it is not the case.
+
+### Check whether a policy does it
+
+The policy is **Configure recovery password rotation**. It exists for devices joined to Microsoft Entra ID only, and works only when the backup of the recovery password is set to **required**:
+
+| Value | Effect |
+|---|---|
+| `0` | No automatic rotation |
+| `1` (default) | Rotation after use on Microsoft Entra joined devices |
+| `2` | Rotation after use on Microsoft Entra joined **and** hybrid joined devices |
+
+A PC joined only to an on-premises domain has no automatic rotation. On the PC, event 857 of the [BitLocker Management log](#read-the-backup-events-on-the-pc) proves that a rotation was done.
+
+With Intune, a rotation can also be started from the admin center: **Devices** → **All devices** → the device → **BitLocker key rotation**. The same policy must be enabled on the device, and the role must include the remote task that rotates BitLocker keys, as the built-in Help Desk Operator role does.
+
+### Replace it by hand
 
 The order matters: **add and back up the new password before removing the old one**, so the drive is never left without a backed-up way back in.
 
