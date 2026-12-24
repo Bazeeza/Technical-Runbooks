@@ -14,8 +14,8 @@
 
     Each query names the source and the event ID together, because the same ID can mean different
     things for two different sources. The events are those of the common event IDs guide:
-    restarts, program crashes, services, disks, network, Windows Update, BitLocker suspensions and
-    failed recovery key backups (runbook 19) and, with -IncludeSecurity, sign-ins.
+    restarts, program crashes, services, disks, network, Windows Update, BitLocker recoveries,
+    suspensions and failed recovery key backups (runbook 19) and, with -IncludeSecurity, sign-ins.
 
     The script only reads the logs: it changes nothing, and it never clears a log. The report
     contains computer names, account names and file paths: treat it as internal ticket data.
@@ -83,6 +83,8 @@ $queries = @(
     @{ Area = 'Network'; Log = 'System'; Provider = 'Tcpip'; Ids = 4199 }
     @{ Area = 'Network'; Log = 'System'; Provider = 'Microsoft-Windows-DNS-Client'; Ids = 1014 }
     @{ Area = 'Update'; Log = 'System'; Provider = 'Microsoft-Windows-WindowsUpdateClient'; Ids = 20 }
+    # Startups with a recovery key, and why the boot manager could not use the TPM (runbook 19)
+    @{ Area = 'BitLocker'; Log = 'System'; Provider = 'Microsoft-Windows-BitLocker-Driver'; Ids = 24635, 24637, 24652, 24654, 24657, 24658 }
     # Optional: a computer without BitLocker may not have this log, which is then not reported
     @{ Area = 'BitLocker'; Log = 'Microsoft-Windows-BitLocker/BitLocker Management'; Provider = 'Microsoft-Windows-BitLocker-API'; Ids = 773, 774, 785, 829, 846; Optional = $true }
 )
@@ -110,6 +112,12 @@ $meanings = @{
     'Tcpip 4199'                                     = 'IP address conflict'
     'Microsoft-Windows-DNS-Client 1014'              = 'Name resolution timed out'
     'Microsoft-Windows-WindowsUpdateClient 20'       = 'Update failed to install'
+    'Microsoft-Windows-BitLocker-Driver 24635'       = 'BitLocker: the boot measurements did not match'
+    'Microsoft-Windows-BitLocker-Driver 24637'       = 'BitLocker: a boot application changed'
+    'Microsoft-Windows-BitLocker-Driver 24652'       = 'Windows started with a BitLocker recovery password'
+    'Microsoft-Windows-BitLocker-Driver 24654'       = 'Windows started with a BitLocker recovery key'
+    'Microsoft-Windows-BitLocker-Driver 24657'       = 'BitLocker: Secure Boot was disabled'
+    'Microsoft-Windows-BitLocker-Driver 24658'       = 'BitLocker: the Secure Boot configuration changed'
     'Microsoft-Windows-BitLocker-API 773'            = 'BitLocker suspended'
     'Microsoft-Windows-BitLocker-API 774'            = 'BitLocker resumed'
     'Microsoft-Windows-BitLocker-API 785'            = 'Recovery key backup to AD DS failed'
@@ -188,6 +196,7 @@ function Get-EventDetail {
         'Service Control Manager 7034' { return ('Service: {0} | Times: {1}' -f (Get-Field $Data 'param1' 0), (Get-Field $Data 'param2' 1)) }
         'Microsoft-Windows-DNS-Client 1014' { return ('Name: {0}' -f (Get-Field $Data 'QueryName' 0)) }
         'Microsoft-Windows-WindowsUpdateClient 20' { return ('Update: {0} | Error: {1}' -f (Get-Field $Data 'updateTitle' 1), (Get-Field $Data 'errorCode' 0)) }
+        { $_ -in 'Microsoft-Windows-BitLocker-Driver 24652', 'Microsoft-Windows-BitLocker-Driver 24654' } { return ('Key ID: {0}' -f (Get-Field $Data 'OptionalGUID')) }
         'Microsoft-Windows-Security-Auditing 4625' {
             return ('Account: {0} | Logon type: {1} | Status: {2} | Sub status: {3}' -f (Get-Field $Data 'TargetUserName'), (Get-Field $Data 'LogonType'), (Get-Field $Data 'Status'), (Get-Field $Data 'SubStatus'))
         }
@@ -334,6 +343,10 @@ if ($updates.Count -gt 0) {
     $findings.Add(('{0} failed update installation(s) (Windows Update 20): {1}.' -f $updates.Count, ($titles -join '; ')))
 }
 
+$recovered = @($timeline | Where-Object { $_.Key -in 'Microsoft-Windows-BitLocker-Driver 24652', 'Microsoft-Windows-BitLocker-Driver 24654' })
+if ($recovered.Count -gt 0) {
+    $findings.Add(('Windows started {0} time(s) with a BitLocker recovery key: find the cause and replace the key that was used (runbook 19, steps 6 and 7).' -f $recovered.Count))
+}
 $suspended = Get-ByKey 'Microsoft-Windows-BitLocker-API 773'
 if ($suspended.Count -gt 0) {
     $lastSuspend = $suspended[-1].Time

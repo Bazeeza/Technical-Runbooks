@@ -328,6 +328,19 @@ Describe 'Get-EventTimeline.ps1' {
             $text | Should -Match '1 failed recovery key backup\(s\)'
         }
 
+        It 'shows a startup with a recovery password, its key ID and the reason' {
+            $script:FakeEvents = @(
+                Get-FakeEvent -Log 'System' -Provider 'Microsoft-Windows-BitLocker-Driver' -Id 24657 -Time $script:Day.AddHours(9)
+                Get-FakeEvent -Log 'System' -Provider 'Microsoft-Windows-BitLocker-Driver' -Id 24652 -Time $script:Day.AddHours(9) -Fields ([ordered]@{ OptionalGUID = '{AAAAAAAA-1111-2222-3333-444444444444}' })
+            )
+            $options = $script:Window
+            $text = & $script:Reporter @options | Out-String -Width 300
+
+            $text | Should -Match 'Key ID: \{AAAAAAAA-1111-2222-3333-444444444444\}'
+            $text | Should -Match 'Secure Boot was disabled'
+            $text | Should -Match 'Windows started 1 time\(s\) with a BitLocker recovery key'
+        }
+
         It 'says nothing when the computer has no BitLocker log' {
             $script:FakeErrors = @{ 'Microsoft-Windows-BitLocker-API' = 'NoMatchingLogsFound,Microsoft.PowerShell.Commands.GetWinEventCommand' }
             $options = $script:Window
