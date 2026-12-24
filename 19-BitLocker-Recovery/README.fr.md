@@ -163,6 +163,28 @@ Get-WinEvent -FilterHashtable @{
 
 Une clé lue à voix haute n'est plus secrète. Certaines organisations la remplacent automatiquement (une stratégie qui renouvelle le mot de passe de récupération après son utilisation) ; sinon, la remplacer à la main avec la procédure de [Protecteurs de clé, sauvegarde et remplacement](KEY-PROTECTORS-AND-BACKUP.fr.md#remplacer-un-mot-de-passe-de-récupération-après-utilisation), ou faire une escalade vers l'équipe autorisée à le faire.
 
+## Vérification automatisée
+
+[`Get-BitLockerReport.ps1`](Get-BitLockerReport.ps1) réunit dans un seul rapport les vérifications des étapes 6 et 7 et des deux guides complémentaires. Le lancer en tant qu'administrateur sur le PC, après le démarrage :
+
+```powershell
+.\Get-BitLockerReport.ps1
+.\Get-BitLockerReport.ps1 -Days 7 -OutputPath "$env:USERPROFILE\Desktop\bitlocker.txt"
+```
+
+Si la stratégie d'exécution refuse le fichier, autoriser les scripts pour cette fenêtre seulement : `Set-ExecutionPolicy -Scope Process RemoteSigned`. Une copie téléchargée avec un navigateur reste bloquée : lire d'abord le script, puis lancer `Unblock-File .\Get-BitLockerReport.ps1`.
+
+| Partie du rapport | Contenu |
+|---|---|
+| **Volumes** | État du chiffrement et de la protection de chaque volume |
+| **Key protectors** | Type et ID de chaque protecteur et, pour chaque mot de passe de récupération, l'événement de sauvegarde qui nomme le même ID, avec son emplacement et sa date |
+| **Startups with a recovery key** | Date, ID de la clé utilisée, et raison inscrite au même démarrage |
+| **Suspensions, failed backups and rotations** | Les événements du journal BitLocker Management qui demandent de l'attention |
+| **Not read** | Ce qui a échoué, et pourquoi |
+| **Findings** | Ce que les faits indiquent : protection désactivée, aucun mot de passe de récupération, clé utilisée mais pas remplacée, récupération qui se répète |
+
+Le script ne lit jamais un mot de passe de récupération : le rapport ne contient que les ID. Il ne change rien. Sans droits d'administrateur, il indique que les volumes n'ont pas été lus, et montre quand même les événements. `no backup event` ne prouve pas qu'une clé est absente, car le journal écrase ses événements les plus anciens : comparer l'ID avec l'emplacement des clés.
+
 ---
 
 ## Vérification

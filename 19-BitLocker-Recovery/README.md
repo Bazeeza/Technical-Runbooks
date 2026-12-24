@@ -163,6 +163,28 @@ Get-WinEvent -FilterHashtable @{
 
 A key that was read out loud is no longer secret. Some organizations replace it automatically (a policy that rotates the recovery password after use); otherwise, replace it by hand with the procedure in [Key protectors, backup and rotation](KEY-PROTECTORS-AND-BACKUP.md#replace-a-recovery-password-after-use), or escalate to the team allowed to do it.
 
+## Automated check
+
+[`Get-BitLockerReport.ps1`](Get-BitLockerReport.ps1) gathers the checks of steps 6 and 7 and of the two companion guides in one report. Run it as administrator on the PC, after the start:
+
+```powershell
+.\Get-BitLockerReport.ps1
+.\Get-BitLockerReport.ps1 -Days 7 -OutputPath "$env:USERPROFILE\Desktop\bitlocker.txt"
+```
+
+If the execution policy refuses the file, allow scripts for this window only: `Set-ExecutionPolicy -Scope Process RemoteSigned`. A copy downloaded with a browser stays blocked: read the script first, then run `Unblock-File .\Get-BitLockerReport.ps1`.
+
+| Part of the report | What it holds |
+|---|---|
+| **Volumes** | Encryption and protection status of each volume |
+| **Key protectors** | Type and ID of each protector and, for each recovery password, the backup event that names the same ID, with its place and date |
+| **Startups with a recovery key** | Date, ID of the key used, and the reason logged at the same startup |
+| **Suspensions, failed backups and rotations** | The events of the BitLocker Management log that need attention |
+| **Not read** | What failed, and why |
+| **Findings** | What the facts point to: protection off, no recovery password, key used but not replaced, recovery that repeats |
+
+The script never reads a recovery password: the report holds the IDs only. It changes nothing. Without administrator rights, it reports that the volumes were not read, and still shows the events. `no backup event` does not prove that a key is missing, because the log overwrites its oldest events: compare the ID with the key location.
+
 ---
 
 ## Verification
