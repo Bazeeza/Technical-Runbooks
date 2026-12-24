@@ -188,6 +188,29 @@ flowchart TD
 | Perte au-dessus du bilan sur les deux fibres | Raccordements sales ou endommagés sur le chemin commun, ou câble endommagé | Nettoyer chaque raccordement ; puis un réflectomètre (OTDR) |
 | Perte beaucoup plus élevée à 1550 nm qu'à 1310 nm en monomode | Courbures prononcées : les longueurs d'onde plus longues fuient davantage dans les courbures | Vérifier le parcours du câble dans les baies et les chemins de câbles |
 
+## Calcul automatisé
+
+[`Get-FiberLossBudget.ps1`](Get-FiberLossBudget.ps1) fait ce calcul avec les valeurs maximales du tableau ci-dessus. Il fonctionne hors ligne et ne lit rien sur le PC ni sur les commutateurs :
+
+```powershell
+# Example 1, then example 2 with a loss of 1.9 dB read on the meter
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850
+.\Get-FiberLossBudget.ps1 -LengthKm 2 -FiberType SingleModeOutside -WavelengthNm 1310 -Splices 2 -MeasuredLossDb 1.9
+# Example 1 with a two-cord reference and the power values of a 10GBASE-SR transceiver
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850 -ReferenceCords 2 -TxMinDbm -7.3 -RxMinDbm -9.9
+```
+
+Les commentaires signifient : l'exemple 1, puis l'exemple 2 avec une perte de 1,9 dB lue sur le photomètre ; l'exemple 1 avec une référence à deux cordons et les puissances d'un module optique 10GBASE-SR.
+
+| Valeur | Signification |
+|---|---|
+| `LossBudgetDb` | Le bilan de perte avec tous les raccordements |
+| `TestLimitDb` | La limite pour le photomètre, sans les raccordements cachés par la méthode de référence (`-ReferenceCords`, 1 par défaut) |
+| `Verdict` | `Pass` (réussite) ou `Fail` (échec) pour `-MeasuredLossDb` ; une perte négative est signalée comme invalide |
+| `PowerLeftDb` | Ce qui reste du bilan de puissance si le lien perd tout son bilan : une valeur négative veut dire que ces modules optiques ne conviennent pas au lien |
+
+`-Connections` compte le raccordement de chaque extrémité du lien, et vaut 2 par défaut. Le script ne connaît pas la perte maximale donnée par une fiche technique à 1 Gb/s : la vérifier dans le [tableau des modules optiques](#comparer-avec-les-modules-optiques).
+
 ---
 
 ## Vérification

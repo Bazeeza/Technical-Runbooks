@@ -180,6 +180,27 @@ flowchart TD
 | Loss above the budget on both fibers | Dirty or damaged connections on the shared path, or a damaged cable | Clean every connection; then an OTDR |
 | Loss much higher at 1550 nm than at 1310 nm on single-mode | Tight bends: longer wavelengths leak more at bends | Check the cable path in the racks and trays |
 
+## Automated calculation
+
+[`Get-FiberLossBudget.ps1`](Get-FiberLossBudget.ps1) does this arithmetic with the maximum values of the table above. It works offline and reads nothing from the PC or the switches:
+
+```powershell
+# Example 1, then example 2 with a loss of 1.9 dB read on the meter
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850
+.\Get-FiberLossBudget.ps1 -LengthKm 2 -FiberType SingleModeOutside -WavelengthNm 1310 -Splices 2 -MeasuredLossDb 1.9
+# Example 1 with a two-cord reference and the power values of a 10GBASE-SR transceiver
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850 -ReferenceCords 2 -TxMinDbm -7.3 -RxMinDbm -9.9
+```
+
+| Value | Meaning |
+|---|---|
+| `LossBudgetDb` | The loss budget with every connection |
+| `TestLimitDb` | The limit for the meter, without the connections hidden by the reference method (`-ReferenceCords`, 1 by default) |
+| `Verdict` | `Pass` or `Fail` for `-MeasuredLossDb`; a negative loss is reported as invalid |
+| `PowerLeftDb` | What is left of the power budget if the link loses its whole budget: a negative value means that these transceivers do not suit the link |
+
+`-Connections` counts the one at each end of the link, and is 2 by default. The script does not know the maximum loss given by a data sheet at 1 Gb/s: check it in the [transceiver table](#compare-with-the-transceivers).
+
 ---
 
 ## Verification
