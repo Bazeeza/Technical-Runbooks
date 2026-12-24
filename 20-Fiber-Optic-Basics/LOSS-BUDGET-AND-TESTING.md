@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS XE `show` commands · light source and power meter |
-| **Reference** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Reference** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: 10GBASE SFP+ modules data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
 
 ---
 
@@ -102,6 +102,20 @@ Power budget (dB) = minimum Tx power (dBm) - receiver sensitivity (dBm)
 ```
 
 The link works when the loss of the link is **lower** than the power budget, with some margin left for ageing and future repairs. A link that is inside the cabling loss budget but uses transceivers with a smaller power budget is still a problem: check both numbers.
+
+Values from the Cisco data sheets of common transceivers, with the power budget calculated from them:
+
+| Transceiver | Minimum Tx | Minimum Rx | Power budget | Maximum loss of the link given by the data sheet |
+|---|---|---|---|---|
+| 1000BASE-SX | -9.5 dBm | -17 dBm | 7.5 dB | 3.6 dB on OM2, 5 dB on OM3, OM4 and OM5 |
+| 1000BASE-LX/LH | -9.5 dBm | -20 dBm | 10.5 dB | 6 dB on single-mode |
+| 10GBASE-SR | -7.3 dBm | -9.9 dBm | 2.6 dB | Not given in the table: use the power budget and the reach |
+| 10GBASE-LR | -8.2 dBm | -14.4 dBm | 6.2 dB | Not given in the table: use the power budget and the reach |
+
+Two lessons from this table:
+
+- **The power budget is not enough at 1 Gb/s.** The data sheet gives a lower maximum loss for the link, and both limits must be met: a 1000BASE-SX link on OM2 that loses 5 dB is out of specification, even though 7.5 dB looks sufficient.
+- **10GBASE-SR leaves almost no room.** Example 1 (2.03 dB) uses most of its 2.6 dB: one dirty connector can take the link down, and the margin of about 3 dB that the Fiber Optic Association recommends does not exist. Keep the number of patch panels low on these links.
 
 On short single-mode links, also check the data sheet for a **maximum** receive power: a long-reach transceiver can overload the receiver at the other end of a very short fiber.
 
