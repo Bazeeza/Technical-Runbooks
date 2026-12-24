@@ -16,7 +16,7 @@
 | **Receiver** | Help desk technicians with administrator rights on workstations, IT students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · `manage-bde`, PowerShell `BitLocker` module |
-| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
+| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
 
 ---
 
@@ -127,6 +127,19 @@ Suspend-BitLocker -MountPoint C: -RebootCount 1
 ```
 
 `-RebootCount` is the number of restarts after which protection resumes by itself, from 0 to 15; `0` means "until someone runs `Resume-BitLocker`". Use the smallest number the work needs: a firmware update that restarts twice needs `2`.
+
+Not every update needs this step. According to Microsoft's BitLocker FAQ:
+
+| Update or change | Suspend by hand first? |
+|---|---|
+| Windows quality and feature updates | No |
+| TPM firmware update that uses the Windows API | No: BitLocker is suspended automatically |
+| TPM firmware update that clears the TPM outside of the Windows API | Yes |
+| Third-party tool that changes the UEFI / BIOS configuration | Yes |
+| Manual change of the Secure Boot databases | Yes, if BitLocker uses Secure Boot for integrity validation |
+| UEFI / BIOS firmware installed without the Windows update mechanism | Yes, if BitLocker does **not** use Secure Boot for integrity validation |
+
+`manage-bde -protectors -get C:` answers the condition of the last two lines: the TPM protector shows `Uses Secure Boot for integrity validation` when it applies. When in doubt, suspend: the drive stays encrypted.
 
 After the work, check that protection is back:
 
