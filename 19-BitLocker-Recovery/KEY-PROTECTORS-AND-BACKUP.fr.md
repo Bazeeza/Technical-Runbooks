@@ -118,7 +118,7 @@ Get-WinEvent -FilterHashtable @{
 } | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List
 ```
 
-Le message d'un événement de sauvegarde donne le **GUID du protecteur**, qui est l'ID du mot de passe de récupération : le comparer à l'ID relevé à l'étape précédente. Une sauvegarde en échec (846, 785 ou 829) explique une clé absente de l'emplacement des clés. Pour lire la liste complète sur un PC, utiliser la méthode du [guide des ID d'événements courants](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md#un-id-absent-de-ces-tableaux) avec la source `Microsoft-Windows-BitLocker-API`.
+Le message d'une sauvegarde réussie (845, 784 ou 828) donne le **GUID du protecteur**, qui est l'ID du mot de passe de récupération : le comparer à l'ID relevé à l'étape précédente. Un échec de sauvegarde dans AD DS (785) le nomme aussi, mais 846 et 829 ne donnent qu'un code d'erreur : ils ne disent pas quelle clé a échoué. Une sauvegarde en échec (846, 785 ou 829) explique une clé absente de l'emplacement des clés. Pour lire la liste complète sur un PC, utiliser la méthode du [guide des ID d'événements courants](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.fr.md#un-id-absent-de-ces-tableaux) avec la source `Microsoft-Windows-BitLocker-API`.
 
 ## Suspendre la protection avant des travaux planifiés sur le firmware
 

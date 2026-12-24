@@ -116,7 +116,7 @@ Get-WinEvent -FilterHashtable @{
 } | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List
 ```
 
-The message of a backup event gives the **protector GUID**, which is the ID of the recovery password: compare it with the ID listed in the previous step. A failed backup (846, 785 or 829) explains a key that is missing from the key location. To read the full list on a PC, use the method of the [common event IDs guide](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#an-id-that-is-not-in-these-tables) with the source `Microsoft-Windows-BitLocker-API`.
+The message of a successful backup (845, 784 or 828) gives the **protector GUID**, which is the ID of the recovery password: compare it with the ID listed in the previous step. A failed backup to AD DS (785) also names it, but 846 and 829 give only an error code: they do not say which key failed. A failed backup (846, 785 or 829) explains a key that is missing from the key location. To read the full list on a PC, use the method of the [common event IDs guide](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#an-id-that-is-not-in-these-tables) with the source `Microsoft-Windows-BitLocker-API`.
 
 ## Suspend before planned firmware work
 
