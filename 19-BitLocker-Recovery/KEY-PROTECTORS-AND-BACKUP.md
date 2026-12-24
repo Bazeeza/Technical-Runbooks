@@ -16,7 +16,7 @@
 | **Receiver** | Help desk technicians with administrator rights on workstations, IT students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · `manage-bde`, PowerShell `BitLocker` module |
-| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
+| **Reference** | [manage-bde protectors](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-protectors) · [repair-bde](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde) · [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) · [Add-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/add-bitlockerkeyprotector) · [Remove-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/remove-bitlockerkeyprotector) · [BackupToAAD-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backuptoaad-bitlockerkeyprotector) · [Backup-BitLockerKeyProtector](https://learn.microsoft.com/en-us/powershell/module/bitlocker/backup-bitlockerkeyprotector) · [Configure BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure) · [Rotate BitLocker recovery keys with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-bitlocker-windows#rotate-bitlocker-recovery-keys) · [BitLocker FAQ](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/faq) · [BitLocker recovery overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) |
 
 ---
 
@@ -116,7 +116,7 @@ Get-WinEvent -FilterHashtable @{
 } | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-List
 ```
 
-The message of a backup event gives the **protector GUID**, which is the ID of the recovery password: compare it with the ID listed in the previous step. A failed backup (846, 785 or 829) explains a key that is missing from the key location. To read the full list on a PC, use the method of the [common event IDs guide](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#an-id-that-is-not-in-these-tables) with the source `Microsoft-Windows-BitLocker-API`.
+The message of a successful backup (845, 784 or 828) gives the **protector GUID**, which is the ID of the recovery password: compare it with the ID listed in the previous step. A failed backup to AD DS (785) also names it, but 846 and 829 give only an error code: they do not say which key failed. A failed backup (846, 785 or 829) explains a key that is missing from the key location. To read the full list on a PC, use the method of the [common event IDs guide](../18-Windows-Event-Viewer-for-Help-Desk/COMMON-EVENT-IDS.md#an-id-that-is-not-in-these-tables) with the source `Microsoft-Windows-BitLocker-API`.
 
 ## Suspend before planned firmware work
 
@@ -127,6 +127,19 @@ Suspend-BitLocker -MountPoint C: -RebootCount 1
 ```
 
 `-RebootCount` is the number of restarts after which protection resumes by itself, from 0 to 15; `0` means "until someone runs `Resume-BitLocker`". Use the smallest number the work needs: a firmware update that restarts twice needs `2`.
+
+Not every update needs this step. According to Microsoft's BitLocker FAQ:
+
+| Update or change | Suspend by hand first? |
+|---|---|
+| Windows quality and feature updates | No |
+| TPM firmware update that uses the Windows API | No: BitLocker is suspended automatically |
+| TPM firmware update that clears the TPM outside of the Windows API | Yes |
+| Third-party tool that changes the UEFI / BIOS configuration | Yes |
+| Manual change of the Secure Boot databases | Yes, if BitLocker uses Secure Boot for integrity validation |
+| UEFI / BIOS firmware installed without the Windows update mechanism | Yes, if BitLocker does **not** use Secure Boot for integrity validation |
+
+`manage-bde -protectors -get C:` answers the condition of the last two lines: the TPM protector shows `Uses Secure Boot for integrity validation` when it applies. When in doubt, suspend: the drive stays encrypted.
 
 After the work, check that protection is back:
 
@@ -144,6 +157,22 @@ Resume-BitLocker -MountPoint C:
 ## Replace a recovery password after use
 
 A recovery password read over the phone is known to at least two people. Replace it so that the old one no longer unlocks the drive. Some organizations do this automatically with a policy that rotates the recovery password after it has been used; check that first, and do this by hand only when it is not the case.
+
+### Check whether a policy does it
+
+The policy is **Configure recovery password rotation**. It exists for devices joined to Microsoft Entra ID only, and works only when the backup of the recovery password is set to **required**:
+
+| Value | Effect |
+|---|---|
+| `0` | No automatic rotation |
+| `1` (default) | Rotation after use on Microsoft Entra joined devices |
+| `2` | Rotation after use on Microsoft Entra joined **and** hybrid joined devices |
+
+A PC joined only to an on-premises domain has no automatic rotation. On the PC, event 857 of the [BitLocker Management log](#read-the-backup-events-on-the-pc) proves that a rotation was done.
+
+With Intune, a rotation can also be started from the admin center: **Devices** → **All devices** → the device → **BitLocker key rotation**. The same policy must be enabled on the device, and the role must include the remote task that rotates BitLocker keys, as the built-in Help Desk Operator role does.
+
+### Replace it by hand
 
 The order matters: **add and back up the new password before removing the old one**, so the drive is never left without a backed-up way back in.
 
@@ -184,6 +213,23 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 
 **Expected result:** `manage-bde -protectors -get C:` lists a single `Numerical Password` with the new ID, and that ID is in the key location.
 
+## When the drive is damaged
+
+A recovery password unlocks a healthy drive. When the drive itself is damaged and Windows or the recovery screen no longer starts, `repair-bde` can still save the data that is readable, by decrypting it to **another** drive. It is a last resort, for when there is no backup: escalate first, because each attempt reads a failing drive.
+
+```cmd
+repair-bde E: F: -rp <48-digit-recovery-password> -lf C:\Temp\repair-bde.log
+```
+
+Here `E:` is the damaged drive, connected to a working PC, `F:` is an empty drive at least as large, and the log goes to an existing folder of the working PC.
+
+> [!WARNING]
+> `repair-bde` deletes and overwrites **everything** on the output drive (`F:` in the example). Check the two letters twice before pressing Enter, and never write the log to that drive.
+
+- The recovery password (`-rp`) or the recovery key file (`-rk`) is always needed: without it, the data stays unreadable.
+- If the BitLocker metadata of the drive is damaged too, a **key package** is also needed (`-kp`). It is not created automatically, works only for its own drive, and is useless without the recovery password.
+- The tool cannot repair a drive that failed during its encryption or its decryption.
+
 ---
 
 ## Verification
@@ -200,6 +246,7 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 | `BackupToAAD-BitLockerKeyProtector` fails | The PC is not joined to Microsoft Entra ID, or has no connection to it | Check the join state with `dsregcmd /status`; use the AD DS backup if the PC is domain-joined |
 | `Backup-BitLockerKeyProtector` fails | Key backup to AD DS is not allowed by policy, or no domain controller is reachable | Escalate to the team that manages the BitLocker policy; check the network with [runbook 04](../04-Network-Troubleshooting/README.md) |
 | Protection stays `Off` after the planned restarts | Suspended with `-RebootCount 0`, or more restarts were planned than happened | `Resume-BitLocker -MountPoint C:` |
+| Protection does not resume on a PC joined to Microsoft Entra ID | When the key backup is required, Windows waits up to 60 seconds for a network connection at the restart; protection does not resume if the key cannot be backed up | Connect the PC to the network, preferably by cable, then `Resume-BitLocker -MountPoint C:` |
 | The recovery screen appeared even though BitLocker was suspended | The restart count ran out before the firmware change, or the change was made at a later restart | Recover with the [main runbook](README.md), then suspend with a higher count next time |
 
 ## Rollback
@@ -212,4 +259,4 @@ Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId '{old-ID-from-step-1
 
 <sub>Written by bazeeza · Found an error? <a href="https://github.com/Bazeeza/Technical-Runbooks/issues/new?template=runbook-error.yml">Report it here</a>.</sub>
 
-[← Back to runbook 19: BitLocker Recovery Procedure](README.md) · [Contents](../README.md#runbooks)
+[← Back to runbook 19: BitLocker Recovery Procedure](README.md) · [Contents](../README.md#runbooks) · [See also: Find why BitLocker asked for the key](RECOVERY-CAUSES.md)

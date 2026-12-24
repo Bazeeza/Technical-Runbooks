@@ -164,7 +164,7 @@ wevtutil epl System C:\Temp\System-errors.evtx /q:"*[System[(Level=1 or Level=2)
 
 ## Automated check
 
-[`Get-EventTimeline.ps1`](Get-EventTimeline.ps1) runs steps 1 to 5 in one command for the events of the [common event IDs guide](COMMON-EVENT-IDS.md): restarts, program crashes, services, disks, network and Windows Update. It also reads the BitLocker suspensions and the failed recovery key backups of the [runbook 19 companion guide](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md#read-the-backup-events-on-the-pc). It needs no administrator rights, except for the sign-in events:
+[`Get-EventTimeline.ps1`](Get-EventTimeline.ps1) runs steps 1 to 5 in one command for the events of the [common event IDs guide](COMMON-EVENT-IDS.md): restarts, program crashes, services, disks, network and Windows Update. It also reads the [startups with a BitLocker recovery key](COMMON-EVENT-IDS.md#the-pc-asked-for-its-bitlocker-key), the BitLocker suspensions and the failed recovery key backups of the [runbook 19 companion guide](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md#read-the-backup-events-on-the-pc). It needs no administrator rights, except for the sign-in events:
 
 ```powershell
 .\Get-EventTimeline.ps1

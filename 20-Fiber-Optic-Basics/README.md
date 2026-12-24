@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS XE `show` commands · fiber inspection scope, visual fault locator, light source and power meter |
-| **Reference** | [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Reference** | [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
 
 ---
 
@@ -92,6 +92,9 @@ The switch port does not talk to fiber directly: an optical **transceiver** (SFP
 | 10GBASE-LR | Single-mode | 1310 nm | 10 km |
 
 An SR transceiver at one end and an LR transceiver at the other never form a link, even on a perfect fiber.
+
+> [!NOTE]
+> There is one documented exception to the rule on mixing fibers. Cisco's data sheet allows 1000BASE-LX/LH transceivers on older multimode fiber, up to 550 m, with a special **mode-conditioning** patch cord at the transceivers. Do not replace such a cord with an ordinary one.
 
 ## Decision flow
 

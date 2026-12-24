@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens réseau, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS XE · microscope d'inspection de fibre, localisateur visuel de défaut, source lumineuse et photomètre |
-| **Référence** | [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Référence** | [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
 
 ---
 
@@ -92,6 +92,9 @@ Le port du commutateur ne communique pas directement avec la fibre : un **module
 | 10GBASE-LR | Monomode | 1310 nm | 10 km |
 
 Un module optique SR à une extrémité et un module optique LR à l'autre ne forment jamais de lien, même sur une fibre parfaite.
+
+> [!NOTE]
+> Il existe une exception documentée à la règle sur le mélange des fibres. La fiche technique de Cisco permet les modules optiques 1000BASE-LX/LH sur de la fibre multimode ancienne, jusqu'à 550 m, avec un cordon spécial de **conditionnement de mode** (*mode-conditioning*) aux modules optiques. Un tel cordon ne doit pas être remplacé par un cordon ordinaire.
 
 ## Arbre de décision
 

@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS XE `show` commands · light source and power meter |
-| **Reference** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Reference** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: 10GBASE SFP+ modules data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
 
 ---
 
@@ -103,6 +103,20 @@ Power budget (dB) = minimum Tx power (dBm) - receiver sensitivity (dBm)
 
 The link works when the loss of the link is **lower** than the power budget, with some margin left for ageing and future repairs. A link that is inside the cabling loss budget but uses transceivers with a smaller power budget is still a problem: check both numbers.
 
+Values from the Cisco data sheets of common transceivers, with the power budget calculated from them:
+
+| Transceiver | Minimum Tx | Minimum Rx | Power budget | Maximum loss of the link given by the data sheet |
+|---|---|---|---|---|
+| 1000BASE-SX | -9.5 dBm | -17 dBm | 7.5 dB | 3.6 dB on OM2, 5 dB on OM3, OM4 and OM5 |
+| 1000BASE-LX/LH | -9.5 dBm | -20 dBm | 10.5 dB | 6 dB on single-mode |
+| 10GBASE-SR | -7.3 dBm | -9.9 dBm | 2.6 dB | Not given in the table: use the power budget and the reach |
+| 10GBASE-LR | -8.2 dBm | -14.4 dBm | 6.2 dB | Not given in the table: use the power budget and the reach |
+
+Two lessons from this table:
+
+- **The power budget is not enough at 1 Gb/s.** The data sheet gives a lower maximum loss for the link, and both limits must be met: a 1000BASE-SX link on OM2 that loses 5 dB is out of specification, even though 7.5 dB looks sufficient.
+- **10GBASE-SR leaves almost no room.** Example 1 (2.03 dB) uses most of its 2.6 dB: one dirty connector can take the link down, and the margin of about 3 dB that the Fiber Optic Association recommends does not exist. Keep the number of patch panels low on these links.
+
 On short single-mode links, also check the data sheet for a **maximum** receive power: a long-reach transceiver can overload the receiver at the other end of a very short fiber.
 
 ## Measure the loss with a light source and power meter
@@ -116,6 +130,18 @@ This is the reference test for a fiber link, used to accept new cabling and to p
 5. **Compare** with the loss budget: lower is a pass, higher is a fail.
 
 **Expected result:** a loss per fiber and per wavelength, all below the budget, recorded with the date, the equipment and the reference method.
+
+### Match the budget with the reference method
+
+Setting the meter to 0 dB through several cords hides the connections between those cords: the result is lower for the same link. The budget must leave out the same number of connections, or a bad link passes:
+
+| Reference set with | Connections hidden in the reference | Connections to count in the budget | Limit for example 1 |
+|---|---|---|---|
+| 1 cord | 0 | All, with both ends of the link | 2.03 dB |
+| 2 cords | 1 | All but one | 1.28 dB |
+| 3 cords | 2 | All but the two ends | 0.53 dB |
+
+In a test published by the Fiber Optic Association, the same 520 m multimode link at 850 nm gave 2.96 dB with one cord, 2.66 dB with two and 2.48 dB with three. A loss without its reference method cannot be compared with anything.
 
 ## Estimate the loss from the switch
 
@@ -153,6 +179,27 @@ flowchart TD
 | Loss above the budget on one fiber only | One connector, splice or cord on that fiber | Inspect and clean that path again; then an OTDR to locate it |
 | Loss above the budget on both fibers | Dirty or damaged connections on the shared path, or a damaged cable | Clean every connection; then an OTDR |
 | Loss much higher at 1550 nm than at 1310 nm on single-mode | Tight bends: longer wavelengths leak more at bends | Check the cable path in the racks and trays |
+
+## Automated calculation
+
+[`Get-FiberLossBudget.ps1`](Get-FiberLossBudget.ps1) does this arithmetic with the maximum values of the table above. It works offline and reads nothing from the PC or the switches:
+
+```powershell
+# Example 1, then example 2 with a loss of 1.9 dB read on the meter
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850
+.\Get-FiberLossBudget.ps1 -LengthKm 2 -FiberType SingleModeOutside -WavelengthNm 1310 -Splices 2 -MeasuredLossDb 1.9
+# Example 1 with a two-cord reference and the power values of a 10GBASE-SR transceiver
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850 -ReferenceCords 2 -TxMinDbm -7.3 -RxMinDbm -9.9
+```
+
+| Value | Meaning |
+|---|---|
+| `LossBudgetDb` | The loss budget with every connection |
+| `TestLimitDb` | The limit for the meter, without the connections hidden by the reference method (`-ReferenceCords`, 1 by default) |
+| `Verdict` | `Pass` or `Fail` for `-MeasuredLossDb`; a negative loss is reported as invalid |
+| `PowerLeftDb` | What is left of the power budget if the link loses its whole budget: a negative value means that these transceivers do not suit the link |
+
+`-Connections` counts the one at each end of the link, and is 2 by default. The script does not know the maximum loss given by a data sheet at 1 Gb/s: check it in the [transceiver table](#compare-with-the-transceivers).
 
 ---
 

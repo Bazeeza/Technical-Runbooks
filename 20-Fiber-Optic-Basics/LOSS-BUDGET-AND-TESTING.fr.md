@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens réseau, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS XE · source lumineuse et photomètre |
-| **Référence** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Référence** | [FOA: Calculating fiber optic loss budgets](https://www.thefoa.org/tech/lossbudg.htm) · [FOA: Five ways to test loss](https://www.thefoa.org/tech/ref/testing/5ways/fiveways.html) · [Cisco: 10GBASE SFP+ modules data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
 
 ---
 
@@ -109,6 +109,20 @@ Autrement dit : bilan de puissance = puissance Tx minimale moins la sensibilité
 
 Le lien fonctionne quand sa perte est **inférieure** au bilan de puissance, avec une certaine marge pour le vieillissement et les réparations futures. Un lien qui respecte le bilan de perte du câblage mais qui utilise des modules optiques au bilan de puissance plus petit pose quand même problème : vérifier les deux chiffres.
 
+Valeurs des fiches techniques de Cisco pour des modules optiques courants, avec le bilan de puissance calculé à partir d'elles :
+
+| Module optique | Tx minimale | Rx minimale | Bilan de puissance | Perte maximale du lien donnée par la fiche technique |
+|---|---|---|---|---|
+| 1000BASE-SX | -9,5 dBm | -17 dBm | 7,5 dB | 3,6 dB sur OM2, 5 dB sur OM3, OM4 et OM5 |
+| 1000BASE-LX/LH | -9,5 dBm | -20 dBm | 10,5 dB | 6 dB en monomode |
+| 10GBASE-SR | -7,3 dBm | -9,9 dBm | 2,6 dB | Pas dans le tableau : utiliser le bilan de puissance et la portée |
+| 10GBASE-LR | -8,2 dBm | -14,4 dBm | 6,2 dB | Pas dans le tableau : utiliser le bilan de puissance et la portée |
+
+Deux leçons à tirer de ce tableau :
+
+- **Le bilan de puissance ne suffit pas à 1 Gb/s.** La fiche technique donne une perte maximale plus basse pour le lien, et les deux limites doivent être respectées : un lien 1000BASE-SX sur OM2 qui perd 5 dB est hors spécification, même si 7,5 dB semble suffisant.
+- **10GBASE-SR ne laisse presque aucune place.** L'exemple 1 (2,03 dB) utilise la plus grande partie de ses 2,6 dB : un seul connecteur sale peut faire tomber le lien, et la marge d'environ 3 dB que recommande la Fiber Optic Association n'existe pas. Limiter le nombre de panneaux de brassage sur ces liens.
+
 Sur les liens monomodes courts, vérifier aussi dans la fiche technique la puissance de réception **maximale** : un module optique longue portée peut surcharger le récepteur à l'autre extrémité d'une fibre très courte.
 
 ## Mesurer la perte avec une source lumineuse et un photomètre
@@ -122,6 +136,18 @@ C'est le test de référence pour un lien en fibre, utilisé pour accepter un no
 5. **Comparer** avec le bilan de perte : une valeur inférieure est une réussite, une valeur supérieure est un échec.
 
 **Résultat attendu :** une perte par fibre et par longueur d'onde, toutes sous le bilan, enregistrées avec la date, l'équipement et la méthode de référence.
+
+### Accorder le bilan avec la méthode de référence
+
+Régler le photomètre à 0 dB à travers plusieurs cordons cache les raccordements entre ces cordons : le résultat est plus bas pour le même lien. Le bilan doit laisser de côté le même nombre de raccordements, sinon un mauvais lien réussit le test :
+
+| Référence établie avec | Raccordements cachés dans la référence | Raccordements à compter dans le bilan | Limite pour l'exemple 1 |
+|---|---|---|---|
+| 1 cordon | 0 | Tous, avec les deux extrémités du lien | 2,03 dB |
+| 2 cordons | 1 | Tous sauf un | 1,28 dB |
+| 3 cordons | 2 | Tous sauf les deux extrémités | 0,53 dB |
+
+Dans un essai publié par la Fiber Optic Association, le même lien multimode de 520 m à 850 nm a donné 2,96 dB avec un cordon, 2,66 dB avec deux et 2,48 dB avec trois. Une perte sans sa méthode de référence ne peut être comparée à rien.
 
 ## Estimer la perte à partir du commutateur
 
@@ -161,6 +187,29 @@ flowchart TD
 | Perte au-dessus du bilan sur une seule fibre | Un connecteur, une épissure ou un cordon sur cette fibre | Inspecter et nettoyer de nouveau ce chemin ; puis un réflectomètre (OTDR) pour le localiser |
 | Perte au-dessus du bilan sur les deux fibres | Raccordements sales ou endommagés sur le chemin commun, ou câble endommagé | Nettoyer chaque raccordement ; puis un réflectomètre (OTDR) |
 | Perte beaucoup plus élevée à 1550 nm qu'à 1310 nm en monomode | Courbures prononcées : les longueurs d'onde plus longues fuient davantage dans les courbures | Vérifier le parcours du câble dans les baies et les chemins de câbles |
+
+## Calcul automatisé
+
+[`Get-FiberLossBudget.ps1`](Get-FiberLossBudget.ps1) fait ce calcul avec les valeurs maximales du tableau ci-dessus. Il fonctionne hors ligne et ne lit rien sur le PC ni sur les commutateurs :
+
+```powershell
+# Example 1, then example 2 with a loss of 1.9 dB read on the meter
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850
+.\Get-FiberLossBudget.ps1 -LengthKm 2 -FiberType SingleModeOutside -WavelengthNm 1310 -Splices 2 -MeasuredLossDb 1.9
+# Example 1 with a two-cord reference and the power values of a 10GBASE-SR transceiver
+.\Get-FiberLossBudget.ps1 -LengthKm 0.15 -FiberType Multimode -WavelengthNm 850 -ReferenceCords 2 -TxMinDbm -7.3 -RxMinDbm -9.9
+```
+
+Les commentaires signifient : l'exemple 1, puis l'exemple 2 avec une perte de 1,9 dB lue sur le photomètre ; l'exemple 1 avec une référence à deux cordons et les puissances d'un module optique 10GBASE-SR.
+
+| Valeur | Signification |
+|---|---|
+| `LossBudgetDb` | Le bilan de perte avec tous les raccordements |
+| `TestLimitDb` | La limite pour le photomètre, sans les raccordements cachés par la méthode de référence (`-ReferenceCords`, 1 par défaut) |
+| `Verdict` | `Pass` (réussite) ou `Fail` (échec) pour `-MeasuredLossDb` ; une perte négative est signalée comme invalide |
+| `PowerLeftDb` | Ce qui reste du bilan de puissance si le lien perd tout son bilan : une valeur négative veut dire que ces modules optiques ne conviennent pas au lien |
+
+`-Connections` compte le raccordement de chaque extrémité du lien, et vaut 2 par défaut. Le script ne connaît pas la perte maximale donnée par une fiche technique à 1 Gb/s : la vérifier dans le [tableau des modules optiques](#comparer-avec-les-modules-optiques).
 
 ---
 
