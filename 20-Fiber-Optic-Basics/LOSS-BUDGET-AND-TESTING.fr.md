@@ -123,6 +123,18 @@ C'est le test de référence pour un lien en fibre, utilisé pour accepter un no
 
 **Résultat attendu :** une perte par fibre et par longueur d'onde, toutes sous le bilan, enregistrées avec la date, l'équipement et la méthode de référence.
 
+### Accorder le bilan avec la méthode de référence
+
+Régler le photomètre à 0 dB à travers plusieurs cordons cache les raccordements entre ces cordons : le résultat est plus bas pour le même lien. Le bilan doit laisser de côté le même nombre de raccordements, sinon un mauvais lien réussit le test :
+
+| Référence établie avec | Raccordements cachés dans la référence | Raccordements à compter dans le bilan | Limite pour l'exemple 1 |
+|---|---|---|---|
+| 1 cordon | 0 | Tous, avec les deux extrémités du lien | 2,03 dB |
+| 2 cordons | 1 | Tous sauf un | 1,28 dB |
+| 3 cordons | 2 | Tous sauf les deux extrémités | 0,53 dB |
+
+Dans un essai publié par la Fiber Optic Association, le même lien multimode de 520 m à 850 nm a donné 2,96 dB avec un cordon, 2,66 dB avec deux et 2,48 dB avec trois. Une perte sans sa méthode de référence ne peut être comparée à rien.
+
 ## Estimer la perte à partir du commutateur
 
 Quand les deux extrémités ont des modules optiques avec surveillance optique numérique (DOM), les commutateurs donnent une estimation rapide sans rien débrancher :

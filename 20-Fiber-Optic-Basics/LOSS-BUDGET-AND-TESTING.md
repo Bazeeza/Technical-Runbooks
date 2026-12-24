@@ -117,6 +117,18 @@ This is the reference test for a fiber link, used to accept new cabling and to p
 
 **Expected result:** a loss per fiber and per wavelength, all below the budget, recorded with the date, the equipment and the reference method.
 
+### Match the budget with the reference method
+
+Setting the meter to 0 dB through several cords hides the connections between those cords: the result is lower for the same link. The budget must leave out the same number of connections, or a bad link passes:
+
+| Reference set with | Connections hidden in the reference | Connections to count in the budget | Limit for example 1 |
+|---|---|---|---|
+| 1 cord | 0 | All, with both ends of the link | 2.03 dB |
+| 2 cords | 1 | All but one | 1.28 dB |
+| 3 cords | 2 | All but the two ends | 0.53 dB |
+
+In a test published by the Fiber Optic Association, the same 520 m multimode link at 850 nm gave 2.96 dB with one cord, 2.66 dB with two and 2.48 dB with three. A loss without its reference method cannot be compared with anything.
+
 ## Estimate the loss from the switch
 
 When both ends have transceivers with digital optical monitoring, the switches give a quick estimate without unplugging anything:
