@@ -142,6 +142,28 @@ flowchart TD
 | Low | Low | Something shared: a bent or damaged cable, a dirty duplex connector or a panel |
 | None | None | Fibers swapped ([step 4 of the runbook](README.md#step-4--check-polarity)), both cords unplugged, or cable cut |
 
+## Automated comparison
+
+[`Compare-OpticalPower.ps1`](Compare-OpticalPower.ps1) does step 4 on text that you have already copied. Save the output of `show interfaces <port> transceiver detail` of each switch in its own file, then:
+
+```powershell
+# One port in each file
+.\Compare-OpticalPower.ps1 -LocalPath .\switch-a.txt -RemotePath .\switch-b.txt
+# Several ports in the files, and the loss budget of the link
+.\Compare-OpticalPower.ps1 -LocalPath .\switch-a.txt -RemotePath .\switch-b.txt -LocalPort Te1/1/1 -RemotePort Te1/1/4 -MaxLossDb 2.03
+```
+
+It returns one object per fiber:
+
+| Value | Meaning |
+|---|---|
+| `TxDbm`, `RxDbm`, `RxFlag` | The power sent by one end, received by the other, and the flag of the receiver |
+| `LossDb` | Tx minus Rx |
+| `RxMarginDb` | Distance between Rx and its low warning: a small or negative value means no margin |
+| `Verdict` | `OK`, or the first problem found with the place to look |
+
+Limits: the script knows only what is in the files, takes -35 dBm or less as "no light" and refuses transceivers with several lanes (40 and 100 Gb/s modules, for example). Its tests use made-up text that follows Cisco's documented layout, not a capture from a real switch: check the first result by hand. Calculate `-MaxLossDb` with [`Get-FiberLossBudget.ps1`](LOSS-BUDGET-AND-TESTING.md#automated-calculation).
+
 ---
 
 ## Verification

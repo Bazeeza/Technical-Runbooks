@@ -144,6 +144,30 @@ flowchart TD
 | Faible | Faible | Quelque chose de partagé : un câble plié ou endommagé, un connecteur duplex sale ou un panneau |
 | Aucune lumière | Aucune lumière | Fibres inversées ([étape 4 du runbook](README.fr.md#étape-4--vérifier-la-polarité)), les deux cordons débranchés, ou câble coupé |
 
+## Comparaison automatisée
+
+[`Compare-OpticalPower.ps1`](Compare-OpticalPower.ps1) fait l'étape 4 sur du texte déjà copié. Enregistrer la sortie de `show interfaces <port> transceiver detail` de chaque commutateur dans son propre fichier, puis :
+
+```powershell
+# One port in each file
+.\Compare-OpticalPower.ps1 -LocalPath .\switch-a.txt -RemotePath .\switch-b.txt
+# Several ports in the files, and the loss budget of the link
+.\Compare-OpticalPower.ps1 -LocalPath .\switch-a.txt -RemotePath .\switch-b.txt -LocalPort Te1/1/1 -RemotePort Te1/1/4 -MaxLossDb 2.03
+```
+
+Les commentaires signifient : un seul port dans chaque fichier ; plusieurs ports dans les fichiers, et le bilan de perte du lien.
+
+Il renvoie un objet par fibre :
+
+| Valeur | Signification |
+|---|---|
+| `TxDbm`, `RxDbm`, `RxFlag` | La puissance émise par une extrémité, reçue par l'autre, et l'indicateur du récepteur |
+| `LossDb` | Tx moins Rx |
+| `RxMarginDb` | L'écart entre Rx et son avertissement bas : une valeur petite ou négative veut dire aucune marge |
+| `Verdict` | `OK`, ou le premier problème trouvé avec l'endroit où chercher |
+
+Limites : le script ne connaît que le contenu des fichiers, considère -35 dBm ou moins comme « aucune lumière » et refuse les modules optiques à plusieurs voies (*lanes*), comme les modules 40 et 100 Gb/s. Ses tests utilisent un texte inventé qui suit la disposition documentée par Cisco, pas une capture d'un vrai commutateur : vérifier le premier résultat à la main. Calculer `-MaxLossDb` avec [`Get-FiberLossBudget.ps1`](LOSS-BUDGET-AND-TESTING.fr.md#calcul-automatisé).
+
 ---
 
 ## Vérification
