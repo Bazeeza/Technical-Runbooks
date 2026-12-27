@@ -156,7 +156,7 @@ Size matters on a 9 µm single-mode core. Cisco's cleaning guide gives two figur
 2. Remove the transceiver or disconnect the far end, then disconnect one connector at a time.
 3. **Inspect** the end face with the scope. A clean end face shows an even core and cladding, with no spots, film or scratches in the centre.
 4. If it is dirty, **dry clean** first: a one-click cleaner for ports and connectors, or a lint-free wipe for a connector.
-5. **Inspect again.** If dirt remains, **wet clean** with fiber cleaning fluid on a wipe, immediately followed by a dry wipe so that no fluid stays on the end face. Do not wet clean inside a port or a transceiver receptacle.
+5. **Inspect again.** If dirt remains, repeat the dry cleaning once with a clean part of the tool, and inspect. Only if that fails too, **wet clean** with one drop of 99% isopropyl alcohol on a wipe, immediately followed by a dry wipe so that no fluid dries on the end face, then inspect a last time. Do not wet clean inside a port or a transceiver receptacle: Cisco warns that it can damage the equipment. Alcohol is very flammable: keep it away from flames and sparks.
 6. A scratch or chip in the core does not clean off: the connector or patch cord must be replaced.
 7. Connect at once, holding the connector by its housing, and put the caps on everything left open.
 

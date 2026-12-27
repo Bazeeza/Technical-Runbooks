@@ -156,7 +156,7 @@ La taille compte sur un cœur monomode de 9 µm. Le guide de nettoyage de Cisco 
 2. Retirer le module optique ou débrancher l'extrémité éloignée, puis débrancher un connecteur à la fois.
 3. **Inspecter** la face d'extrémité au microscope. Une face d'extrémité propre montre un cœur et une gaine optique uniformes, sans taches, film ni rayures au centre.
 4. Si elle est sale, faire d'abord un **nettoyage à sec** : un nettoyeur à un clic pour les ports et les connecteurs, ou une lingette non pelucheuse pour un connecteur.
-5. **Inspecter de nouveau.** S'il reste de la saleté, faire un **nettoyage humide** avec du liquide de nettoyage pour fibre sur une lingette, immédiatement suivi d'un essuyage à sec pour qu'aucun liquide ne reste sur la face d'extrémité. Ne pas faire de nettoyage humide à l'intérieur d'un port ou du réceptacle d'un module optique.
+5. **Inspecter de nouveau.** S'il reste de la saleté, répéter une fois le nettoyage à sec avec une partie propre de l'outil, et inspecter. Seulement si cela échoue aussi, faire un **nettoyage humide** avec une goutte d'alcool isopropylique à 99 % sur une lingette, immédiatement suivi d'un essuyage à sec pour qu'aucun liquide ne sèche sur la face d'extrémité, puis inspecter une dernière fois. Ne pas faire de nettoyage humide à l'intérieur d'un port ou du réceptacle d'un module optique : Cisco avertit que cela peut endommager l'équipement. L'alcool est très inflammable : le garder loin des flammes et des étincelles.
 6. Une rayure ou un éclat dans le cœur ne s'enlève pas au nettoyage : il faut remplacer le connecteur ou le cordon de brassage.
 7. Brancher aussitôt, en tenant le connecteur par son boîtier, et mettre les capuchons sur tout ce qui reste ouvert.
 
