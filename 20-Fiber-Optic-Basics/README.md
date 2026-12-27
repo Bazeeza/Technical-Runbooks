@@ -197,6 +197,8 @@ flowchart LR
     BTX -->|fiber 2| ARX
 ```
 
+Know how the permanent cabling is built before you swap anything. In the design the Fiber Optic Association describes, the cabling itself is crossed: fiber 1 of one patch panel arrives at position 2 of the other panel, and ordinary duplex patch cords are used at both ends. When the cabling is not crossed (fiber 1 to position 1), one duplex cord of the link must be a crossed one. That is why a link that worked can fail after a cord is replaced: compare the old and the new cord before blaming the panel.
+
 Signs of a polarity fault: the link never came up since it was patched, both ends show no Rx light at all, and the connectors are clean. To fix it, swap the two fibers of the duplex connector **at one end only**, on the patch cord (many LC duplex clips allow this without tools). If a visual fault locator is available, its red light shows which fiber at the far end is the one you inject into.
 
 **Expected result:** Rx power appears on both ends and the link comes up.

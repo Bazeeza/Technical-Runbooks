@@ -197,6 +197,8 @@ flowchart LR
     BTX -->|fibre 2| ARX
 ```
 
+Savoir comment le câblage permanent est construit avant d'inverser quoi que ce soit. Dans la conception que décrit la Fiber Optic Association, le câblage lui-même est croisé : la fibre 1 d'un panneau de brassage arrive à la position 2 de l'autre panneau, et des cordons duplex ordinaires servent aux deux extrémités. Quand le câblage n'est pas croisé (fibre 1 vers position 1), un des cordons duplex du lien doit être croisé. C'est pourquoi un lien qui fonctionnait peut tomber après le remplacement d'un cordon : comparer l'ancien et le nouveau cordon avant d'accuser le panneau.
+
 Signes d'un défaut de polarité : le lien n'est jamais monté depuis le brassage, aucune des deux extrémités ne reçoit de lumière Rx, et les connecteurs sont propres. Pour le corriger, inverser les deux fibres du connecteur duplex **à une seule extrémité**, sur le cordon de brassage (de nombreuses pinces LC duplex le permettent sans outil). Si un localisateur visuel de défaut est disponible, sa lumière rouge montre quelle fibre, à l'extrémité éloignée, est celle dans laquelle on injecte la lumière.
 
 **Résultat attendu :** une puissance Rx apparaît aux deux extrémités et le lien devient actif.
