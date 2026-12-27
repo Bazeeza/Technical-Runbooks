@@ -123,7 +123,18 @@ Deux leçons à tirer de ce tableau :
 - **Le bilan de puissance ne suffit pas à 1 Gb/s.** La fiche technique donne une perte maximale plus basse pour le lien, et les deux limites doivent être respectées : un lien 1000BASE-SX sur OM2 qui perd 5 dB est hors spécification, même si 7,5 dB semble suffisant.
 - **10GBASE-SR ne laisse presque aucune place.** L'exemple 1 (2,03 dB) utilise la plus grande partie de ses 2,6 dB : un seul connecteur sale peut faire tomber le lien, et la marge d'environ 3 dB que recommande la Fiber Optic Association n'existe pas. Limiter le nombre de panneaux de brassage sur ces liens.
 
-Sur les liens monomodes courts, vérifier aussi dans la fiche technique la puissance de réception **maximale** : un module optique longue portée peut surcharger le récepteur à l'autre extrémité d'une fibre très courte.
+### Trop de lumière
+
+Sur les liens monomodes courts, vérifier aussi la puissance de réception **maximale** : un module optique longue portée peut surcharger, et même endommager, le récepteur à l'autre extrémité d'une fibre courte. Valeurs de la fiche technique 10 Gb/s de Cisco :
+
+| Module optique | Rx maximale | Atténuateur fixe exigé par la fiche technique |
+|---|---|---|
+| 10GBASE-SR | -1,0 dBm | Aucun indiqué |
+| 10GBASE-LR | 0,5 dBm | Aucun indiqué |
+| 10GBASE-ER | -1 dBm | 5 dB sous 20 km |
+| 10GBASE-ZR | -7 dBm | 15 dB sous 5 km, 10 dB de 5 à 25 km, 5 dB de 25 à 45 km |
+
+Ne jamais tester une paire de modules ER ou ZR dos à dos avec un court cordon de brassage et sans atténuateur.
 
 ## Mesurer la perte avec une source lumineuse et un photomètre
 

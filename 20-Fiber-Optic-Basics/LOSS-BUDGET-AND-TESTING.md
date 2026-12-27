@@ -117,7 +117,18 @@ Two lessons from this table:
 - **The power budget is not enough at 1 Gb/s.** The data sheet gives a lower maximum loss for the link, and both limits must be met: a 1000BASE-SX link on OM2 that loses 5 dB is out of specification, even though 7.5 dB looks sufficient.
 - **10GBASE-SR leaves almost no room.** Example 1 (2.03 dB) uses most of its 2.6 dB: one dirty connector can take the link down, and the margin of about 3 dB that the Fiber Optic Association recommends does not exist. Keep the number of patch panels low on these links.
 
-On short single-mode links, also check the data sheet for a **maximum** receive power: a long-reach transceiver can overload the receiver at the other end of a very short fiber.
+### Too much light
+
+On short single-mode links, also check the **maximum** receive power: a long-reach transceiver can overload, and even damage, the receiver at the other end of a short fiber. Values from Cisco's 10 Gb/s data sheet:
+
+| Transceiver | Maximum Rx | Fixed attenuator required by the data sheet |
+|---|---|---|
+| 10GBASE-SR | -1.0 dBm | None listed |
+| 10GBASE-LR | 0.5 dBm | None listed |
+| 10GBASE-ER | -1 dBm | 5 dB under 20 km |
+| 10GBASE-ZR | -7 dBm | 15 dB under 5 km, 10 dB from 5 to 25 km, 5 dB from 25 to 45 km |
+
+Never test a pair of ER or ZR transceivers back to back with a short patch cord and no attenuator.
 
 ## Measure the loss with a light source and power meter
 
