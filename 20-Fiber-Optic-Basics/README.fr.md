@@ -176,6 +176,8 @@ La taille compte sur un cœur monomode de 9 µm. Le guide de nettoyage de Cisco 
 6. Une rayure ou un éclat dans le cœur ne s'enlève pas au nettoyage : il faut remplacer le connecteur ou le cordon de brassage.
 7. Brancher aussitôt, en tenant le connecteur par son boîtier, et mettre les capuchons sur tout ce qui reste ouvert.
 
+Le guide [Inspection et nettoyage des connecteurs](CONNECTOR-CLEANING.fr.md) montre comment reconnaître chaque type de marque, comment utiliser chaque outil sur un cordon ou dans un port, et quand arrêter de nettoyer et remplacer.
+
 **Résultat attendu :** des faces d'extrémité propres sur chaque connecteur du chemin, et une meilleure mesure de Rx à l'étape 2, ou le lien actif.
 
 > [!TIP]
@@ -262,6 +264,7 @@ Actions déjà faites                          :
 
 ## Travaux liés
 
+- [Inspection et nettoyage des connecteurs](CONNECTOR-CLEANING.fr.md) : les détails de l'étape 3, outil par outil
 - [Mesures optiques sur le commutateur](OPTICAL-READINGS.fr.md) : transformer la puissance Tx et Rx des deux extrémités en décision
 - [Bilan de perte et tests](LOSS-BUDGET-AND-TESTING.fr.md) : calculer la perte qu'un lien peut avoir et y comparer les mesures
 - [08 Câblage réseau et terminaison](../08-Network-Cabling-and-Termination/README.fr.md) : le câblage en cuivre, l'autre moitié de la couche physique

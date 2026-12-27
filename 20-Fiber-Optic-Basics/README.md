@@ -176,6 +176,8 @@ Size matters on a 9 µm single-mode core. Cisco's cleaning guide gives two figur
 6. A scratch or chip in the core does not clean off: the connector or patch cord must be replaced.
 7. Connect at once, holding the connector by its housing, and put the caps on everything left open.
 
+The guide [Connector inspection and cleaning](CONNECTOR-CLEANING.md) shows how to recognize each kind of mark, how to use each tool on a cord or in a port, and when to stop cleaning and replace.
+
 **Expected result:** clean end faces on every connector of the path, and a better Rx reading in step 2, or the link up.
 
 > [!TIP]
@@ -262,6 +264,7 @@ Actions already done                   :
 
 ## Related work
 
+- [Connector inspection and cleaning](CONNECTOR-CLEANING.md): the details of step 3, tool by tool
 - [Optical readings on the switch](OPTICAL-READINGS.md): turn the Tx and Rx power of both ends into a decision
 - [Loss budget and testing](LOSS-BUDGET-AND-TESTING.md): calculate the loss a link may have and compare measurements with it
 - [08 Network Cabling and Termination](../08-Network-Cabling-and-Termination/README.md): copper cabling, the other half of the physical layer
