@@ -163,7 +163,7 @@ Size matters on a 9 µm single-mode core. Cisco's cleaning guide gives two figur
 **Expected result:** clean end faces on every connector of the path, and a better Rx reading in step 2, or the link up.
 
 > [!TIP]
-> Never blow on a connector or wipe it on clothing: that adds oil and dust. Canned air alone moves dirt around without removing it. New patch cords out of the bag are not guaranteed clean either: inspect them too.
+> Never blow on a connector or wipe it on clothing or cotton: that adds moisture, oil, dust and threads. Canned air can leave a residue of its propellant, and shop compressed air sprays a fine mist of oil. A dust cap protects from damage but does not keep an end face clean, because its own plastic can carry mould release agent: inspect after removing a cap, and inspect new patch cords out of the bag too.
 
 ## Step 4 — Check polarity
 

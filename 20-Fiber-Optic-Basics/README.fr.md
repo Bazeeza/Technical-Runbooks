@@ -163,7 +163,7 @@ La taille compte sur un cœur monomode de 9 µm. Le guide de nettoyage de Cisco 
 **Résultat attendu :** des faces d'extrémité propres sur chaque connecteur du chemin, et une meilleure mesure de Rx à l'étape 2, ou le lien actif.
 
 > [!TIP]
-> Ne jamais souffler sur un connecteur ni l'essuyer sur un vêtement : cela ajoute de l'huile et de la poussière. L'air comprimé seul déplace la saleté sans l'enlever. Les cordons de brassage neufs, sortis du sachet, ne sont pas garantis propres non plus : les inspecter aussi.
+> Ne jamais souffler sur un connecteur ni l'essuyer sur un vêtement ou du coton : cela ajoute de l'humidité, de l'huile, de la poussière et des fils. L'air en bombe peut laisser un résidu de son gaz propulseur, et l'air comprimé d'atelier projette une fine brume d'huile. Un capuchon anti-poussière protège des dommages mais ne garde pas une face d'extrémité propre, car son propre plastique peut porter de l'agent de démoulage : inspecter après avoir retiré un capuchon, et inspecter aussi les cordons de brassage neufs sortis du sachet.
 
 ## Étape 4 — Vérifier la polarité
 
