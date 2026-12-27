@@ -157,7 +157,9 @@ show interfaces TenGigabitEthernet1/1/1 transceiver detail
 | Rx avec un indicateur `-` ou `--`, Tx normale à l'autre extrémité | La lumière arrive trop faible : connecteur sale, mauvais cordon de brassage, courbure prononcée ou lien long | Étape 3 |
 | Rx à la plus basse valeur possible (souvent autour de -40 dBm) à une extrémité ou aux deux | Aucune lumière n'arrive : fibres inversées, mauvais port du panneau de brassage, fibre cassée, ou module optique éloigné éteint | Étape 3, puis étape 4 |
 | Alarme haute de Rx (`++`) sur un lien monomode court | Trop de lumière : un module optique longue portée sur une fibre très courte | Utiliser le bon module optique, ou un atténuateur selon la fiche technique du module optique |
-| `Transceiver monitoring is disabled` ou aucune donnée DOM | La surveillance est désactivée dans la configuration du commutateur, ou le module optique ou la plateforme ne fournit pas de DOM | Vérifier d'abord les réglages de surveillance des modules optiques du commutateur ; si le module n'a pas de DOM, utiliser un photomètre (étape 5) |
+| `Transceiver monitoring is disabled` ou aucune donnée DOM | La surveillance est désactivée dans la configuration du commutateur, ou le module optique ou la plateforme ne fournit pas de DOM | Faire d'abord [activer la surveillance](OPTICAL-READINGS.fr.md#étape-2--activer-la-surveillance-si-elle-est-désactivée) par l'équipe réseau ; si le module n'a pas de DOM, utiliser un photomètre (étape 5) |
+
+Le guide [Mesures optiques sur le commutateur](OPTICAL-READINGS.fr.md) va plus loin : les messages de journal qui datent le début d'une panne, un tableau pour lire les deux sens ensemble, et un script qui compare les deux extrémités hors ligne.
 
 > [!NOTE]
 > Le dBm est un niveau de puissance sur une échelle logarithmique : 0 dBm vaut 1 mW, -3 dBm en vaut la moitié, -10 dBm le dixième. Une différence de 3 dB entre deux mesures veut dire que la moitié de la lumière a été perdue. Le guide complémentaire explique comment comparer les mesures à un [bilan de perte](LOSS-BUDGET-AND-TESTING.fr.md#calculer-un-bilan-de-perte).
@@ -260,6 +262,7 @@ Actions déjà faites                          :
 
 ## Travaux liés
 
+- [Mesures optiques sur le commutateur](OPTICAL-READINGS.fr.md) : transformer la puissance Tx et Rx des deux extrémités en décision
 - [Bilan de perte et tests](LOSS-BUDGET-AND-TESTING.fr.md) : calculer la perte qu'un lien peut avoir et y comparer les mesures
 - [08 Câblage réseau et terminaison](../08-Network-Cabling-and-Termination/README.fr.md) : le câblage en cuivre, l'autre moitié de la couche physique
 - [Panneaux de brassage et étiquetage](../08-Network-Cabling-and-Termination/PATCH-PANEL-AND-LABELING.fr.md) : les mêmes règles d'étiquetage s'appliquent aux panneaux de fibre

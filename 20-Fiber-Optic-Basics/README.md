@@ -157,7 +157,9 @@ show interfaces TenGigabitEthernet1/1/1 transceiver detail
 | Rx with a `-` or `--` flag, Tx normal at the other end | Light arrives too weak: dirty connector, bad patch cord, tight bend or long link | Step 3 |
 | Rx at the lowest possible value (often around -40 dBm) on one or both ends | No light arrives at all: fibers swapped, wrong patch panel port, broken fiber, or the far transceiver is off | Step 3, then step 4 |
 | Rx high alarm (`++`) on a short single-mode link | Too much light: a long-reach transceiver on a very short fiber | Use the right transceiver, or an attenuator as specified by the transceiver's data sheet |
-| `Transceiver monitoring is disabled` or no DOM data | Monitoring is turned off in the switch configuration, or the transceiver or platform does not report DOM | Check the transceiver monitoring settings of the switch first; if the transceiver has no DOM, use a power meter (step 5) |
+| `Transceiver monitoring is disabled` or no DOM data | Monitoring is turned off in the switch configuration, or the transceiver or platform does not report DOM | Have the [monitoring turned on](OPTICAL-READINGS.md#step-2--turn-the-monitoring-on-if-it-is-off) by the network team first; if the transceiver has no DOM, use a power meter (step 5) |
+
+The guide [Optical readings on the switch](OPTICAL-READINGS.md) goes further: the log messages that date the start of a fault, a table to read both directions together, and a script that compares the two ends offline.
 
 > [!NOTE]
 > dBm is a power level on a logarithmic scale: 0 dBm is 1 mW, -3 dBm is half of that, -10 dBm is one tenth. A difference of 3 dB between two readings means half the light was lost. The companion guide explains how to compare readings with a [loss budget](LOSS-BUDGET-AND-TESTING.md#calculate-a-loss-budget).
@@ -260,6 +262,7 @@ Actions already done                   :
 
 ## Related work
 
+- [Optical readings on the switch](OPTICAL-READINGS.md): turn the Tx and Rx power of both ends into a decision
 - [Loss budget and testing](LOSS-BUDGET-AND-TESTING.md): calculate the loss a link may have and compare measurements with it
 - [08 Network Cabling and Termination](../08-Network-Cabling-and-Termination/README.md): copper cabling, the other half of the physical layer
 - [Patch panels and labeling](../08-Network-Cabling-and-Termination/PATCH-PANEL-AND-LABELING.md): the same labeling rules apply to fiber panels
