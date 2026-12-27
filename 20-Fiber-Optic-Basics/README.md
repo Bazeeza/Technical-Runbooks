@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS XE `show` commands · fiber inspection scope, visual fault locator, light source and power meter |
-| **Reference** | [FOA: Fiber optic safety](https://www.thefoa.org/tech/safety.htm) · [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Connector identification](https://www.thefoa.org/tech/connID.htm) · [FOA: Color codes](https://www.thefoa.org/tech/ColCodes.htm) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [FOA: Visual tracing and fault location](https://www.thefoa.org/tech/ref/testing/test/visual.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Reference** | [FOA: Fiber optic safety](https://www.thefoa.org/tech/safety.htm) · [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Connector identification](https://www.thefoa.org/tech/connID.htm) · [FOA: Color codes](https://www.thefoa.org/tech/ColCodes.htm) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [FOA: Visual tracing and fault location](https://www.thefoa.org/tech/ref/testing/test/visual.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) · [Cisco: Unsupported transceiver, gbic-invalid](https://www.cisco.com/c/en/us/support/docs/interfaces-modules/gbics/200296-Unsupported-GBIC-SFP-in-sub-module-of.html) |
 
 ---
 
@@ -231,10 +231,13 @@ Measure the loss, compare it with the [loss budget](LOSS-BUDGET-AND-TESTING.md),
 |---|---|---|
 | Link up, but CRC or input errors keep increasing | Weak signal near the low threshold: dirty connector or a damaged patch cord | Step 3; replace the patch cord; compare Rx with the thresholds |
 | Link flaps up and down | Marginal Rx power, a loose connector, or a cord pinched by a door or tie | Reseat and clean; check the cord path; Rx history in the logs |
-| Transceiver not recognized, port err-disabled | Transceiver not supported by the switch | Use a transceiver from the switch vendor's compatibility list |
+| Port err-disabled as soon as the transceiver is inserted, with `gbic-invalid error detected` in `show logging` | Transceiver not supported by the switch or by its software version | Look up the pair in [Cisco's compatibility matrix](https://tmgmatrix.cisco.com/), use a listed transceiver, then `shutdown` and `no shutdown` on the port (network team) |
 | Link never comes up, with clean connectors and light at both ends | Transceivers of different speeds or standards: a 1 Gb/s module does not link with a 10 Gb/s one | Step 1: matching transceivers at both ends |
 | Link up at 1 Gb/s on a 10 Gb/s port | Both ends hold 1 Gb/s modules (SFP instead of SFP+) | `show inventory` on both switches, then a pair of 10 Gb/s modules suited to the fiber |
 | Works with a short test cord, fails through the panels | A fault in the permanent cabling | Step 5: test and escalate to cabling |
+
+> [!NOTE]
+> Cisco also documents `service unsupported-transceiver` and `no errdisable detect cause gbic-invalid`, which make the switch accept such a module. They remove a protection for the whole switch, so they are a decision of the network team, not a help desk fix.
 
 ## Rollback
 
