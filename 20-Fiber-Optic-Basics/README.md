@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS XE `show` commands · fiber inspection scope, visual fault locator, light source and power meter |
-| **Reference** | [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Reference** | [FOA: Fiber optic safety](https://www.thefoa.org/tech/safety.htm) · [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
 
 ---
 
@@ -52,6 +52,8 @@ The companion guide [Loss budget and testing](LOSS-BUDGET-AND-TESTING.md) explai
 > Light in network fiber is **infrared**: it is invisible, and it can damage the eye even when nothing seems to be lit. Never look into a fiber end, a connector or a transceiver port, with or without a magnifier. Inspect only with a fiber inspection scope (or a video probe), and only on a fiber that is disconnected from active equipment at the far end, or with the transceiver removed.
 
 - Keep the dust caps on until the moment you connect, and put them back at once.
+- Prove that a fiber is dark with a power meter, not with your eyes. A phone camera is not a proof either: the Fiber Optic Association notes that recent phones no longer show infrared light reliably.
+- Wear safety glasses with side shields when you handle bare fiber. The Fiber Optic Association considers glass scraps in the eye a more real danger than the light of most networks.
 - Fiber shards from a broken or cleaved fiber are tiny glass splinters: drop them in a marked container, never on the floor or the bench, and do not eat or drink at the work area.
 - Do not bend a patch cord tighter than its rated bend radius or crush it in a door or a cable tie: the light leaks out at sharp bends.
 
