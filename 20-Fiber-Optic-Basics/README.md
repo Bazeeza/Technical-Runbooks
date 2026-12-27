@@ -232,7 +232,8 @@ Measure the loss, compare it with the [loss budget](LOSS-BUDGET-AND-TESTING.md),
 | Link up, but CRC or input errors keep increasing | Weak signal near the low threshold: dirty connector or a damaged patch cord | Step 3; replace the patch cord; compare Rx with the thresholds |
 | Link flaps up and down | Marginal Rx power, a loose connector, or a cord pinched by a door or tie | Reseat and clean; check the cord path; Rx history in the logs |
 | Transceiver not recognized, port err-disabled | Transceiver not supported by the switch | Use a transceiver from the switch vendor's compatibility list |
-| Link comes up at 1 Gb/s instead of 10 Gb/s, or not at all | Transceivers of different speeds or standards | Step 1: matching transceivers at both ends |
+| Link never comes up, with clean connectors and light at both ends | Transceivers of different speeds or standards: a 1 Gb/s module does not link with a 10 Gb/s one | Step 1: matching transceivers at both ends |
+| Link up at 1 Gb/s on a 10 Gb/s port | Both ends hold 1 Gb/s modules (SFP instead of SFP+) | `show inventory` on both switches, then a pair of 10 Gb/s modules suited to the fiber |
 | Works with a short test cord, fails through the panels | A fault in the permanent cabling | Step 5: test and escalate to cabling |
 
 ## Rollback

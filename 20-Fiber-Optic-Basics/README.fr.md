@@ -232,7 +232,8 @@ Mesurer la perte, la comparer avec le [bilan de perte](LOSS-BUDGET-AND-TESTING.f
 | Lien actif, mais les erreurs CRC ou d'entrée continuent d'augmenter | Signal faible près du seuil bas : connecteur sale ou cordon de brassage endommagé | Étape 3 ; remplacer le cordon de brassage ; comparer Rx avec les seuils |
 | Le lien monte et tombe sans arrêt | Puissance Rx limite, connecteur mal enfoncé, ou cordon pincé par une porte ou un collier | Rebrancher et nettoyer ; vérifier le parcours du cordon ; historique de Rx dans les journaux |
 | Module optique non reconnu, port err-disabled | Module optique non pris en charge par le commutateur | Utiliser un module optique de la liste de compatibilité du fabricant du commutateur |
-| Le lien monte à 1 Gb/s au lieu de 10 Gb/s, ou ne monte pas du tout | Modules optiques de vitesses ou de normes différentes | Étape 1 : des modules optiques compatibles aux deux extrémités |
+| Le lien ne monte jamais, avec des connecteurs propres et de la lumière aux deux extrémités | Modules optiques de vitesses ou de normes différentes : un module 1 Gb/s ne forme pas de lien avec un module 10 Gb/s | Étape 1 : des modules optiques compatibles aux deux extrémités |
+| Lien actif à 1 Gb/s sur un port 10 Gb/s | Les deux extrémités ont des modules 1 Gb/s (SFP au lieu de SFP+) | `show inventory` sur les deux commutateurs, puis une paire de modules 10 Gb/s adaptés à la fibre |
 | Fonctionne avec un court cordon de test, échoue à travers les panneaux | Un défaut dans le câblage permanent | Étape 5 : tester et faire une escalade à l'équipe de câblage |
 
 ## Retour arrière
