@@ -56,6 +56,12 @@ Retour au runbook principal : [21 Liste de contrôle pour le provisionnement d'u
 
 Définir seulement les options que les modèles de téléphones du site utilisent vraiment : le guide de provisionnement du fabricant indique laquelle est lue en premier. L'étendue voix a aussi besoin des options habituelles 3 (routeur) et 6 (serveurs DNS), vérifiées dans [Étendues DHCP, baux et relais](../16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.fr.md#étape-3--les-options-de-létendue-sont-elles-correctes-).
 
+Trois faits de la RFC 5859 aident quand les deux options existent, ou quand l'option 150 liste plusieurs serveurs :
+
+- Un appareil qui reçoit les deux devrait donner à l'option 150 la **priorité sur** l'option 66. Une ancienne valeur oubliée dans l'option 150 peut donc cacher une option 66 correcte.
+- Les adresses sont listées par ordre de préférence, et le téléphone les essaie l'une après l'autre.
+- Chaque adresse est essayée quatre fois, avec une attente de quatre secondes. Un premier serveur en panne n'arrête donc pas le téléphone, mais retarde chaque démarrage d'environ 16 secondes.
+
 ## Sur un serveur DHCP Windows
 
 ### Lire les options de l'étendue voix

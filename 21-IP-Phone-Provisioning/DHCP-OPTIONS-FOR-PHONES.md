@@ -56,6 +56,12 @@ Back to the main runbook: [21 IP Phone Provisioning Checklist](README.md).
 
 Set only the options the phone models of the site really use: the vendor's provisioning guide says which one is read first. The voice scope also needs the usual options 3 (router) and 6 (DNS servers), checked in [DHCP scopes, leases and relay](../16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.md#step-3--are-the-scope-options-right).
 
+Three facts from RFC 5859 help when both options exist, or when option 150 lists several servers:
+
+- A device that receives both should give option 150 **priority over** option 66. An old value forgotten in option 150 can therefore hide a correct option 66.
+- The addresses are listed in order of preference, and the phone tries them one after the other.
+- Each address is tried four times, with a wait of four seconds. A dead first server therefore does not stop the phone, but delays each boot by about 16 seconds.
+
 ## On a Windows DHCP server
 
 ### Read the options of the voice scope
