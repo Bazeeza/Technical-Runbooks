@@ -150,7 +150,7 @@ show interfaces TenGigabitEthernet1/1/1 transceiver detail
 
 ## Step 3 — Inspect and clean every connector
 
-A single speck of dust on a 9 µm single-mode core can block most of the light. The rule is **inspect, clean, inspect again, then connect**, for every connector **and** every port on the path, because a dirty connector also dirties the clean one it is plugged into.
+Size matters on a 9 µm single-mode core. Cisco's cleaning guide gives two figures: a 1 µm dust particle can block up to 1% of the light (0.05 dB), and a 9 µm speck, too small to see without a microscope, can block the core completely. The rule is **inspect, clean, inspect again, then connect**, for every connector **and** every port on the path, because a dirty connector also dirties the clean one it is plugged into.
 
 1. If the link is in service, agree on the change window: unplugging cuts the link.
 2. Remove the transceiver or disconnect the far end, then disconnect one connector at a time.

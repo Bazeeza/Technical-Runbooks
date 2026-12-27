@@ -150,7 +150,7 @@ show interfaces TenGigabitEthernet1/1/1 transceiver detail
 
 ## Étape 3 — Inspecter et nettoyer chaque connecteur
 
-Un seul grain de poussière sur un cœur monomode de 9 µm peut bloquer la plus grande partie de la lumière. La règle est **inspecter, nettoyer, inspecter de nouveau, puis brancher**, pour chaque connecteur **et** chaque port du chemin, car un connecteur sale salit aussi le connecteur propre dans lequel il est branché.
+La taille compte sur un cœur monomode de 9 µm. Le guide de nettoyage de Cisco donne deux chiffres : une particule de poussière de 1 µm peut bloquer jusqu'à 1 % de la lumière (0,05 dB), et un grain de 9 µm, trop petit pour être vu sans microscope, peut bloquer complètement le cœur. La règle est **inspecter, nettoyer, inspecter de nouveau, puis brancher**, pour chaque connecteur **et** chaque port du chemin, car un connecteur sale salit aussi le connecteur propre dans lequel il est branché.
 
 1. Si le lien est en service, convenir de la fenêtre de changement : débrancher coupe le lien.
 2. Retirer le module optique ou débrancher l'extrémité éloignée, puis débrancher un connecteur à la fois.
