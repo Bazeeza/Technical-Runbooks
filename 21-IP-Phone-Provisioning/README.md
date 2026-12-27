@@ -16,7 +16,7 @@
 | **Receiver** | Field and help desk technicians who deploy IP phones, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS `show` commands, DHCP options, Asterisk CLI · examples use a generic SIP PBX and private example addresses |
-| **Reference** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
+| **Reference** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) |
 
 ---
 
@@ -148,6 +148,9 @@ asterisk -rx "pjsip show contacts"
 ```
 
 **Expected result:** the extension listed with status `Avail` and the phone's address in the voice subnet.
+
+> [!NOTE]
+> `Avail` means that the PBX tests the phone regularly and that the phone answers. That test exists only when `qualify_frequency` is more than 0 on the PBX, and its default in Asterisk is 0. Without it, a registered phone is listed as `NonQual` (not tested): this is not a fault, but the listing no longer proves that the phone still answers, so rely on the test calls below.
 
 Then test with the user, or with a colleague at the other end:
 

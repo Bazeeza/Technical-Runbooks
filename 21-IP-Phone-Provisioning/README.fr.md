@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens du soutien technique qui déploient des téléphones IP, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS, options DHCP, CLI Asterisk · les exemples utilisent un PBX SIP générique et des adresses privées d'exemple |
-| **Référence** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
+| **Référence** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) |
 
 ---
 
@@ -148,6 +148,9 @@ asterisk -rx "pjsip show contacts"
 ```
 
 **Résultat attendu :** le poste listé avec l'état `Avail` et l'adresse du téléphone dans le sous-réseau voix.
+
+> [!NOTE]
+> `Avail` veut dire que le PBX teste régulièrement le téléphone et que celui-ci répond. Ce test n'existe que si `qualify_frequency` est supérieur à 0 sur le PBX, et sa valeur par défaut dans Asterisk est 0. Sans lui, un téléphone enregistré est listé comme `NonQual` (non testé) : ce n'est pas une panne, mais la liste ne prouve plus que le téléphone répond encore ; se fier alors aux appels de test ci-dessous.
 
 Ensuite, tester avec l'utilisateur, ou avec un collègue à l'autre bout :
 
