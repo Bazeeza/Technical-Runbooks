@@ -168,7 +168,7 @@ Estimated loss (dB) = Tx power at the far end (dBm) - Rx power at the near end (
 
 Do it in both directions, one fiber at a time: switch A Tx to switch B Rx, then switch B Tx to switch A Rx. Two different losses on the two fibers of one link point to the fiber or connector with the problem.
 
-The transceiver readings are less precise than a calibrated power meter. Use them to decide where to look and to compare before and after cleaning, not to certify a link.
+The transceiver readings are less precise than a calibrated power meter. Use them to decide where to look and to compare before and after cleaning, not to certify a link. The guide [Optical readings on the switch](OPTICAL-READINGS.md) explains the thresholds, and [`Compare-OpticalPower.ps1`](Compare-OpticalPower.ps1) does this subtraction in both directions.
 
 ## Read the result
 
@@ -226,7 +226,7 @@ flowchart TD
 |---|---|---|
 | The meter shows a gain (negative loss) | The reference was set with dirty cords, or the cord was unplugged from the source after the reference | Clean the cords, set the reference again without disconnecting the source |
 | Results change each time the link is reconnected | A dirty or worn connector, often a test cord | Inspect and clean; replace worn test cords |
-| No transceiver readings on the switch | The transceiver or the platform does not support monitoring | Use a light source and power meter |
+| No transceiver readings on the switch | Monitoring is turned off, or the transceiver or the platform does not support it | [Check the monitoring](OPTICAL-READINGS.md#step-2--turn-the-monitoring-on-if-it-is-off), then use a light source and power meter |
 
 ## Rollback
 
