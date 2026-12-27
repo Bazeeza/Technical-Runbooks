@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS XE `show` commands · fiber inspection scope, visual fault locator, light source and power meter |
-| **Reference** | [FOA: Fiber optic safety](https://www.thefoa.org/tech/safety.htm) · [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Reference** | [FOA: Fiber optic safety](https://www.thefoa.org/tech/safety.htm) · [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Connector identification](https://www.thefoa.org/tech/connID.htm) · [FOA: Color codes](https://www.thefoa.org/tech/ColCodes.htm) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
 
 ---
 
@@ -79,6 +79,18 @@ Single-mode and multimode **cannot be mixed** on one link: the transceivers, the
 | **SC** | Larger, square, push-pull | Older panels, provider equipment |
 | **ST** | Round, bayonet twist-lock | Old multimode installations |
 | **MPO / MTP** | Flat, rectangular, 8 to 24 fibers in one connector | High-density data center trunks |
+
+The ferrule, the white cylinder that holds the fiber, is 1.25 mm wide on an LC connector and 2.5 mm on SC and ST: a cleaning tool or a microscope tip made for one size does not fit the other.
+
+The colour of the connector body also helps, under the TIA-598 colour code. Treat it as a clue and confirm it with the text printed on the cable:
+
+| Connector body | Fiber |
+|---|---|
+| Beige | Multimode 62.5 µm (OM1) |
+| Black | Multimode 50 µm (OM2) |
+| Aqua | Multimode 50 µm, laser-optimized (OM3, OM4) |
+| Blue | Single-mode |
+| Green | Single-mode, angled end face (APC) |
 
 The end face is polished in one of two ways. **UPC** connectors are flat and usually **blue** on single-mode; **APC** connectors are angled at 8 degrees and always **green**. An APC connector must never be mated with a UPC connector: the end faces do not touch correctly, the loss is high and both can be damaged.
 
