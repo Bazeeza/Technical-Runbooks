@@ -117,7 +117,18 @@ Two lessons from this table:
 - **The power budget is not enough at 1 Gb/s.** The data sheet gives a lower maximum loss for the link, and both limits must be met: a 1000BASE-SX link on OM2 that loses 5 dB is out of specification, even though 7.5 dB looks sufficient.
 - **10GBASE-SR leaves almost no room.** Example 1 (2.03 dB) uses most of its 2.6 dB: one dirty connector can take the link down, and the margin of about 3 dB that the Fiber Optic Association recommends does not exist. Keep the number of patch panels low on these links.
 
-On short single-mode links, also check the data sheet for a **maximum** receive power: a long-reach transceiver can overload the receiver at the other end of a very short fiber.
+### Too much light
+
+On short single-mode links, also check the **maximum** receive power: a long-reach transceiver can overload, and even damage, the receiver at the other end of a short fiber. Values from Cisco's 10 Gb/s data sheet:
+
+| Transceiver | Maximum Rx | Fixed attenuator required by the data sheet |
+|---|---|---|
+| 10GBASE-SR | -1.0 dBm | None listed |
+| 10GBASE-LR | 0.5 dBm | None listed |
+| 10GBASE-ER | -1 dBm | 5 dB under 20 km |
+| 10GBASE-ZR | -7 dBm | 15 dB under 5 km, 10 dB from 5 to 25 km, 5 dB from 25 to 45 km |
+
+Never test a pair of ER or ZR transceivers back to back with a short patch cord and no attenuator.
 
 ## Measure the loss with a light source and power meter
 
@@ -157,7 +168,7 @@ Estimated loss (dB) = Tx power at the far end (dBm) - Rx power at the near end (
 
 Do it in both directions, one fiber at a time: switch A Tx to switch B Rx, then switch B Tx to switch A Rx. Two different losses on the two fibers of one link point to the fiber or connector with the problem.
 
-The transceiver readings are less precise than a calibrated power meter. Use them to decide where to look and to compare before and after cleaning, not to certify a link.
+The transceiver readings are less precise than a calibrated power meter. Use them to decide where to look and to compare before and after cleaning, not to certify a link. The guide [Optical readings on the switch](OPTICAL-READINGS.md) explains the thresholds, and [`Compare-OpticalPower.ps1`](Compare-OpticalPower.ps1) does this subtraction in both directions.
 
 ## Read the result
 
@@ -215,7 +226,7 @@ flowchart TD
 |---|---|---|
 | The meter shows a gain (negative loss) | The reference was set with dirty cords, or the cord was unplugged from the source after the reference | Clean the cords, set the reference again without disconnecting the source |
 | Results change each time the link is reconnected | A dirty or worn connector, often a test cord | Inspect and clean; replace worn test cords |
-| No transceiver readings on the switch | The transceiver or the platform does not support monitoring | Use a light source and power meter |
+| No transceiver readings on the switch | Monitoring is turned off, or the transceiver or the platform does not support it | [Check the monitoring](OPTICAL-READINGS.md#step-2--turn-the-monitoring-on-if-it-is-off), then use a light source and power meter |
 
 ## Rollback
 

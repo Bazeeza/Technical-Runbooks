@@ -10,6 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- 20 Fiber Optic Basics: `CONNECTOR-CLEANING.md`, a guide to recognize what is on an end face, clean a cord or a port with the right tool, and decide whether to replace or accept a connector.
+- 20 Fiber Optic Basics: `OPTICAL-READINGS.md`, a guide to read the Tx and Rx power of both ends: the flags, how to turn the monitoring on, the `THRESHOLD_VIOLATION` messages and a decision table for the two fibers.
+- 20 Fiber Optic Basics: `Compare-OpticalPower.ps1`, an offline comparison of the optical power of both ends from two text files, with 19 Pester tests on made-up sample text.
+- 20 Fiber Optic Basics: ferrule sizes and connector colours, crossed and uncrossed cabling, the range of a visual fault locator, the `gbic-invalid` message, the maximum receive power and the attenuators of ER and ZR modules, safety glasses and the power meter check.
+- 21 IP Phone Provisioning Checklist: the test of a DHCP option on one phone with a reservation, the order in which Windows applies options, the priority of option 150 over option 66, the file names of a Grandstream phone, LLDP off by default on a Catalyst 9300, and the `NonQual` status (also in runbook 10).
 - 19 BitLocker Recovery Procedure: `RECOVERY-CAUSES.md`, a guide to find why a PC asked for its key: the error codes of the Windows 11 24H2 recovery screen, the startup events of the System log with the ID of the key used, the change to look for behind each reason, and how to renew the boot measurements.
 - 19 BitLocker Recovery Procedure: `Get-BitLockerReport.ps1`, a read-only report of the protection status, the protector IDs, the backup event of each recovery password and the recoveries with their reason, with 22 Pester tests; it never reads a recovery password.
 - 19 BitLocker Recovery Procedure: the search by key ID in Active Directory, the complete list of Entra roles, the hint shown when a drive has several keys, the updates that need a manual suspension, the recovery password rotation policy, a protection that does not resume without a network, and `repair-bde` for a damaged drive.
@@ -65,6 +70,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- 20 Fiber Optic Basics said that any speck of dust can block most of the light. Cisco gives figures by size: up to 1% for 1 µm, a complete block for 9 µm. The cleaning step also went to alcohol after one dry cleaning: Cisco repeats the dry cleaning first.
+- 20 Fiber Optic Basics said that a link between modules of different speeds can come up at 1 Gb/s. Such a link stays down; a 10 Gb/s port runs at 1 Gb/s when both ends hold 1 Gb/s modules.
 - 19 BitLocker Recovery Procedure sent the reader to the BitLocker Management log to see when a PC went into recovery. The events of a startup with a recovery key, and their reasons, are in the System log: step 6 now says so.
 - 19 BitLocker Recovery Procedure said that every backup event names the ID of the recovery password. Events 829 and 846 (failed backup to the Microsoft account or to Microsoft Entra ID) give only an error code.
 - 19 BitLocker Recovery Procedure said that typing a recovery key changes nothing. Microsoft states that the measurements in the TPM are reset to match the current configuration.

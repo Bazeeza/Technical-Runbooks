@@ -16,7 +16,7 @@
 | **Récepteur** | Administrateurs réseau et systèmes, techniciens qui préparent un site pour des téléphones IP, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · module PowerShell `DhcpServer`, serveur DHCP de Cisco IOS · les exemples utilisent des noms de documentation et des adresses privées |
-| **Référence** | [RFC 2132: DHCP options (42, 66, 67)](https://datatracker.ietf.org/doc/html/rfc2132) · [RFC 5859: TFTP server address option (150)](https://datatracker.ietf.org/doc/html/rfc5859) · [Set-DhcpServerv4OptionValue](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/set-dhcpserverv4optionvalue) · [Add-DhcpServerv4OptionDefinition](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4optiondefinition) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
+| **Référence** | [RFC 2132: DHCP options (42, 66, 67)](https://datatracker.ietf.org/doc/html/rfc2132) · [RFC 5859: TFTP server address option (150)](https://datatracker.ietf.org/doc/html/rfc5859) · [Set-DhcpServerv4OptionValue](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/set-dhcpserverv4optionvalue) · [Add-DhcpServerv4OptionDefinition](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4optiondefinition) · [Add-DhcpServerv4Reservation](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4reservation) · [Microsoft: Introduction to DHCP policies](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn425039(v=ws.11)) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
 
 ---
 
@@ -55,6 +55,12 @@ Retour au runbook principal : [21 Liste de contrôle pour le provisionnement d'u
 | **42** | NTP servers | Une ou plusieurs adresses IPv4 | RFC 2132, section 8.3 | Tout téléphone qui affiche l'heure ou vérifie des certificats |
 
 Définir seulement les options que les modèles de téléphones du site utilisent vraiment : le guide de provisionnement du fabricant indique laquelle est lue en premier. L'étendue voix a aussi besoin des options habituelles 3 (routeur) et 6 (serveurs DNS), vérifiées dans [Étendues DHCP, baux et relais](../16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.fr.md#étape-3--les-options-de-létendue-sont-elles-correctes-).
+
+Trois faits de la RFC 5859 aident quand les deux options existent, ou quand l'option 150 liste plusieurs serveurs :
+
+- Un appareil qui reçoit les deux devrait donner à l'option 150 la **priorité sur** l'option 66. Une ancienne valeur oubliée dans l'option 150 peut donc cacher une option 66 correcte.
+- Les adresses sont listées par ordre de préférence, et le téléphone les essaie l'une après l'autre.
+- Chaque adresse est essayée quatre fois, avec une attente de quatre secondes. Un premier serveur en panne n'arrête donc pas le téléphone, mais retarde chaque démarrage d'environ 16 secondes.
 
 ## Sur un serveur DHCP Windows
 
@@ -102,6 +108,31 @@ flowchart TD
 ```
 
 **Résultat attendu :** `Get-DhcpServerv4OptionValue -ComputerName dhcp01 -ScopeId 192.168.20.0` affiche maintenant la nouvelle option avec sa valeur.
+
+### Tester d'abord une nouvelle valeur sur un seul téléphone
+
+Une mauvaise valeur dans l'étendue atteint tous les téléphones du site à leur prochain redémarrage. Une **réservation** a ses propres options, qui l'emportent sur celles de l'étendue : la modification peut donc être testée sur un seul téléphone :
+
+```powershell
+# Turn the current lease of the test phone into a reservation
+Get-DhcpServerv4Lease -ComputerName dhcp01 -IPAddress 192.168.20.51 |
+    Add-DhcpServerv4Reservation -ComputerName dhcp01
+# Give the new value to this phone only, then restart it
+Set-DhcpServerv4OptionValue -ComputerName dhcp01 -ReservedIP 192.168.20.51 -OptionId 66 -Value 'prov.corp.example.com'
+```
+
+Les commentaires signifient : transformer le bail actuel du téléphone de test en réservation ; donner la nouvelle valeur à ce téléphone seulement, puis le redémarrer.
+
+Quand le téléphone se provisionne correctement, définir la même valeur dans l'étendue, puis retirer le test :
+
+```powershell
+Remove-DhcpServerv4OptionValue -ComputerName dhcp01 -ReservedIP 192.168.20.51 -OptionId 66
+Remove-DhcpServerv4Reservation -ComputerName dhcp01 -IPAddress 192.168.20.51
+```
+
+Le serveur DHCP de Windows applique la valeur la plus précise : réservation, puis stratégie d'étendue, puis stratégie de serveur, puis étendue, puis serveur. Deux marques qui ont besoin de deux valeurs différentes dans la même étendue peuvent aussi profiter de cet ordre : une **stratégie DHCP** basée sur la classe de fournisseur, que le téléphone envoie dans l'option 60, donne à chaque marque sa propre option.
+
+**Résultat attendu :** le téléphone de test utilise le nouveau serveur, et les autres téléphones n'ont pas changé.
 
 ## Sur un pool DHCP Cisco IOS
 

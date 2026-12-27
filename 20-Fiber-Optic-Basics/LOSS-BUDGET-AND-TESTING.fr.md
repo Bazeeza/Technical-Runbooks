@@ -123,7 +123,18 @@ Deux leçons à tirer de ce tableau :
 - **Le bilan de puissance ne suffit pas à 1 Gb/s.** La fiche technique donne une perte maximale plus basse pour le lien, et les deux limites doivent être respectées : un lien 1000BASE-SX sur OM2 qui perd 5 dB est hors spécification, même si 7,5 dB semble suffisant.
 - **10GBASE-SR ne laisse presque aucune place.** L'exemple 1 (2,03 dB) utilise la plus grande partie de ses 2,6 dB : un seul connecteur sale peut faire tomber le lien, et la marge d'environ 3 dB que recommande la Fiber Optic Association n'existe pas. Limiter le nombre de panneaux de brassage sur ces liens.
 
-Sur les liens monomodes courts, vérifier aussi dans la fiche technique la puissance de réception **maximale** : un module optique longue portée peut surcharger le récepteur à l'autre extrémité d'une fibre très courte.
+### Trop de lumière
+
+Sur les liens monomodes courts, vérifier aussi la puissance de réception **maximale** : un module optique longue portée peut surcharger, et même endommager, le récepteur à l'autre extrémité d'une fibre courte. Valeurs de la fiche technique 10 Gb/s de Cisco :
+
+| Module optique | Rx maximale | Atténuateur fixe exigé par la fiche technique |
+|---|---|---|
+| 10GBASE-SR | -1,0 dBm | Aucun indiqué |
+| 10GBASE-LR | 0,5 dBm | Aucun indiqué |
+| 10GBASE-ER | -1 dBm | 5 dB sous 20 km |
+| 10GBASE-ZR | -7 dBm | 15 dB sous 5 km, 10 dB de 5 à 25 km, 5 dB de 25 à 45 km |
+
+Ne jamais tester une paire de modules ER ou ZR dos à dos avec un court cordon de brassage et sans atténuateur.
 
 ## Mesurer la perte avec une source lumineuse et un photomètre
 
@@ -165,7 +176,7 @@ Autrement dit : perte estimée = puissance émise (Tx) à l'extrémité éloign�
 
 Le faire dans les deux sens, une fibre à la fois : Tx du commutateur A vers Rx du commutateur B, puis Tx du commutateur B vers Rx du commutateur A. Deux pertes différentes sur les deux fibres d'un même lien désignent la fibre ou le connecteur qui pose problème.
 
-Les mesures des modules optiques sont moins précises que celles d'un photomètre étalonné. Les utiliser pour décider où chercher et pour comparer avant et après le nettoyage, pas pour certifier un lien.
+Les mesures des modules optiques sont moins précises que celles d'un photomètre étalonné. Les utiliser pour décider où chercher et pour comparer avant et après le nettoyage, pas pour certifier un lien. Le guide [Mesures optiques sur le commutateur](OPTICAL-READINGS.fr.md) explique les seuils, et [`Compare-OpticalPower.ps1`](Compare-OpticalPower.ps1) fait cette soustraction dans les deux sens.
 
 ## Lire le résultat
 
@@ -225,7 +236,7 @@ Les commentaires signifient : l'exemple 1, puis l'exemple 2 avec une perte de 1,
 |---|---|---|
 | Le photomètre affiche un gain (perte négative) | La référence a été établie avec des cordons sales, ou le cordon a été débranché de la source après la référence | Nettoyer les cordons, établir de nouveau la référence sans débrancher la source |
 | Les résultats changent à chaque rebranchement du lien | Un connecteur sale ou usé, souvent un cordon de test | Inspecter et nettoyer ; remplacer les cordons de test usés |
-| Aucune mesure de module optique sur le commutateur | Le module optique ou la plateforme ne prend pas en charge la surveillance | Utiliser une source lumineuse et un photomètre |
+| Aucune mesure de module optique sur le commutateur | La surveillance est désactivée, ou le module optique ou la plateforme ne la prend pas en charge | [Vérifier la surveillance](OPTICAL-READINGS.fr.md#étape-2--activer-la-surveillance-si-elle-est-désactivée), puis utiliser une source lumineuse et un photomètre |
 
 ## Retour arrière
 

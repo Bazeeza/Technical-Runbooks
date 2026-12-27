@@ -10,6 +10,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 
 ### Ajouté
 
+- 20 Notions de base sur la fibre optique : `CONNECTOR-CLEANING.fr.md`, un guide pour reconnaître ce qui se trouve sur une face d'extrémité, nettoyer un cordon ou un port avec le bon outil, et décider de remplacer ou d'accepter un connecteur.
+- 20 Notions de base sur la fibre optique : `OPTICAL-READINGS.fr.md`, un guide pour lire la puissance Tx et Rx des deux extrémités : les indicateurs, l'activation de la surveillance, les messages `THRESHOLD_VIOLATION` et un tableau de décision pour les deux fibres.
+- 20 Notions de base sur la fibre optique : `Compare-OpticalPower.ps1`, une comparaison hors ligne de la puissance optique des deux extrémités à partir de deux fichiers texte, avec 19 tests Pester sur des exemples de texte inventés.
+- 20 Notions de base sur la fibre optique : les tailles de férule et les couleurs des connecteurs, le câblage croisé ou non, la portée d'un localisateur visuel de défaut, le message `gbic-invalid`, la puissance de réception maximale et les atténuateurs des modules ER et ZR, les lunettes de sécurité et la vérification au photomètre.
+- 21 Liste de contrôle pour le provisionnement d'un téléphone IP : le test d'une option DHCP sur un seul téléphone avec une réservation, l'ordre dans lequel Windows applique les options, la priorité de l'option 150 sur l'option 66, les noms de fichiers d'un téléphone Grandstream, LLDP désactivé par défaut sur un Catalyst 9300, et l'état `NonQual` (aussi dans le runbook 10).
 - 19 Procédure de récupération BitLocker : `RECOVERY-CAUSES.fr.md`, un guide pour trouver pourquoi un PC a demandé sa clé : les codes d'erreur de l'écran de récupération de Windows 11 24H2, les événements de démarrage du journal System avec l'ID de la clé utilisée, le changement à chercher derrière chaque raison, et la façon de renouveler les mesures de démarrage.
 - 19 Procédure de récupération BitLocker : `Get-BitLockerReport.ps1`, un rapport en lecture seule de l'état de la protection, des ID des protecteurs, de l'événement de sauvegarde de chaque mot de passe de récupération et des récupérations avec leur raison, avec 22 tests Pester ; il ne lit jamais un mot de passe de récupération.
 - 19 Procédure de récupération BitLocker : la recherche par ID de clé dans Active Directory, la liste complète des rôles Entra, l'indication affichée quand un disque a plusieurs clés, les mises à jour qui exigent une suspension manuelle, la stratégie de renouvellement du mot de passe de récupération, une protection qui ne reprend pas sans réseau, et `repair-bde` pour un disque endommagé.
@@ -65,6 +70,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 
 ### Corrigé
 
+- Le runbook 20 (Notions de base sur la fibre optique) disait que n'importe quel grain de poussière peut bloquer la plus grande partie de la lumière. Cisco donne des chiffres selon la taille : jusqu'à 1 % pour 1 µm, un blocage complet pour 9 µm. L'étape de nettoyage passait aussi à l'alcool après un seul nettoyage à sec : Cisco répète d'abord le nettoyage à sec.
+- Le runbook 20 disait qu'un lien entre des modules de vitesses différentes peut monter à 1 Gb/s. Un tel lien reste en panne ; un port 10 Gb/s fonctionne à 1 Gb/s quand les deux extrémités ont des modules 1 Gb/s.
 - Le runbook 19 (Procédure de récupération BitLocker) envoyait le lecteur au journal BitLocker Management pour voir quand un PC était passé en récupération. Les événements d'un démarrage avec une clé de récupération, et leurs raisons, sont dans le journal System : l'étape 6 le dit maintenant.
 - Le runbook 19 disait que chaque événement de sauvegarde nomme l'ID du mot de passe de récupération. Les événements 829 et 846 (échec de la sauvegarde dans le compte Microsoft ou dans Microsoft Entra ID) ne donnent qu'un code d'erreur.
 - Le runbook 19 disait que taper une clé de récupération ne change rien. Microsoft indique que les mesures du TPM sont réinitialisées pour correspondre à la configuration actuelle.

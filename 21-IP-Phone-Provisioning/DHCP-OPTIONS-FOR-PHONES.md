@@ -16,7 +16,7 @@
 | **Receiver** | Network and system administrators, technicians who prepare a site for IP phones, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · PowerShell `DhcpServer` module, Cisco IOS DHCP server · examples use documentation names and private addresses |
-| **Reference** | [RFC 2132: DHCP options (42, 66, 67)](https://datatracker.ietf.org/doc/html/rfc2132) · [RFC 5859: TFTP server address option (150)](https://datatracker.ietf.org/doc/html/rfc5859) · [Set-DhcpServerv4OptionValue](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/set-dhcpserverv4optionvalue) · [Add-DhcpServerv4OptionDefinition](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4optiondefinition) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
+| **Reference** | [RFC 2132: DHCP options (42, 66, 67)](https://datatracker.ietf.org/doc/html/rfc2132) · [RFC 5859: TFTP server address option (150)](https://datatracker.ietf.org/doc/html/rfc5859) · [Set-DhcpServerv4OptionValue](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/set-dhcpserverv4optionvalue) · [Add-DhcpServerv4OptionDefinition](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4optiondefinition) · [Add-DhcpServerv4Reservation](https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4reservation) · [Microsoft: Introduction to DHCP policies](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn425039(v=ws.11)) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
 
 ---
 
@@ -55,6 +55,12 @@ Back to the main runbook: [21 IP Phone Provisioning Checklist](README.md).
 | **42** | NTP servers | One or more IPv4 addresses | RFC 2132, section 8.3 | Every phone that shows the time or checks certificates |
 
 Set only the options the phone models of the site really use: the vendor's provisioning guide says which one is read first. The voice scope also needs the usual options 3 (router) and 6 (DNS servers), checked in [DHCP scopes, leases and relay](../16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.md#step-3--are-the-scope-options-right).
+
+Three facts from RFC 5859 help when both options exist, or when option 150 lists several servers:
+
+- A device that receives both should give option 150 **priority over** option 66. An old value forgotten in option 150 can therefore hide a correct option 66.
+- The addresses are listed in order of preference, and the phone tries them one after the other.
+- Each address is tried four times, with a wait of four seconds. A dead first server therefore does not stop the phone, but delays each boot by about 16 seconds.
 
 ## On a Windows DHCP server
 
@@ -102,6 +108,29 @@ flowchart TD
 ```
 
 **Expected result:** `Get-DhcpServerv4OptionValue -ComputerName dhcp01 -ScopeId 192.168.20.0` now shows the new option with its value.
+
+### Test a new value on one phone first
+
+A wrong value in the scope reaches every phone of the site at its next restart. A **reservation** has its own options, and they win over those of the scope, so the change can be tested on one phone:
+
+```powershell
+# Turn the current lease of the test phone into a reservation
+Get-DhcpServerv4Lease -ComputerName dhcp01 -IPAddress 192.168.20.51 |
+    Add-DhcpServerv4Reservation -ComputerName dhcp01
+# Give the new value to this phone only, then restart it
+Set-DhcpServerv4OptionValue -ComputerName dhcp01 -ReservedIP 192.168.20.51 -OptionId 66 -Value 'prov.corp.example.com'
+```
+
+When the phone provisions correctly, set the same value on the scope, then remove the test:
+
+```powershell
+Remove-DhcpServerv4OptionValue -ComputerName dhcp01 -ReservedIP 192.168.20.51 -OptionId 66
+Remove-DhcpServerv4Reservation -ComputerName dhcp01 -IPAddress 192.168.20.51
+```
+
+Windows DHCP applies the most specific value: reservation, then scope policy, then server policy, then scope, then server. Two brands that need two different values in the same scope can use this order too: a **DHCP policy** based on the vendor class, which the phone sends in option 60, gives each brand its own option.
+
+**Expected result:** the test phone uses the new server, and the other phones have not changed.
 
 ## On a Cisco IOS DHCP pool
 

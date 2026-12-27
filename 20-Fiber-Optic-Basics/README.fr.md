@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens réseau, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS XE · microscope d'inspection de fibre, localisateur visuel de défaut, source lumineuse et photomètre |
-| **Référence** | [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) |
+| **Référence** | [FOA: Fiber optic safety](https://www.thefoa.org/tech/safety.htm) · [FOA: Cleaning](https://www.thefoa.org/tech/ref/termination/cleaning.html) · [FOA: Inspection with a microscope](https://www.thefoa.org/tech/ref/testing/test/scope.html) · [FOA: Connector identification](https://www.thefoa.org/tech/connID.htm) · [FOA: Color codes](https://www.thefoa.org/tech/ColCodes.htm) · [FOA: Fiber polarity](https://www.thefoa.org/tech/ref/install/polarity.html) · [FOA: Visual tracing and fault location](https://www.thefoa.org/tech/ref/testing/test/visual.html) · [Cisco: Inspection and cleaning procedures for fiber-optic connections](https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html) · [Cisco: SFP modules for Gigabit Ethernet data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/gigabit-ethernet-gbic-sfp-modules/product_data_sheet0900aecd8033f885.html) · [Cisco: Troubleshoot transceivers in Cisco IOS XE](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html) · [Cisco: Unsupported transceiver, gbic-invalid](https://www.cisco.com/c/en/us/support/docs/interfaces-modules/gbics/200296-Unsupported-GBIC-SFP-in-sub-module-of.html) |
 
 ---
 
@@ -52,6 +52,8 @@ Le guide complémentaire [Bilan de perte et tests](LOSS-BUDGET-AND-TESTING.fr.md
 > La lumière des fibres réseau est **infrarouge** : elle est invisible, et elle peut endommager l'œil même quand rien ne semble allumé. Ne jamais regarder dans l'extrémité d'une fibre, un connecteur ou le port d'un module optique, avec ou sans loupe. Inspecter seulement avec un microscope d'inspection de fibre (ou une sonde vidéo), et seulement sur une fibre débranchée de tout équipement actif à l'extrémité éloignée, ou avec le module optique retiré.
 
 - Garder les capuchons anti-poussière jusqu'au moment du branchement, et les remettre aussitôt.
+- Prouver qu'une fibre est éteinte avec un photomètre, pas avec les yeux. L'appareil photo d'un téléphone n'est pas une preuve non plus : la Fiber Optic Association note que les téléphones récents ne montrent plus la lumière infrarouge de façon fiable.
+- Porter des lunettes de sécurité à protections latérales pour manipuler de la fibre nue. La Fiber Optic Association considère les débris de verre dans l'œil comme un danger plus réel que la lumière de la plupart des réseaux.
 - Les éclats d'une fibre cassée ou clivée sont de minuscules échardes de verre : les jeter dans un contenant identifié, jamais sur le sol ou sur l'établi, et ne pas manger ni boire dans la zone de travail.
 - Ne pas plier un cordon de brassage plus serré que son rayon de courbure nominal, ni l'écraser dans une porte ou sous un collier de serrage : la lumière s'échappe dans les courbures prononcées.
 
@@ -77,6 +79,18 @@ La fibre monomode et la fibre multimode **ne peuvent pas être mélangées** sur
 | **SC** | Plus gros, carré, poussé-tiré (*push-pull*) | Panneaux plus anciens, équipements des fournisseurs |
 | **ST** | Rond, verrouillage à baïonnette par rotation | Anciennes installations multimodes |
 | **MPO / MTP** | Plat, rectangulaire, 8 à 24 fibres dans un seul connecteur | Liaisons principales à haute densité des centres de données |
+
+La férule, le cylindre blanc qui tient la fibre, mesure 1,25 mm de diamètre sur un connecteur LC et 2,5 mm sur SC et ST : un outil de nettoyage ou un embout de microscope conçu pour une taille ne convient pas à l'autre.
+
+La couleur du corps du connecteur aide aussi, selon le code de couleurs TIA-598. La prendre comme un indice et la confirmer avec le texte imprimé sur le câble :
+
+| Corps du connecteur | Fibre |
+|---|---|
+| Beige | Multimode 62,5 µm (OM1) |
+| Noir | Multimode 50 µm (OM2) |
+| Turquoise (aqua) | Multimode 50 µm, optimisée pour le laser (OM3, OM4) |
+| Bleu | Monomode |
+| Vert | Monomode, face d'extrémité inclinée (APC) |
 
 La face d'extrémité est polie de l'une de deux façons. Les connecteurs **UPC** sont plats et habituellement **bleus** en monomode ; les connecteurs **APC** sont inclinés à 8 degrés et toujours **verts**. Un connecteur APC ne doit jamais être raccordé à un connecteur UPC : les faces d'extrémité ne se touchent pas correctement, la perte est élevée et les deux peuvent être endommagés.
 
@@ -143,27 +157,31 @@ show interfaces TenGigabitEthernet1/1/1 transceiver detail
 | Rx avec un indicateur `-` ou `--`, Tx normale à l'autre extrémité | La lumière arrive trop faible : connecteur sale, mauvais cordon de brassage, courbure prononcée ou lien long | Étape 3 |
 | Rx à la plus basse valeur possible (souvent autour de -40 dBm) à une extrémité ou aux deux | Aucune lumière n'arrive : fibres inversées, mauvais port du panneau de brassage, fibre cassée, ou module optique éloigné éteint | Étape 3, puis étape 4 |
 | Alarme haute de Rx (`++`) sur un lien monomode court | Trop de lumière : un module optique longue portée sur une fibre très courte | Utiliser le bon module optique, ou un atténuateur selon la fiche technique du module optique |
-| `Transceiver monitoring is disabled` ou aucune donnée DOM | La surveillance est désactivée dans la configuration du commutateur, ou le module optique ou la plateforme ne fournit pas de DOM | Vérifier d'abord les réglages de surveillance des modules optiques du commutateur ; si le module n'a pas de DOM, utiliser un photomètre (étape 5) |
+| `Transceiver monitoring is disabled` ou aucune donnée DOM | La surveillance est désactivée dans la configuration du commutateur, ou le module optique ou la plateforme ne fournit pas de DOM | Faire d'abord [activer la surveillance](OPTICAL-READINGS.fr.md#étape-2--activer-la-surveillance-si-elle-est-désactivée) par l'équipe réseau ; si le module n'a pas de DOM, utiliser un photomètre (étape 5) |
+
+Le guide [Mesures optiques sur le commutateur](OPTICAL-READINGS.fr.md) va plus loin : les messages de journal qui datent le début d'une panne, un tableau pour lire les deux sens ensemble, et un script qui compare les deux extrémités hors ligne.
 
 > [!NOTE]
 > Le dBm est un niveau de puissance sur une échelle logarithmique : 0 dBm vaut 1 mW, -3 dBm en vaut la moitié, -10 dBm le dixième. Une différence de 3 dB entre deux mesures veut dire que la moitié de la lumière a été perdue. Le guide complémentaire explique comment comparer les mesures à un [bilan de perte](LOSS-BUDGET-AND-TESTING.fr.md#calculer-un-bilan-de-perte).
 
 ## Étape 3 — Inspecter et nettoyer chaque connecteur
 
-Un seul grain de poussière sur un cœur monomode de 9 µm peut bloquer la plus grande partie de la lumière. La règle est **inspecter, nettoyer, inspecter de nouveau, puis brancher**, pour chaque connecteur **et** chaque port du chemin, car un connecteur sale salit aussi le connecteur propre dans lequel il est branché.
+La taille compte sur un cœur monomode de 9 µm. Le guide de nettoyage de Cisco donne deux chiffres : une particule de poussière de 1 µm peut bloquer jusqu'à 1 % de la lumière (0,05 dB), et un grain de 9 µm, trop petit pour être vu sans microscope, peut bloquer complètement le cœur. La règle est **inspecter, nettoyer, inspecter de nouveau, puis brancher**, pour chaque connecteur **et** chaque port du chemin, car un connecteur sale salit aussi le connecteur propre dans lequel il est branché.
 
 1. Si le lien est en service, convenir de la fenêtre de changement : débrancher coupe le lien.
 2. Retirer le module optique ou débrancher l'extrémité éloignée, puis débrancher un connecteur à la fois.
 3. **Inspecter** la face d'extrémité au microscope. Une face d'extrémité propre montre un cœur et une gaine optique uniformes, sans taches, film ni rayures au centre.
 4. Si elle est sale, faire d'abord un **nettoyage à sec** : un nettoyeur à un clic pour les ports et les connecteurs, ou une lingette non pelucheuse pour un connecteur.
-5. **Inspecter de nouveau.** S'il reste de la saleté, faire un **nettoyage humide** avec du liquide de nettoyage pour fibre sur une lingette, immédiatement suivi d'un essuyage à sec pour qu'aucun liquide ne reste sur la face d'extrémité. Ne pas faire de nettoyage humide à l'intérieur d'un port ou du réceptacle d'un module optique.
+5. **Inspecter de nouveau.** S'il reste de la saleté, répéter une fois le nettoyage à sec avec une partie propre de l'outil, et inspecter. Seulement si cela échoue aussi, faire un **nettoyage humide** avec une goutte d'alcool isopropylique à 99 % sur une lingette, immédiatement suivi d'un essuyage à sec pour qu'aucun liquide ne sèche sur la face d'extrémité, puis inspecter une dernière fois. Ne pas faire de nettoyage humide à l'intérieur d'un port ou du réceptacle d'un module optique : Cisco avertit que cela peut endommager l'équipement. L'alcool est très inflammable : le garder loin des flammes et des étincelles.
 6. Une rayure ou un éclat dans le cœur ne s'enlève pas au nettoyage : il faut remplacer le connecteur ou le cordon de brassage.
 7. Brancher aussitôt, en tenant le connecteur par son boîtier, et mettre les capuchons sur tout ce qui reste ouvert.
+
+Le guide [Inspection et nettoyage des connecteurs](CONNECTOR-CLEANING.fr.md) montre comment reconnaître chaque type de marque, comment utiliser chaque outil sur un cordon ou dans un port, et quand arrêter de nettoyer et remplacer.
 
 **Résultat attendu :** des faces d'extrémité propres sur chaque connecteur du chemin, et une meilleure mesure de Rx à l'étape 2, ou le lien actif.
 
 > [!TIP]
-> Ne jamais souffler sur un connecteur ni l'essuyer sur un vêtement : cela ajoute de l'huile et de la poussière. L'air comprimé seul déplace la saleté sans l'enlever. Les cordons de brassage neufs, sortis du sachet, ne sont pas garantis propres non plus : les inspecter aussi.
+> Ne jamais souffler sur un connecteur ni l'essuyer sur un vêtement ou du coton : cela ajoute de l'humidité, de l'huile, de la poussière et des fils. L'air en bombe peut laisser un résidu de son gaz propulseur, et l'air comprimé d'atelier projette une fine brume d'huile. Un capuchon anti-poussière protège des dommages mais ne garde pas une face d'extrémité propre, car son propre plastique peut porter de l'agent de démoulage : inspecter après avoir retiré un capuchon, et inspecter aussi les cordons de brassage neufs sortis du sachet.
 
 ## Étape 4 — Vérifier la polarité
 
@@ -183,6 +201,8 @@ flowchart LR
     BTX -->|fibre 2| ARX
 ```
 
+Savoir comment le câblage permanent est construit avant d'inverser quoi que ce soit. Dans la conception que décrit la Fiber Optic Association, le câblage lui-même est croisé : la fibre 1 d'un panneau de brassage arrive à la position 2 de l'autre panneau, et des cordons duplex ordinaires servent aux deux extrémités. Quand le câblage n'est pas croisé (fibre 1 vers position 1), un des cordons duplex du lien doit être croisé. C'est pourquoi un lien qui fonctionnait peut tomber après le remplacement d'un cordon : comparer l'ancien et le nouveau cordon avant d'accuser le panneau.
+
 Signes d'un défaut de polarité : le lien n'est jamais monté depuis le brassage, aucune des deux extrémités ne reçoit de lumière Rx, et les connecteurs sont propres. Pour le corriger, inverser les deux fibres du connecteur duplex **à une seule extrémité**, sur le cordon de brassage (de nombreuses pinces LC duplex le permettent sans outil). Si un localisateur visuel de défaut est disponible, sa lumière rouge montre quelle fibre, à l'extrémité éloignée, est celle dans laquelle on injecte la lumière.
 
 **Résultat attendu :** une puissance Rx apparaît aux deux extrémités et le lien devient actif.
@@ -193,7 +213,7 @@ Quand des connecteurs propres et de bonne polarité ne donnent toujours aucune l
 
 | Outil | Ce qu'il montre | Quand l'utiliser |
 |---|---|---|
-| **Localisateur visuel de défaut** (VFL, laser rouge, 650 nm) | La continuité, et une lueur rouge aux cassures ou aux courbures prononcées sur les courtes distances | Savoir quelle fibre est laquelle, trouver une cassure dans une baie ou un panneau |
+| **Localisateur visuel de défaut** (VFL, laser rouge, 635 à 650 nm) | La continuité sur quelques kilomètres (typiquement 3 à 5 km), et une lueur rouge aux cassures ou aux courbures prononcées, à travers une gaine jaune ou orange mais pas à travers une gaine noire ou grise | Savoir quelle fibre est laquelle, trouver une cassure dans une baie ou un panneau |
 | **Source lumineuse et photomètre** (ensemble de test de perte optique) | La perte totale du lien en dB, à la longueur d'onde de fonctionnement | Comparer avec le bilan de perte : réussite ou échec |
 | **Réflectomètre** (OTDR) | L'emplacement, le long de la fibre, de chaque connecteur, épissure, courbure ou cassure, et la perte de chacun | Liens longs, localisation d'un défaut entre bâtiments ; habituellement l'outil de l'entrepreneur en câblage |
 
@@ -215,9 +235,13 @@ Mesurer la perte, la comparer avec le [bilan de perte](LOSS-BUDGET-AND-TESTING.f
 |---|---|---|
 | Lien actif, mais les erreurs CRC ou d'entrée continuent d'augmenter | Signal faible près du seuil bas : connecteur sale ou cordon de brassage endommagé | Étape 3 ; remplacer le cordon de brassage ; comparer Rx avec les seuils |
 | Le lien monte et tombe sans arrêt | Puissance Rx limite, connecteur mal enfoncé, ou cordon pincé par une porte ou un collier | Rebrancher et nettoyer ; vérifier le parcours du cordon ; historique de Rx dans les journaux |
-| Module optique non reconnu, port err-disabled | Module optique non pris en charge par le commutateur | Utiliser un module optique de la liste de compatibilité du fabricant du commutateur |
-| Le lien monte à 1 Gb/s au lieu de 10 Gb/s, ou ne monte pas du tout | Modules optiques de vitesses ou de normes différentes | Étape 1 : des modules optiques compatibles aux deux extrémités |
+| Port err-disabled dès l'insertion du module optique, avec `gbic-invalid error detected` dans `show logging` | Module optique non pris en charge par le commutateur ou par sa version de logiciel | Chercher la paire dans la [matrice de compatibilité de Cisco](https://tmgmatrix.cisco.com/), utiliser un module de la liste, puis `shutdown` et `no shutdown` sur le port (équipe réseau) |
+| Le lien ne monte jamais, avec des connecteurs propres et de la lumière aux deux extrémités | Modules optiques de vitesses ou de normes différentes : un module 1 Gb/s ne forme pas de lien avec un module 10 Gb/s | Étape 1 : des modules optiques compatibles aux deux extrémités |
+| Lien actif à 1 Gb/s sur un port 10 Gb/s | Les deux extrémités ont des modules 1 Gb/s (SFP au lieu de SFP+) | `show inventory` sur les deux commutateurs, puis une paire de modules 10 Gb/s adaptés à la fibre |
 | Fonctionne avec un court cordon de test, échoue à travers les panneaux | Un défaut dans le câblage permanent | Étape 5 : tester et faire une escalade à l'équipe de câblage |
+
+> [!NOTE]
+> Cisco documente aussi `service unsupported-transceiver` et `no errdisable detect cause gbic-invalid`, qui font accepter un tel module par le commutateur. Ces commandes retirent une protection pour tout le commutateur : c'est une décision de l'équipe réseau, pas une correction du soutien technique.
 
 ## Retour arrière
 
@@ -240,6 +264,8 @@ Actions déjà faites                          :
 
 ## Travaux liés
 
+- [Inspection et nettoyage des connecteurs](CONNECTOR-CLEANING.fr.md) : les détails de l'étape 3, outil par outil
+- [Mesures optiques sur le commutateur](OPTICAL-READINGS.fr.md) : transformer la puissance Tx et Rx des deux extrémités en décision
 - [Bilan de perte et tests](LOSS-BUDGET-AND-TESTING.fr.md) : calculer la perte qu'un lien peut avoir et y comparer les mesures
 - [08 Câblage réseau et terminaison](../08-Network-Cabling-and-Termination/README.fr.md) : le câblage en cuivre, l'autre moitié de la couche physique
 - [Panneaux de brassage et étiquetage](../08-Network-Cabling-and-Termination/PATCH-PANEL-AND-LABELING.fr.md) : les mêmes règles d'étiquetage s'appliquent aux panneaux de fibre

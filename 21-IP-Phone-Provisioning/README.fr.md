@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens du soutien technique qui déploient des téléphones IP, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS, options DHCP, CLI Asterisk · les exemples utilisent un PBX SIP générique et des adresses privées d'exemple |
-| **Référence** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) |
+| **Référence** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Grandstream: SIP device provisioning guide](https://documentation.grandstream.com/knowledge-base/sip-device-provisioning-guide/) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) |
 
 ---
 
@@ -70,7 +70,7 @@ flowchart TD
 
 1. **Créer le poste** dans le PBX avec le nom et le numéro de l'utilisateur, ou vérifier qu'il existe et qu'aucun autre téléphone ne l'utilise. Laisser le PBX générer un secret long et aléatoire.
 2. **Associer le téléphone dans l'outil de provisionnement** : la plupart des PBX et des fabricants de téléphones en fournissent un (un module de gestion des terminaux, un portail de provisionnement du fabricant). Saisir l'**adresse MAC** du téléphone, le modèle et le poste. L'outil écrit le fichier de configuration que le téléphone téléchargera, avec le poste, le secret, l'adresse du PBX, le fuseau horaire et les touches de ligne.
-3. **Vérifier que le fichier existe** sur le serveur de provisionnement, sous le nom attendu par le modèle (souvent l'adresse MAC en minuscules, sans séparateurs, avec une extension de fichier comme `.cfg` ou `.xml`, selon le fabricant).
+3. **Vérifier que le fichier existe** sur le serveur de provisionnement, sous le nom attendu par le modèle (souvent l'adresse MAC en minuscules, sans séparateurs, avec une extension de fichier comme `.cfg` ou `.xml`, selon le fabricant). Les téléphones Grandstream, par exemple, demandent `cfg` suivi de l'adresse MAC, comme `cfg000b820102ab.xml`, puis un fichier au nom du modèle, puis `cfg.xml` : un téléphone qui reçoit seulement des réglages généraux, sans son poste, a probablement manqué son propre fichier.
 
 **Résultat attendu :** un poste prêt dans le PBX, et un fichier de configuration pour cette adresse MAC sur le serveur de provisionnement.
 
@@ -96,7 +96,7 @@ Remplacer `GigabitEthernet1/0/7` par le port de la prise.
 | `spanning-tree portfast` | Présent | Le port transmet immédiatement, pour que la première requête DHCP du téléphone n'expire pas |
 | Sécurité du port | Autorise au moins le téléphone et un PC | La [configuration de base](../11-Cisco-Switch-Baseline/README.fr.md) autorise 3 adresses par port utilisateur pour cette raison |
 | PoE | Aucune ligne `power inline never` sur le port ; il reste du budget au commutateur dans `show power inline` | Un téléphone avec un écran couleur ou un module d'extension peut avoir besoin du PoE+ ([tableau des puissances](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.fr.md#alimentation-par-ethernet-poe)) |
-| CDP ou LLDP | CDP activé pour les téléphones Cisco ; `lldp run` pour les téléphones qui utilisent LLDP-MED | Sans cela, le téléphone n'apprend pas le VLAN voix et démarre dans le VLAN de données |
+| CDP ou LLDP | CDP activé pour les téléphones Cisco ; `lldp run` pour les téléphones qui utilisent LLDP-MED | Sans cela, le téléphone n'apprend pas le VLAN voix et démarre dans le VLAN de données. LLDP est **désactivé par défaut** sur un Catalyst 9300 : les téléphones d'une autre marque que Cisco échouent donc souvent ici sur un nouveau commutateur ; vérifier avec `show lldp` |
 
 **Résultat attendu :** la configuration du port correspond aux ports utilisateurs de la [configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md), et il reste au commutateur assez de budget de puissance pour un téléphone de plus.
 
@@ -148,6 +148,9 @@ asterisk -rx "pjsip show contacts"
 ```
 
 **Résultat attendu :** le poste listé avec l'état `Avail` et l'adresse du téléphone dans le sous-réseau voix.
+
+> [!NOTE]
+> `Avail` veut dire que le PBX teste régulièrement le téléphone et que celui-ci répond. Ce test n'existe que si `qualify_frequency` est supérieur à 0 sur le PBX, et sa valeur par défaut dans Asterisk est 0. Sans lui, un téléphone enregistré est listé comme `NonQual` (non testé) : ce n'est pas une panne, mais la liste ne prouve plus que le téléphone répond encore ; se fier alors aux appels de test ci-dessous.
 
 Ensuite, tester avec l'utilisateur, ou avec un collègue à l'autre bout :
 
