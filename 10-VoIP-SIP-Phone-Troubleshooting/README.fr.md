@@ -121,7 +121,7 @@ asterisk -rx "pjsip show endpoint 201"
 
 Remplacez `201` par le poste de l'utilisateur.
 
-**Résultat attendu :** le poste apparaît dans `pjsip show contacts` avec l'état `Avail` et un temps aller-retour en millisecondes. Dans `pjsip show endpoint 201`, la ligne **Contact** affiche l'adresse du téléphone.
+**Résultat attendu :** le poste apparaît dans `pjsip show contacts` avec l'état `Avail` et un temps aller-retour en millisecondes. Dans `pjsip show endpoint 201`, la ligne **Contact** affiche l'adresse du téléphone. `NonQual` au lieu de `Avail` (`Unknown` sur certaines versions) veut dire que le téléphone est enregistré mais que le PBX ne le teste pas, parce que `qualify_frequency` vaut 0 : ce n'est pas la panne recherchée.
 
 Si le poste n'a aucun contact, le téléphone n'est pas enregistré : passez à l'étape 3. S'il est enregistré mais affiche une **adresse inattendue** (l'adresse publique du site au lieu de l'adresse privée du téléphone), le téléphone est derrière un NAT : gardez-le en tête pour l'étape 5.
 

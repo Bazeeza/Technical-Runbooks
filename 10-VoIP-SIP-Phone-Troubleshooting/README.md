@@ -121,7 +121,7 @@ asterisk -rx "pjsip show endpoint 201"
 
 Replace `201` with the user's extension.
 
-**Expected result:** the extension appears in `pjsip show contacts` with status `Avail` and a round-trip time in milliseconds. In `pjsip show endpoint 201`, the **Contact** line shows the phone's address.
+**Expected result:** the extension appears in `pjsip show contacts` with status `Avail` and a round-trip time in milliseconds. In `pjsip show endpoint 201`, the **Contact** line shows the phone's address. `NonQual` instead of `Avail` (`Unknown` on some versions) means that the phone is registered but that the PBX does not test it, because `qualify_frequency` is 0: this is not the fault you are looking for.
 
 If the extension has no contact, the phone is not registered: go to step 3. If it is registered but shows an **unexpected address** (the site's public address instead of the phone's private address), the phone is behind NAT: keep that in mind for step 5.
 
