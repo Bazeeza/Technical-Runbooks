@@ -129,7 +129,7 @@ Leave it in service for a day if the calendar allows it, then restart it once: a
 2. Connect the batch, wait until every phone shows its extension, then count:
 
 ```text
-show power inline | include on
+show power inline | include auto.*on
 show mac address-table vlan 20
 ```
 

@@ -129,7 +129,7 @@ Le laisser en service une journée si le calendrier le permet, puis le redémarr
 2. Brancher le lot, attendre que chaque téléphone affiche son poste, puis compter :
 
 ```text
-show power inline | include on
+show power inline | include auto.*on
 show mac address-table vlan 20
 ```
 
