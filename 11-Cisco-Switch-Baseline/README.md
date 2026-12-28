@@ -147,6 +147,7 @@ Section 11. Each user port carries a PC (data VLAN 10) and an IP phone (voice VL
 | `spanning-tree bpduguard enable` | If a switch is plugged in (a BPDU arrives), the port is err-disabled before it can create a loop |
 | `switchport port-security maximum 3` + `violation restrict` | At most three MAC addresses (PC, phone, phone seen in two VLANs); extra devices are refused and logged, known ones keep working |
 | `aging time 10` + `aging type inactivity` | An address unused for 10 minutes is forgotten, so a replaced PC does not stay blocked forever |
+| `lldp run` (global, commented out in the file) | Only when the site has phones that use LLDP-MED, as most brands other than Cisco do: LLDP is off by default on switches such as the Catalyst 9300, and those phones would boot in the data VLAN |
 
 ## Step 7 — Unused ports and trunk
 

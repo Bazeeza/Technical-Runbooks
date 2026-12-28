@@ -147,6 +147,7 @@ Section 11. Chaque port utilisateur dessert un PC (VLAN de données 10) et un t�
 | `spanning-tree bpduguard enable` | Si un commutateur est branché (un BPDU arrive), le port passe en err-disabled avant de pouvoir créer une boucle |
 | `switchport port-security maximum 3` + `violation restrict` | Au plus trois adresses MAC (PC, téléphone, téléphone vu dans deux VLAN) ; les appareils en trop sont refusés et journalisés, les appareils connus continuent de fonctionner |
 | `aging time 10` + `aging type inactivity` | Une adresse inutilisée pendant 10 minutes est oubliée, pour qu'un PC remplacé ne reste pas bloqué indéfiniment |
+| `lldp run` (globale, en commentaire dans le fichier) | Seulement quand le site a des téléphones qui utilisent LLDP-MED, comme la plupart des marques autres que Cisco : LLDP est désactivé par défaut sur des commutateurs comme le Catalyst 9300, et ces téléphones démarreraient dans le VLAN de données |
 
 ## Étape 7 — Ports inutilisés et liaison trunk
 
