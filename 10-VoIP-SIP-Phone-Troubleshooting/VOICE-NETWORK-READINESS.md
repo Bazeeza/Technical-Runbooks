@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians who install or support IP phones, telecom students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS CLI |
-| **Reference** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · ITU-T G.114 (one-way transmission time) |
+| **Reference** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Troubleshoot Power over Ethernet on Catalyst 9000 Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-series-switches/215636-troubleshooting-power-over-ethernet-poe.html) · ITU-T G.114 (one-way transmission time) |
 
 ---
 
@@ -125,7 +125,13 @@ show power inline
 show power inline GigabitEthernet1/0/7 detail
 ```
 
-**Expected result:** the port shows `on` with the power drawn and the device class. `off`, `faulty` or `power-deny` means the device asked for more than the port or the remaining budget can give.
+**Expected result:** the port shows `on` in the **Oper** column, with the power and the device class. The other states do not have the same cause:
+
+| Oper state | What it means | What to check |
+|---|---|---|
+| `off` | No power is applied: no device that asks for power was detected, or PoE is disabled on the port | The cable, the patch panel, then the phone on a known-good port; the **Admin** column (`off` when the port has `power inline never`); a port that is `disabled` or `err-disabled` in `show interfaces status` |
+| `faulty` | The detection failed, or the powered device is in a faulty state | The same phone on another port, then another phone on this port |
+| `power-deny` | A device was detected, but the switch gives it no power | The `Remaining` column of `show power inline`: the budget is used up |
 
 > [!TIP]
 > A phone that reboots when its expansion module is plugged in, or several phones that go dark when a new access point is connected, point to the PoE budget, not to the phones.

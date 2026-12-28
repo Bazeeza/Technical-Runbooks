@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens réseau qui installent ou soutiennent des téléphones IP, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · CLI Cisco IOS |
-| **Référence** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · ITU-T G.114 (one-way transmission time) |
+| **Référence** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Troubleshoot Power over Ethernet on Catalyst 9000 Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-series-switches/215636-troubleshooting-power-over-ethernet-poe.html) · ITU-T G.114 (one-way transmission time) |
 
 ---
 
@@ -125,7 +125,13 @@ show power inline
 show power inline GigabitEthernet1/0/7 detail
 ```
 
-**Résultat attendu :** le port affiche `on` avec la puissance consommée et la classe de l'appareil. `off`, `faulty` ou `power-deny` signifie que l'appareil a demandé plus que ce que le port ou le budget restant peut fournir.
+**Résultat attendu :** le port affiche `on` dans la colonne **Oper**, avec la puissance et la classe de l'appareil. Les autres états n'ont pas la même cause :
+
+| État Oper | Ce qu'il signifie | Quoi vérifier |
+|---|---|---|
+| `off` | Aucun courant n'est fourni : aucun appareil qui demande du courant n'a été détecté, ou le PoE est désactivé sur le port | Le câble, le panneau de brassage, puis le téléphone sur un port reconnu fonctionnel ; la colonne **Admin** (`off` quand le port a `power inline never`) ; un port `disabled` ou `err-disabled` dans `show interfaces status` |
+| `faulty` | La détection a échoué, ou l'appareil alimenté est en défaut | Le même téléphone sur un autre port, puis un autre téléphone sur ce port |
+| `power-deny` | Un appareil a été détecté, mais le commutateur ne lui donne pas de courant | La colonne `Remaining` de `show power inline` : le budget est épuisé |
 
 > [!TIP]
 > Un téléphone qui redémarre quand on branche son module d'extension, ou plusieurs téléphones qui s'éteignent quand un nouveau point d'accès est branché, désignent le budget PoE, pas les téléphones.
