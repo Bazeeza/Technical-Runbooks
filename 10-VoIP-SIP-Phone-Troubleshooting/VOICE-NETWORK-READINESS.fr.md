@@ -109,7 +109,7 @@ show lldp neighbors GigabitEthernet1/0/7 detail
 
 Trois faits tirés de la documentation de Cisco font gagner du temps ici :
 
-- Le VLAN voix doit **exister et être actif** sur le commutateur (`show vlan brief`). Le port accepte `switchport voice vlan 20` même quand le VLAN 20 n'a jamais été créé.
+- Le VLAN voix doit **exister et être actif** sur le commutateur : le chercher dans `show vlan brief`. La ligne `switchport voice vlan 20` sur le port ne le prouve pas.
 - Le commutateur envoie du LLDP simple jusqu'à ce qu'il reçoive un paquet LLDP-MED **du téléphone**. Un téléphone dont LLDP est désactivé dans son propre menu n'apprend donc jamais le VLAN, même quand `lldp run` est présent.
 - Le VLAN voix est pris en charge sur les **ports d'accès** seulement, pas sur les ports trunk.
 

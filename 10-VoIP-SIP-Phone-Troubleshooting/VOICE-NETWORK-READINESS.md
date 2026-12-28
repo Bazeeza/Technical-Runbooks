@@ -109,7 +109,7 @@ show lldp neighbors GigabitEthernet1/0/7 detail
 
 Three facts from Cisco's documentation save time here:
 
-- The voice VLAN must **exist and be active** on the switch (`show vlan brief`). The port accepts `switchport voice vlan 20` even when VLAN 20 was never created.
+- The voice VLAN must **exist and be active** on the switch: look for it in `show vlan brief`. The line `switchport voice vlan 20` on the port does not prove it.
 - The switch sends plain LLDP until it receives an LLDP-MED packet **from the phone**. A phone with LLDP turned off in its own menu therefore never learns the VLAN, even when `lldp run` is present.
 - The voice VLAN is supported on **access ports** only, not on trunk ports.
 
