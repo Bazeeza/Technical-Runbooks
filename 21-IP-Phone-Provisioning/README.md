@@ -34,7 +34,7 @@
 
 A new IP phone does nothing by itself: when it is plugged in, it asks the network for power, a VLAN, an address, the address of a provisioning server, then a configuration file, and only then registers with the PBX. If one of those answers is missing, the phone stops at that step and the user gets a dark screen or "No service" on their first day. This checklist prepares every answer **before** the phone is plugged in, then follows the boot step by step, so each phone works the first time and the next technician can find how it was set up.
 
-The companion guide [DHCP options for IP phones](DHCP-OPTIONS-FOR-PHONES.md) shows how to set the provisioning server options on a Windows DHCP server and on a Cisco IOS DHCP pool. When a phone that used to work stops working, use [runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.md) instead.
+The companion guide [DHCP options for IP phones](DHCP-OPTIONS-FOR-PHONES.md) shows how to set the provisioning server options on a Windows DHCP server and on a Cisco IOS DHCP pool. [Provisioning files](PROVISIONING-FILES.md) gives the file that each brand asks for, and [Deploying several IP phones](MULTI-PHONE-DEPLOYMENT.md) covers a whole floor. When a phone that used to work stops working, use [runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.md) instead.
 
 ## Prerequisites
 
@@ -235,6 +235,9 @@ Actions already done                  :
 ## Related work
 
 - [DHCP options for IP phones](DHCP-OPTIONS-FOR-PHONES.md): options 66, 150 and 42 on Windows DHCP and on Cisco IOS
+- [Provisioning files](PROVISIONING-FILES.md): the file name for each brand, and a test of the server without a phone
+- [Deploying several IP phones](MULTI-PHONE-DEPLOYMENT.md): PoE budget, free addresses, pilot phone and batches
+- [`Test-PhonePortConfig.ps1`](Test-PhonePortConfig.ps1) and [`Test-PhoneList.ps1`](Test-PhoneList.ps1): offline checks of the switch ports and of the list of phones
 - [10 VoIP / SIP Phone Troubleshooting](../10-VoIP-SIP-Phone-Troubleshooting/README.md): when a phone that worked stops working
 - [Voice network readiness](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.md): codecs, bandwidth, QoS, voice VLAN and PoE budget
 - [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.md): the user port configuration with the voice VLAN

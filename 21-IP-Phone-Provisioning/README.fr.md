@@ -34,7 +34,7 @@
 
 Un nouveau téléphone IP ne fait rien de lui-même : une fois branché, il demande au réseau de l'alimentation, un VLAN, une adresse, l'adresse d'un serveur de provisionnement, puis un fichier de configuration, et seulement ensuite il s'enregistre auprès du PBX. S'il manque une de ces réponses, le téléphone s'arrête à cette étape et l'utilisateur trouve un écran noir ou « No service » à sa première journée. Cette liste de contrôle prépare chaque réponse **avant** le branchement du téléphone, puis suit le démarrage étape par étape, pour que chaque téléphone fonctionne du premier coup et que le technicien suivant puisse retrouver comment il a été configuré.
 
-Le guide complémentaire [Options DHCP pour les téléphones IP](DHCP-OPTIONS-FOR-PHONES.fr.md) montre comment définir les options du serveur de provisionnement sur un serveur DHCP Windows et dans un pool DHCP Cisco IOS. Quand un téléphone qui fonctionnait cesse de fonctionner, utiliser plutôt le [runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.fr.md).
+Le guide complémentaire [Options DHCP pour les téléphones IP](DHCP-OPTIONS-FOR-PHONES.fr.md) montre comment définir les options du serveur de provisionnement sur un serveur DHCP Windows et dans un pool DHCP Cisco IOS. [Fichiers de provisionnement](PROVISIONING-FILES.fr.md) donne le fichier que demande chaque marque, et [Déployer plusieurs téléphones IP](MULTI-PHONE-DEPLOYMENT.fr.md) couvre un étage entier. Quand un téléphone qui fonctionnait cesse de fonctionner, utiliser plutôt le [runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.fr.md).
 
 ## Prérequis
 
@@ -235,6 +235,9 @@ Actions déjà faites                    :
 ## Travaux liés
 
 - [Options DHCP pour les téléphones IP](DHCP-OPTIONS-FOR-PHONES.fr.md) : options 66, 150 et 42 sur un serveur DHCP Windows et sur Cisco IOS
+- [Fichiers de provisionnement](PROVISIONING-FILES.fr.md) : le nom du fichier pour chaque marque, et un test du serveur sans téléphone
+- [Déployer plusieurs téléphones IP](MULTI-PHONE-DEPLOYMENT.fr.md) : budget PoE, adresses libres, téléphone pilote et lots
+- [`Test-PhonePortConfig.ps1`](Test-PhonePortConfig.ps1) et [`Test-PhoneList.ps1`](Test-PhoneList.ps1) : vérifications hors ligne des ports du commutateur et de la liste des téléphones
 - [10 Dépannage des téléphones VoIP / SIP](../10-VoIP-SIP-Phone-Troubleshooting/README.fr.md) : quand un téléphone qui fonctionnait cesse de fonctionner
 - [Préparation du réseau pour la voix](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.fr.md) : codecs, bande passante, QoS, VLAN voix et budget PoE
 - [11 Configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md) : la configuration des ports utilisateurs avec le VLAN voix
