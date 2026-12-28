@@ -102,6 +102,11 @@ $sku = Get-MgSubscribedSku -All | Where-Object SkuPartNumber -eq 'SPE_E3'
 Set-MgUserLicense -UserId 'jdoe@contoso.com' -AddLicenses @{ SkuId = $sku.SkuId } -RemoveLicenses @()
 ```
 
+**License given by a group.** Some organizations assign the license to a group instead of to each user ([Microsoft Learn: Assign licenses to a group](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign)). In that case, add the user to the license group and do not assign the license by hand as well. Two points to check:
+
+- The user must be a **direct** member: a group placed inside the license group does not pass the license to its members.
+- A user without a usage location takes the location of the tenant. Set it on the account when the employee works in another country.
+
 Then check the license and the mailbox with [runbook 15, step 1](../15-Microsoft-365-Outlook-Basics/README.md#step-1--check-the-account-and-its-license). The mailbox can take some time to be ready after the license: this is one reason to do this step several days before the first day.
 
 **Expected result:** an account that is enabled, must change its password at the first sign-in, has a usage location and a license, and has a mailbox.

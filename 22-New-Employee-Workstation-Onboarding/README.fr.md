@@ -104,6 +104,11 @@ Set-MgUserLicense -UserId 'jdoe@contoso.com' -AddLicenses @{ SkuId = $sku.SkuId 
 
 Les commentaires signifient, dans l'ordre : une licence ne peut être attribuée qu'à un utilisateur qui a un emplacement d'utilisation (usage location, code de pays à deux lettres) ; les licences que possède l'organisation : comparer `ConsumedUnits` aux unités achetées avant d'attribuer ; remplacer `SPE_E3` (Microsoft 365 E3) par le `SkuPartNumber` demandé dans la demande.
 
+**Licence donnée par un groupe.** Certaines organisations attribuent la licence à un groupe plutôt qu'à chaque utilisateur ([Microsoft Learn: Assign licenses to a group](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign)). Dans ce cas, ajoutez l'utilisateur au groupe de licence et n'attribuez pas aussi la licence à la main. Deux points à vérifier :
+
+- L'utilisateur doit être membre **direct** : un groupe placé dans le groupe de licence ne transmet pas la licence à ses membres.
+- Un utilisateur sans emplacement d'utilisation prend celui du locataire (tenant). Indiquez-le sur le compte quand l'employé travaille dans un autre pays.
+
 Vérifiez ensuite la licence et la boîte aux lettres avec le [runbook 15, étape 1](../15-Microsoft-365-Outlook-Basics/README.fr.md#étape-1--vérifier-le-compte-et-sa-licence). La boîte aux lettres peut prendre un certain temps à être prête après l'attribution de la licence : c'est une des raisons de faire cette étape plusieurs jours avant la première journée.
 
 **Résultat attendu :** un compte activé, qui doit changer son mot de passe à la première connexion, qui a un emplacement d'utilisation et une licence, et qui a une boîte aux lettres.
