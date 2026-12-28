@@ -97,6 +97,15 @@ Replace `GigabitEthernet1/0/7` with the port of the jack.
 | Port security | Allows at least the phone and a PC | The [baseline](../11-Cisco-Switch-Baseline/README.md) allows 3 addresses per user port for that reason |
 | PoE | No `power inline never` line on the port; the switch has budget left in `show power inline` | A phone with a colour screen or an expansion module may need PoE+ ([power table](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.md#power-over-ethernet)) |
 | CDP or LLDP | CDP on for Cisco phones; `lldp run` for phones that use LLDP-MED | Without it, the phone does not learn the voice VLAN and boots in the data VLAN. LLDP is **off by default** on a Catalyst 9300, so phones of another brand than Cisco often fail here on a new switch: check with `show lldp` |
+| The voice VLAN itself | Listed as `active` in `show vlan brief` | A voice VLAN that does not exist on the switch carries nothing, even when the port is right |
+
+[`Test-PhonePortConfig.ps1`](Test-PhonePortConfig.ps1) reads the first six rows from the saved output of `show running-config interface`, without connecting to the switch (it cannot see the PoE budget nor the list of VLANs):
+
+```powershell
+.\Test-PhonePortConfig.ps1 -Path .\port.txt -DataVlan 10 -VoiceVlan 20 | Format-List
+```
+
+Its verdict is `Ready`, `Not ready` with the problems found, or `Check` when the file does not prove everything. Add `-Discovery LLDP` for a phone that uses LLDP-MED.
 
 **Expected result:** the port configuration matches the [Cisco switch baseline](../11-Cisco-Switch-Baseline/README.md) user ports, and the switch has power budget for one more phone.
 

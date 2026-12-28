@@ -97,6 +97,15 @@ Remplacer `GigabitEthernet1/0/7` par le port de la prise.
 | Sécurité du port | Autorise au moins le téléphone et un PC | La [configuration de base](../11-Cisco-Switch-Baseline/README.fr.md) autorise 3 adresses par port utilisateur pour cette raison |
 | PoE | Aucune ligne `power inline never` sur le port ; il reste du budget au commutateur dans `show power inline` | Un téléphone avec un écran couleur ou un module d'extension peut avoir besoin du PoE+ ([tableau des puissances](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.fr.md#alimentation-par-ethernet-poe)) |
 | CDP ou LLDP | CDP activé pour les téléphones Cisco ; `lldp run` pour les téléphones qui utilisent LLDP-MED | Sans cela, le téléphone n'apprend pas le VLAN voix et démarre dans le VLAN de données. LLDP est **désactivé par défaut** sur un Catalyst 9300 : les téléphones d'une autre marque que Cisco échouent donc souvent ici sur un nouveau commutateur ; vérifier avec `show lldp` |
+| Le VLAN voix lui-même | Listé comme `active` dans `show vlan brief` | Un VLAN voix qui n'existe pas sur le commutateur ne transporte rien, même quand le port est correct |
+
+[`Test-PhonePortConfig.ps1`](Test-PhonePortConfig.ps1) lit les six premières lignes du tableau dans la sortie enregistrée de `show running-config interface`, sans se connecter au commutateur (il ne voit ni le budget PoE ni la liste des VLAN) :
+
+```powershell
+.\Test-PhonePortConfig.ps1 -Path .\port.txt -DataVlan 10 -VoiceVlan 20 | Format-List
+```
+
+Son verdict est `Ready` (prêt), `Not ready` (pas prêt) avec les problèmes trouvés, ou `Check` (à vérifier) quand le fichier ne prouve pas tout. Ajouter `-Discovery LLDP` pour un téléphone qui utilise LLDP-MED.
 
 **Résultat attendu :** la configuration du port correspond aux ports utilisateurs de la [configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md), et il reste au commutateur assez de budget de puissance pour un téléphone de plus.
 
