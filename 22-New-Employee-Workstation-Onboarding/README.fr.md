@@ -145,7 +145,7 @@ Dans tous les cas, avant que le PC quitte l'établi :
 ## Étape 5 — Préparer le bureau
 
 - **Prise réseau.** Repérez la prise du bureau sur le panneau de brassage et vérifiez que le port du commutateur est un port utilisateur dans le bon VLAN ([panneaux de brassage et étiquetage](../08-Network-Cabling-and-Termination/PATCH-PANEL-AND-LABELING.fr.md), [configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md)).
-- **Téléphone de bureau.** Suivez le [runbook 21](../21-IP-Phone-Provisioning/README.fr.md) : poste, fichier de provisionnement, port, étendue voix, puis un test d'appel.
+- **Téléphone de bureau.** Suivez le [runbook 21](../21-IP-Phone-Provisioning/README.fr.md) : poste, fichier de provisionnement, port, étendue voix, puis un test d'appel. Un téléphone laissé par un ancien employé est d'abord réinitialisé aux paramètres d'usine ([donner un téléphone à un autre utilisateur](../21-IP-Phone-Provisioning/README.fr.md#déplacer-remplacer-ou-retirer-un-téléphone)).
 - **Équipement.** Écrans, station d'accueil, clavier, souris, casque d'écoute, tels que la demande les liste ; branchez-les et testez-les avec le PC.
 
 **Résultat attendu :** le premier matin, l'utilisateur s'assoit à un bureau où tout est branché et fonctionne.

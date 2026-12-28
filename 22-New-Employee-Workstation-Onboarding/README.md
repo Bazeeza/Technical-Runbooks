@@ -141,7 +141,7 @@ In every case, before the PC leaves the bench:
 ## Step 5 — Prepare the desk
 
 - **Network jack.** Find the jack of the desk on the patch panel and check that the switch port is a user port in the right VLAN ([patch panels and labeling](../08-Network-Cabling-and-Termination/PATCH-PANEL-AND-LABELING.md), [Cisco switch baseline](../11-Cisco-Switch-Baseline/README.md)).
-- **Desk phone.** Follow [runbook 21](../21-IP-Phone-Provisioning/README.md): extension, provisioning file, port, voice scope, then a call test.
+- **Desk phone.** Follow [runbook 21](../21-IP-Phone-Provisioning/README.md): extension, provisioning file, port, voice scope, then a call test. A phone left by a former employee is reset to factory settings first ([give a phone to another user](../21-IP-Phone-Provisioning/README.md#move-replace-or-withdraw-a-phone)).
 - **Equipment.** Screens, dock, keyboard, mouse, headset, as the request lists them; connect and test them with the PC.
 
 **Expected result:** on the first morning, the user sits at a desk where everything is plugged in and works.
