@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens réseau qui installent ou soutiennent des téléphones IP, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · CLI Cisco IOS |
-| **Référence** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Troubleshoot Power over Ethernet on Catalyst 9000 Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-series-switches/215636-troubleshooting-power-over-ethernet-poe.html) · ITU-T G.114 (one-way transmission time) |
+| **Référence** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring Voice VLANs (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_voice_vlans.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [Cisco: Troubleshoot Power over Ethernet on Catalyst 9000 Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-series-switches/215636-troubleshooting-power-over-ethernet-poe.html) · ITU-T G.114 (one-way transmission time) |
 
 ---
 
@@ -106,6 +106,12 @@ show lldp neighbors GigabitEthernet1/0/7 detail
 ```
 
 **Résultat attendu :** `Access Mode VLAN: 10`, `Voice VLAN: 20`, et le téléphone listé comme voisin. Un téléphone qui démarre dans le VLAN 10 et obtient une adresse **de données** n'a pas appris le VLAN voix : vérifiez que CDP ou LLDP est activé sur le port.
+
+Trois faits tirés de la documentation de Cisco font gagner du temps ici :
+
+- Le VLAN voix doit **exister et être actif** sur le commutateur (`show vlan brief`). Le port accepte `switchport voice vlan 20` même quand le VLAN 20 n'a jamais été créé.
+- Le commutateur envoie du LLDP simple jusqu'à ce qu'il reçoive un paquet LLDP-MED **du téléphone**. Un téléphone dont LLDP est désactivé dans son propre menu n'apprend donc jamais le VLAN, même quand `lldp run` est présent.
+- Le VLAN voix est pris en charge sur les **ports d'accès** seulement, pas sur les ports trunk.
 
 La configuration complète du port se trouve dans la [configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md).
 
