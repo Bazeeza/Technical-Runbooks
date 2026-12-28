@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens réseau qui installent ou soutiennent des téléphones IP, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · CLI Cisco IOS |
-| **Référence** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · ITU-T G.114 (one-way transmission time) |
+| **Référence** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring Voice VLANs (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_voice_vlans.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [Cisco: Troubleshoot Power over Ethernet on Catalyst 9000 Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-series-switches/215636-troubleshooting-power-over-ethernet-poe.html) · ITU-T G.114 (one-way transmission time) |
 
 ---
 
@@ -107,6 +107,12 @@ show lldp neighbors GigabitEthernet1/0/7 detail
 
 **Résultat attendu :** `Access Mode VLAN: 10`, `Voice VLAN: 20`, et le téléphone listé comme voisin. Un téléphone qui démarre dans le VLAN 10 et obtient une adresse **de données** n'a pas appris le VLAN voix : vérifiez que CDP ou LLDP est activé sur le port.
 
+Trois faits tirés de la documentation de Cisco font gagner du temps ici :
+
+- Le VLAN voix doit **exister et être actif** sur le commutateur : le chercher dans `show vlan brief`. La ligne `switchport voice vlan 20` sur le port ne le prouve pas.
+- Le commutateur envoie du LLDP simple jusqu'à ce qu'il reçoive un paquet LLDP-MED **du téléphone**. Un téléphone dont LLDP est désactivé dans son propre menu n'apprend donc jamais le VLAN, même quand `lldp run` est présent.
+- Le VLAN voix est pris en charge sur les **ports d'accès** seulement, pas sur les ports trunk.
+
 La configuration complète du port se trouve dans la [configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md).
 
 ## Alimentation par Ethernet (PoE)
@@ -125,7 +131,32 @@ show power inline
 show power inline GigabitEthernet1/0/7 detail
 ```
 
-**Résultat attendu :** le port affiche `on` avec la puissance consommée et la classe de l'appareil. `off`, `faulty` ou `power-deny` signifie que l'appareil a demandé plus que ce que le port ou le budget restant peut fournir.
+**Résultat attendu :** le port affiche `on` dans la colonne **Oper**, avec la puissance et la classe de l'appareil. Les autres états n'ont pas la même cause :
+
+| État Oper | Ce qu'il signifie | Quoi vérifier |
+|---|---|---|
+| `off` | Aucun courant n'est fourni : aucun appareil qui demande du courant n'a été détecté, ou le PoE est désactivé sur le port | Le câble, le panneau de brassage, puis le téléphone sur un port reconnu fonctionnel ; la colonne **Admin** (`off` quand le port a `power inline never`) ; un port `disabled` ou `err-disabled` dans `show interfaces status` |
+| `faulty` | La détection a échoué, ou l'appareil alimenté est en défaut | Le même téléphone sur un autre port, puis un autre téléphone sur ce port |
+| `power-deny` | Un appareil a été détecté, mais le commutateur ne lui donne pas de courant | La colonne `Remaining` de `show power inline` : le budget est épuisé |
+
+### Ce que dit le journal du commutateur
+
+`show logging | include ILPOWER` donne la raison que l'état seul ne donne pas. Voici les messages que Cisco explique pour ses commutateurs Catalyst 9000, et qui comptent pour un téléphone :
+
+| Texte du message | Signification | Première action |
+|---|---|---|
+| `inline power denied. Reason: insufficient power` | Plus de budget sur le commutateur | Comparer la puissance utilisée et disponible ; ajouter des blocs d'alimentation est une décision de l'équipe réseau |
+| `Power Controller reports power Imax error detected` | L'appareil consomme plus que ce qu'il a négocié | Essayer un téléphone reconnu fonctionnel sur le port : si un seul modèle échoue, vérifier qu'il respecte la norme IEEE |
+| `Power Controller reports power Tstart error detected` | Le courant au démarrage était trop élevé, souvent après un débranchement et un rebranchement rapides | Débrancher le téléphone, attendre le message *link down* ou *removed*, puis le rebrancher ; vérifier la longueur du câble, cordons compris |
+| `Power given, but Power Controller does not report Power Good` | L'appareil n'a pas confirmé son alimentation à temps, la négociation recommence donc : le téléphone redémarre en boucle | Un autre câble, un autre téléphone, puis escalader avec le journal |
+| `PD removed` | Le téléphone a été débranché, ou fonctionne maintenant avec son propre bloc d'alimentation | Aucune si c'est prévu ; sinon, lire le message voisin |
+
+### Téléphone éteint : un seul port ou tous ?
+
+| Portée | Ordre des vérifications |
+|---|---|
+| **Un seul port** | Le téléphone sur un autre port, puis l'état du port (`shutdown`, `err-disabled`, `power inline never`), puis le câble (100 m au maximum, cordons compris), puis le téléphone branché sans passer par le panneau de brassage, puis le budget |
+| **Tous les ports, ou un groupe de ports voisins** | Les blocs d'alimentation d'abord (`show environment all`), puis le journal. Si les liens de données fonctionnent encore mais que rien n'est alimenté, la partie PoE d'un bloc d'alimentation ou du commutateur est peut-être défectueuse : escalader |
 
 > [!TIP]
 > Un téléphone qui redémarre quand on branche son module d'extension, ou plusieurs téléphones qui s'éteignent quand un nouveau point d'accès est branché, désignent le budget PoE, pas les téléphones.

@@ -93,7 +93,7 @@ On the phone: the screen is on, and the network status menu shows an IP address,
 
 | Observation | Likely cause | Action |
 |---|---|---|
-| Phone completely dark | No PoE on the port, or damaged cable | Try a known-good port and cable; check `show power inline` on the switch |
+| Phone completely dark | No PoE on the port, or damaged cable | Try a known-good port and cable; check `show power inline` on the switch, and [read its state and its log](VOICE-NETWORK-READINESS.md#power-over-ethernet) |
 | Address in the **data** subnet instead of the voice subnet | Voice VLAN not learned (CDP or LLDP-MED) | See [Voice VLAN](VOICE-NETWORK-READINESS.md#voice-vlan) |
 | No address (`0.0.0.0` or "DHCP timeout") | Voice DHCP scope full or unreachable | Check the scope with the network team ([DHCP scopes, leases and relay](../16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.md)), then [runbook 04](../04-Network-Troubleshooting/README.md) step 3 |
 | PC behind the phone works, phone does not | Phone's own port, VLAN or PoE | Steps above; swap with a working phone to compare |

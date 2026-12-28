@@ -93,7 +93,7 @@ Sur le téléphone : l'écran est allumé, et le menu d'état du réseau affiche
 
 | Observation | Cause probable | Action |
 |---|---|---|
-| Téléphone complètement éteint | Pas de PoE sur le port, ou câble endommagé | Essayer un port et un câble qui fonctionnent ; vérifier `show power inline` sur le commutateur |
+| Téléphone complètement éteint | Pas de PoE sur le port, ou câble endommagé | Essayer un port et un câble qui fonctionnent ; vérifier `show power inline` sur le commutateur, puis [lire son état et son journal](VOICE-NETWORK-READINESS.fr.md#alimentation-par-ethernet-poe) |
 | Adresse dans le sous-réseau **de données** au lieu du sous-réseau voix | VLAN voix non appris (CDP ou LLDP-MED) | Voir [VLAN voix](VOICE-NETWORK-READINESS.fr.md#vlan-voix) |
 | Aucune adresse (`0.0.0.0` ou « DHCP timeout ») | Étendue DHCP voix pleine ou injoignable | Vérifier l'étendue avec l'équipe réseau ([étendues DHCP, baux et relais](../16-DNS-and-DHCP-Troubleshooting/DHCP-SCOPE-AND-RELAY.fr.md)), puis l'étape 3 du [runbook 04](../04-Network-Troubleshooting/README.fr.md) |
 | Le PC branché derrière le téléphone fonctionne, le téléphone non | Port, VLAN ou PoE propres au téléphone | Étapes ci-dessus ; échanger avec un téléphone qui fonctionne pour comparer |

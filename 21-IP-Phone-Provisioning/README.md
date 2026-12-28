@@ -16,7 +16,7 @@
 | **Receiver** | Field and help desk technicians who deploy IP phones, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS `show` commands, DHCP options, Asterisk CLI · examples use a generic SIP PBX and private example addresses |
-| **Reference** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Grandstream: SIP device provisioning guide](https://documentation.grandstream.com/knowledge-base/sip-device-provisioning-guide/) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) |
+| **Reference** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Grandstream: SIP device provisioning guide](https://documentation.grandstream.com/knowledge-base/sip-device-provisioning-guide/) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) · CRTC, Telecom Decisions 2010-387 and 2011-72 (emergency address of VoIP customers) |
 
 ---
 
@@ -34,7 +34,7 @@
 
 A new IP phone does nothing by itself: when it is plugged in, it asks the network for power, a VLAN, an address, the address of a provisioning server, then a configuration file, and only then registers with the PBX. If one of those answers is missing, the phone stops at that step and the user gets a dark screen or "No service" on their first day. This checklist prepares every answer **before** the phone is plugged in, then follows the boot step by step, so each phone works the first time and the next technician can find how it was set up.
 
-The companion guide [DHCP options for IP phones](DHCP-OPTIONS-FOR-PHONES.md) shows how to set the provisioning server options on a Windows DHCP server and on a Cisco IOS DHCP pool. When a phone that used to work stops working, use [runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.md) instead.
+The companion guide [DHCP options for IP phones](DHCP-OPTIONS-FOR-PHONES.md) shows how to set the provisioning server options on a Windows DHCP server and on a Cisco IOS DHCP pool. [Provisioning files](PROVISIONING-FILES.md) gives the file that each brand asks for, and [Deploying several IP phones](MULTI-PHONE-DEPLOYMENT.md) covers a whole floor. When a phone that used to work stops working, use [runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.md) instead.
 
 ## Prerequisites
 
@@ -70,7 +70,7 @@ flowchart TD
 
 1. **Create the extension** on the PBX with the user's name and number, or check that it exists and is not used by another phone. Let the PBX generate a long random secret.
 2. **Assign the phone in the provisioning tool**: most PBXs and phone vendors provide one (an endpoint manager module, a vendor provisioning portal). Enter the phone's **MAC address**, the model and the extension. The tool writes the configuration file the phone will download, with the extension, the secret, the PBX address, the time zone and the line keys.
-3. **Check the file exists** on the provisioning server, under the name the model expects (often the MAC address in lowercase, without separators, with an extension such as `.cfg` or `.xml`, depending on the vendor). Grandstream phones, for example, ask for `cfg` followed by the MAC address, such as `cfg000b820102ab.xml`, then for a file named after the model, then for `cfg.xml`: a phone that receives only general settings, without its extension, has probably missed its own file.
+3. **Check the file exists** on the provisioning server, under the name the model expects (often the MAC address in lowercase, without separators, with an extension such as `.cfg` or `.xml`, depending on the vendor). Grandstream phones, for example, ask for `cfg` followed by the MAC address, such as `cfg000b820102ab.xml`, then for a file named after the model, then for `cfg.xml`: a phone that receives only general settings, without its extension, has probably missed its own file. The names for Cisco, Grandstream and Yealink, and a test of the server that never shows the secret, are in [Provisioning files](PROVISIONING-FILES.md).
 
 **Expected result:** an extension ready on the PBX, and a configuration file for that MAC address on the provisioning server.
 
@@ -97,6 +97,15 @@ Replace `GigabitEthernet1/0/7` with the port of the jack.
 | Port security | Allows at least the phone and a PC | The [baseline](../11-Cisco-Switch-Baseline/README.md) allows 3 addresses per user port for that reason |
 | PoE | No `power inline never` line on the port; the switch has budget left in `show power inline` | A phone with a colour screen or an expansion module may need PoE+ ([power table](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.md#power-over-ethernet)) |
 | CDP or LLDP | CDP on for Cisco phones; `lldp run` for phones that use LLDP-MED | Without it, the phone does not learn the voice VLAN and boots in the data VLAN. LLDP is **off by default** on a Catalyst 9300, so phones of another brand than Cisco often fail here on a new switch: check with `show lldp` |
+| The voice VLAN itself | Listed as `active` in `show vlan brief` | A voice VLAN that does not exist on the switch carries nothing, even when the port is right |
+
+[`Test-PhonePortConfig.ps1`](Test-PhonePortConfig.ps1) reads the first six rows from the saved output of `show running-config interface`, without connecting to the switch (it cannot see the PoE budget nor the list of VLANs):
+
+```powershell
+.\Test-PhonePortConfig.ps1 -Path .\port.txt -DataVlan 10 -VoiceVlan 20 | Format-List
+```
+
+Its verdict is `Ready`, `Not ready` with the problems found, or `Check` when the file does not prove everything. Add `-Discovery LLDP` for a phone that uses LLDP-MED.
 
 **Expected result:** the port configuration matches the [Cisco switch baseline](../11-Cisco-Switch-Baseline/README.md) user ports, and the switch has power budget for one more phone.
 
@@ -136,7 +145,7 @@ show mac address-table interface GigabitEthernet1/0/7
 | Screen stays dark | No PoE, or not enough | `show power inline`; another port; PoE class ([runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.md#step-1--check-power-and-network)) |
 | Address in the data subnet | Voice VLAN not learned | CDP or `lldp run` on the switch; voice VLAN on the port |
 | No address | Voice scope full, missing, or relay missing on the voice VLAN | Step 3 |
-| "Provisioning failed", "TFTP timeout", or stays on its factory settings | Option 66 or 150 missing or wrong, server unreachable, or no file for this MAC | Step 3, then step 1 (file name and MAC address) |
+| "Provisioning failed", "TFTP timeout", or stays on its factory settings | Option 66 or 150 missing or wrong, server unreachable, or no file for this MAC | Step 3, then step 1 (file name and MAC address); [ask the server for the file](PROVISIONING-FILES.md#step-4--ask-the-server-for-the-file-like-the-phone-does) |
 | Downloads, then "No service" or "Unregistered" | Extension, secret or PBX address wrong in the file | [Runbook 10, step 3](../10-VoIP-SIP-Phone-Troubleshooting/README.md#step-3--fix-a-phone-that-does-not-register) |
 
 ## Step 5 — Check the registration and the calls
@@ -165,6 +174,23 @@ Then test with the user, or with a colleague at the other end:
 - Record in the asset inventory: phone model, MAC address, serial number, extension, user, location and switch port.
 - Show the user the basics they asked for (voicemail, transfer, line keys) or point them to the site's quick guide.
 - Close the ticket with the checks of step 5.
+
+## Move, replace or withdraw a phone
+
+The same steps serve for the rest of the phone's life, but not all of them are needed each time:
+
+| Request | What changes | Steps to do |
+|---|---|---|
+| **Move** to another desk | The port, and the location in the records | Step 2 on the new port, then steps 5 and 6. The extension and the file stay the same, because they follow the MAC address |
+| **Replace** a broken phone | The MAC address | Step 1: assign the new MAC address to the **same** extension and remove the old one; then steps 4 to 6 |
+| **Give to another user** | The extension | Factory reset, then step 1 with the new extension; then steps 4 to 6 |
+| **Withdraw** | Nothing may stay active | Disable the extension, remove the file and the assignment, factory reset, update the inventory |
+
+> [!CAUTION]
+> **A move can send 9-1-1 to the wrong place.** The address known to the emergency service comes from the records of the telephone provider or of the PBX, not from the position of the phone. When a phone moves to another floor, another building or a home, ask the telephony team to update its emergency address **before** the phone is used there. Never make a test call to 9-1-1 without an agreement with the telephony team.
+
+> [!WARNING]
+> A phone that leaves the site without a factory reset still holds the SIP secret of its last user. If it is lost or stolen, have the secret of the extension changed at once.
 
 ---
 
@@ -209,6 +235,9 @@ Actions already done                  :
 ## Related work
 
 - [DHCP options for IP phones](DHCP-OPTIONS-FOR-PHONES.md): options 66, 150 and 42 on Windows DHCP and on Cisco IOS
+- [Provisioning files](PROVISIONING-FILES.md): the file name for each brand, and a test of the server without a phone
+- [Deploying several IP phones](MULTI-PHONE-DEPLOYMENT.md): PoE budget, free addresses, pilot phone and batches
+- [`Test-PhonePortConfig.ps1`](Test-PhonePortConfig.ps1) and [`Test-PhoneList.ps1`](Test-PhoneList.ps1): offline checks of the switch ports and of the list of phones
 - [10 VoIP / SIP Phone Troubleshooting](../10-VoIP-SIP-Phone-Troubleshooting/README.md): when a phone that worked stops working
 - [Voice network readiness](../10-VoIP-SIP-Phone-Troubleshooting/VOICE-NETWORK-READINESS.md): codecs, bandwidth, QoS, voice VLAN and PoE budget
 - [11 Cisco Switch Baseline](../11-Cisco-Switch-Baseline/README.md): the user port configuration with the voice VLAN

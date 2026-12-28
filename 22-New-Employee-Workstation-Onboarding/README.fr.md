@@ -104,6 +104,11 @@ Set-MgUserLicense -UserId 'jdoe@contoso.com' -AddLicenses @{ SkuId = $sku.SkuId 
 
 Les commentaires signifient, dans l'ordre : une licence ne peut être attribuée qu'à un utilisateur qui a un emplacement d'utilisation (usage location, code de pays à deux lettres) ; les licences que possède l'organisation : comparer `ConsumedUnits` aux unités achetées avant d'attribuer ; remplacer `SPE_E3` (Microsoft 365 E3) par le `SkuPartNumber` demandé dans la demande.
 
+**Licence donnée par un groupe.** Certaines organisations attribuent la licence à un groupe plutôt qu'à chaque utilisateur ([Microsoft Learn: Assign licenses to a group](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign)). Dans ce cas, ajoutez l'utilisateur au groupe de licence et n'attribuez pas aussi la licence à la main. Deux points à vérifier :
+
+- L'utilisateur doit être membre **direct** : un groupe placé dans le groupe de licence ne transmet pas la licence à ses membres.
+- Un utilisateur sans emplacement d'utilisation prend celui du locataire (tenant). Indiquez-le sur le compte quand l'employé travaille dans un autre pays.
+
 Vérifiez ensuite la licence et la boîte aux lettres avec le [runbook 15, étape 1](../15-Microsoft-365-Outlook-Basics/README.fr.md#étape-1--vérifier-le-compte-et-sa-licence). La boîte aux lettres peut prendre un certain temps à être prête après l'attribution de la licence : c'est une des raisons de faire cette étape plusieurs jours avant la première journée.
 
 **Résultat attendu :** un compte activé, qui doit changer son mot de passe à la première connexion, qui a un emplacement d'utilisation et une licence, et qui a une boîte aux lettres.
@@ -145,7 +150,7 @@ Dans tous les cas, avant que le PC quitte l'établi :
 ## Étape 5 — Préparer le bureau
 
 - **Prise réseau.** Repérez la prise du bureau sur le panneau de brassage et vérifiez que le port du commutateur est un port utilisateur dans le bon VLAN ([panneaux de brassage et étiquetage](../08-Network-Cabling-and-Termination/PATCH-PANEL-AND-LABELING.fr.md), [configuration de base d'un commutateur Cisco](../11-Cisco-Switch-Baseline/README.fr.md)).
-- **Téléphone de bureau.** Suivez le [runbook 21](../21-IP-Phone-Provisioning/README.fr.md) : poste, fichier de provisionnement, port, étendue voix, puis un test d'appel.
+- **Téléphone de bureau.** Suivez le [runbook 21](../21-IP-Phone-Provisioning/README.fr.md) : poste, fichier de provisionnement, port, étendue voix, puis un test d'appel. Un téléphone laissé par un ancien employé est d'abord réinitialisé aux paramètres d'usine ([donner un téléphone à un autre utilisateur](../21-IP-Phone-Provisioning/README.fr.md#déplacer-remplacer-ou-retirer-un-téléphone)).
 - **Équipement.** Écrans, station d'accueil, clavier, souris, casque d'écoute, tels que la demande les liste ; branchez-les et testez-les avec le PC.
 
 **Résultat attendu :** le premier matin, l'utilisateur s'assoit à un bureau où tout est branché et fonctionne.
@@ -157,6 +162,9 @@ Prévoyez de 20 à 30 minutes avec l'utilisateur, en personne si possible. Pour 
 1. **Vérifiez l'identité** selon la procédure de l'organisation (en personne avec le gestionnaire, ou une pièce d'identité avec photo), **avant** de donner un mot de passe. Inscrivez dans le billet comment l'identité a été vérifiée.
 2. **Première connexion.** Donnez le mot de passe temporaire de vive voix ou dans une enveloppe scellée, jamais par courriel. L'utilisateur se connecte à Windows et **choisit son propre mot de passe** immédiatement.
 3. **Inscrivez la MFA.** L'utilisateur ouvre [Security info](https://mysignins.microsoft.com/security-info) (Informations de sécurité) et ajoute ses méthodes (l'application Microsoft Authenticator, puis une deuxième méthode si la politique le permet). Si l'organisation utilise un **Temporary Access Pass** (la méthode doit être activée dans la politique Authentication methods), un Authentication Administrator le crée dans le **centre d'administration Microsoft Entra** › **Entra ID** › **Users** › sélectionnez l'utilisateur › **Authentication methods** › **Add authentication method**. Sa durée de vie est choisie à la création, entre le minimum et le maximum de la politique (1 heure par défaut), et il peut être limité à une seule utilisation si la politique ne l'impose pas déjà. Restez avec l'utilisateur jusqu'à la fin de l'inscription.
+   - La valeur est affichée **une seule fois**, à la création du passe : personne ne peut la relire ensuite. Si elle est perdue, créez un nouveau passe ; un utilisateur n'en a qu'un à la fois, et le nouveau remplace l'ancien.
+   - Avec un passe à **usage unique**, une méthode sans mot de passe (clé de sécurité, connexion par téléphone) doit être inscrite **dans les 10 minutes** qui suivent la connexion. Ayez le téléphone ou la clé en main avant que l'utilisateur se connecte.
+   - Un Authentication Administrator peut créer un passe pour un utilisateur standard, pas pour un administrateur : il faut alors un Privileged Authentication Administrator. Personne ne peut en créer un pour soi-même.
 4. **Ouvrez les outils quotidiens** avec l'utilisateur : Outlook (la boîte aux lettres et les boîtes aux lettres partagées), Teams, OneDrive. Si l'organisation redirige les dossiers connus vers OneDrive, vérifiez que Bureau et Documents affichent l'état de synchronisation de OneDrive.
 5. **Testez le bureau** : imprimer une page de test, faire un appel depuis le téléphone de bureau, et en recevoir un.
 6. **Trois habitudes** à expliquer en deux minutes :
@@ -196,6 +204,8 @@ Prévoyez de 20 à 30 minutes avec l'utilisateur, en personne si possible. Pour 
 | Outlook indique que la boîte aux lettres n'existe pas | Licence attribuée trop récemment, ou sans le plan de service Exchange | [Runbook 15, étape 1](../15-Microsoft-365-Outlook-Basics/README.fr.md#étape-1--vérifier-le-compte-et-sa-licence) |
 | La MFA est demandée à l'utilisateur, mais il n'a encore aucune méthode | Normal à la première connexion quand la MFA est exigée | Inscrire la méthode ensemble (étape 6) ; avec un Temporary Access Pass si l'utilisateur ne peut pas terminer la première connexion |
 | Le Temporary Access Pass est refusé | Expiré, déjà utilisé (usage unique), ou méthode non activée pour cet utilisateur dans la politique | En créer un nouveau ; vérifier la politique Authentication methods |
+| « Temporary Access Pass sign in was blocked due to User Credential Policy » | L'utilisateur n'est pas visé par la politique, le passe est utilisable plusieurs fois alors que la politique impose l'usage unique, ou un passe à usage unique a déjà servi | Vérifier qui est visé par la politique, puis créer un passe conforme |
+| « Temporary Access Pass cannot be added to an external guest user » | Le compte est un invité d'une autre organisation ; seuls les invités internes peuvent recevoir un passe | L'invité se connecte avec les méthodes de sa propre organisation |
 | Une imprimante manque | Le groupe du service n'est pas celui que cible la GPO, ou le PC n'a pas encore appliqué la stratégie | `gpupdate /force`, fermer la session puis la rouvrir ; [imprimantes par GPO](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.fr.md#dépannage) |
 | Le PC demande la clé de récupération BitLocker le premier matin | Une modification du firmware ou du démarrage après le chiffrement | [Runbook 19](../19-BitLocker-Recovery/README.fr.md) |
 

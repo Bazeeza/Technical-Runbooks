@@ -102,6 +102,11 @@ $sku = Get-MgSubscribedSku -All | Where-Object SkuPartNumber -eq 'SPE_E3'
 Set-MgUserLicense -UserId 'jdoe@contoso.com' -AddLicenses @{ SkuId = $sku.SkuId } -RemoveLicenses @()
 ```
 
+**License given by a group.** Some organizations assign the license to a group instead of to each user ([Microsoft Learn: Assign licenses to a group](https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign)). In that case, add the user to the license group and do not assign the license by hand as well. Two points to check:
+
+- The user must be a **direct** member: a group placed inside the license group does not pass the license to its members.
+- A user without a usage location takes the location of the tenant. Set it on the account when the employee works in another country.
+
 Then check the license and the mailbox with [runbook 15, step 1](../15-Microsoft-365-Outlook-Basics/README.md#step-1--check-the-account-and-its-license). The mailbox can take some time to be ready after the license: this is one reason to do this step several days before the first day.
 
 **Expected result:** an account that is enabled, must change its password at the first sign-in, has a usage location and a license, and has a mailbox.
@@ -141,7 +146,7 @@ In every case, before the PC leaves the bench:
 ## Step 5 — Prepare the desk
 
 - **Network jack.** Find the jack of the desk on the patch panel and check that the switch port is a user port in the right VLAN ([patch panels and labeling](../08-Network-Cabling-and-Termination/PATCH-PANEL-AND-LABELING.md), [Cisco switch baseline](../11-Cisco-Switch-Baseline/README.md)).
-- **Desk phone.** Follow [runbook 21](../21-IP-Phone-Provisioning/README.md): extension, provisioning file, port, voice scope, then a call test.
+- **Desk phone.** Follow [runbook 21](../21-IP-Phone-Provisioning/README.md): extension, provisioning file, port, voice scope, then a call test. A phone left by a former employee is reset to factory settings first ([give a phone to another user](../21-IP-Phone-Provisioning/README.md#move-replace-or-withdraw-a-phone)).
 - **Equipment.** Screens, dock, keyboard, mouse, headset, as the request lists them; connect and test them with the PC.
 
 **Expected result:** on the first morning, the user sits at a desk where everything is plugged in and works.
@@ -153,6 +158,9 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 1. **Check the identity** as the organization's procedure says (in person with the manager, or a photo ID), **before** giving any password. Write in the ticket how identity was checked.
 2. **First sign-in.** Give the temporary password orally or in a sealed envelope, never by e-mail. The user signs in to Windows and **chooses their own password** at once.
 3. **Register MFA.** The user opens [Security info](https://mysignins.microsoft.com/security-info) and adds their methods (the Microsoft Authenticator app, then a second method if the policy allows it). If the organization uses a **Temporary Access Pass** (the method must be enabled in the Authentication methods policy), an Authentication Administrator creates it in the **Microsoft Entra admin center** › **Entra ID** › **Users** › select the user › **Authentication methods** › **Add authentication method**. Its lifetime is chosen when it is created, between the minimum and maximum of the policy (1 hour by default), and it can be limited to a single use unless the policy already requires it. Stay with the user until the registration is finished.
+   - The value is shown **only once**, when the pass is created: nobody can read it again later. If it is lost, create a new pass; a user has only one at a time, and the new one replaces the old one.
+   - With a **single-use** pass, a passwordless method (security key, phone sign-in) must be registered **within 10 minutes** of the sign-in. Have the phone or the key in hand before the user signs in.
+   - An Authentication Administrator can create a pass for a standard user, not for an administrator: that needs a Privileged Authentication Administrator. Nobody can create one for themselves.
 4. **Open the daily tools** with the user: Outlook (the mailbox and the shared mailboxes), Teams, OneDrive. If the organization redirects known folders to OneDrive, check that Desktop and Documents show the OneDrive sync status.
 5. **Test the desk**: print a test page, make a call from the desk phone, and receive one.
 6. **Three habits** to explain in two minutes:
@@ -192,6 +200,8 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 | Outlook says the mailbox does not exist | License assigned too recently, or without the Exchange service plan | [Runbook 15, step 1](../15-Microsoft-365-Outlook-Basics/README.md#step-1--check-the-account-and-its-license) |
 | The user is asked for MFA but has no method yet | Expected at the first sign-in when MFA is required | Register the method together (step 6); with a Temporary Access Pass if the user cannot complete the first sign-in |
 | The Temporary Access Pass is refused | Expired, already used (one-time), or the method is not enabled for this user in the policy | Create a new one; check the Authentication methods policy |
+| "Temporary Access Pass sign in was blocked due to User Credential Policy" | The user is not in the scope of the policy, the pass can be used several times while the policy requires a single use, or a single-use pass was already used | Check the scope of the policy, then create a pass that follows it |
+| "Temporary Access Pass cannot be added to an external guest user" | The account is a guest from another organization; only internal guests can receive a pass | The guest signs in with the methods of their own organization |
 | A printer is missing | The department group is not the one targeted by the GPO, or the PC has not applied the policy yet | `gpupdate /force`, sign out and in; [printers by GPO](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.md#troubleshooting) |
 | The PC asks for the BitLocker recovery key on the first morning | A firmware or boot change after the encryption | [Runbook 19](../19-BitLocker-Recovery/README.md) |
 

@@ -62,6 +62,9 @@ Three facts from RFC 5859 help when both options exist, or when option 150 lists
 - The addresses are listed in order of preference, and the phone tries them one after the other.
 - Each address is tried four times, with a wait of four seconds. A dead first server therefore does not stop the phone, but delays each boot by about 16 seconds.
 
+> [!IMPORTANT]
+> The vendor's guide comes before the general rule. Cisco's CallManager guide says **not to use option 66 together with option 150**: on a site with Cisco phones and phones of another brand, give each brand its own option with a DHCP policy, as described [below](#test-a-new-value-on-one-phone-first), instead of sending both to everyone. Yealink phones also read option 43 when option 66 gives nothing: check that an option 43 meant for other equipment, such as access points, is not sent to them. The full order for each brand is in [Provisioning files, step 3](PROVISIONING-FILES.md#step-3--find-which-server-the-phone-uses).
+
 ## On a Windows DHCP server
 
 ### Read the options of the voice scope
@@ -147,7 +150,7 @@ ip dhcp pool VOICE
  option 150 ip 192.168.1.20
 ```
 
-For phones that read option 66, use a text value instead of, or next to, option 150, depending on the models of the site:
+For phones that read option 66, use a text value instead of option 150 (not next to it when Cisco phones share the pool, see [the options](#the-options)):
 
 ```text
 ip dhcp pool VOICE

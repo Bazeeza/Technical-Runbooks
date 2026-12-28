@@ -16,7 +16,7 @@
 | **Receiver** | Field and network technicians who install or support IP phones, telecom students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS CLI |
-| **Reference** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · ITU-T G.114 (one-way transmission time) |
+| **Reference** | [Cisco: Voice over IP, per call bandwidth consumption](https://www.cisco.com/c/en/us/support/docs/voice/voice-quality/7934-bwidth-consume.html) · [RFC 4594: Configuration guidelines for DiffServ service classes](https://www.rfc-editor.org/rfc/rfc4594) · [RFC 6716: Opus codec](https://www.rfc-editor.org/rfc/rfc6716) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring Voice VLANs (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_voice_vlans.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [Cisco: Troubleshoot Power over Ethernet on Catalyst 9000 Switches](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-series-switches/215636-troubleshooting-power-over-ethernet-poe.html) · ITU-T G.114 (one-way transmission time) |
 
 ---
 
@@ -107,6 +107,12 @@ show lldp neighbors GigabitEthernet1/0/7 detail
 
 **Expected result:** `Access Mode VLAN: 10`, `Voice VLAN: 20`, and the phone listed as a neighbour. A phone that boots into VLAN 10 and gets a **data** address did not learn the voice VLAN: check that CDP or LLDP is enabled on the port.
 
+Three facts from Cisco's documentation save time here:
+
+- The voice VLAN must **exist and be active** on the switch: look for it in `show vlan brief`. The line `switchport voice vlan 20` on the port does not prove it.
+- The switch sends plain LLDP until it receives an LLDP-MED packet **from the phone**. A phone with LLDP turned off in its own menu therefore never learns the VLAN, even when `lldp run` is present.
+- The voice VLAN is supported on **access ports** only, not on trunk ports.
+
 The full port configuration is in the [Cisco switch baseline](../11-Cisco-Switch-Baseline/README.md).
 
 ## Power over Ethernet
@@ -125,7 +131,32 @@ show power inline
 show power inline GigabitEthernet1/0/7 detail
 ```
 
-**Expected result:** the port shows `on` with the power drawn and the device class. `off`, `faulty` or `power-deny` means the device asked for more than the port or the remaining budget can give.
+**Expected result:** the port shows `on` in the **Oper** column, with the power and the device class. The other states do not have the same cause:
+
+| Oper state | What it means | What to check |
+|---|---|---|
+| `off` | No power is applied: no device that asks for power was detected, or PoE is disabled on the port | The cable, the patch panel, then the phone on a known-good port; the **Admin** column (`off` when the port has `power inline never`); a port that is `disabled` or `err-disabled` in `show interfaces status` |
+| `faulty` | The detection failed, or the powered device is in a faulty state | The same phone on another port, then another phone on this port |
+| `power-deny` | A device was detected, but the switch gives it no power | The `Remaining` column of `show power inline`: the budget is used up |
+
+### What the switch log says
+
+`show logging | include ILPOWER` gives the reason that the state alone does not. The messages that Cisco explains for its Catalyst 9000 switches, and that matter for a phone:
+
+| Text of the message | Meaning | First action |
+|---|---|---|
+| `inline power denied. Reason: insufficient power` | No budget left on the switch | Compare the used and available power; more power supplies are a network team decision |
+| `Power Controller reports power Imax error detected` | The device draws more than it negotiated | Try a known-good phone on the port: if only one model fails, check that it follows the IEEE standard |
+| `Power Controller reports power Tstart error detected` | The current at startup was too high, often after a quick unplug and replug | Unplug the phone, wait for the *link down* or *removed* message, plug it back in; check the cable length, patch cords included |
+| `Power given, but Power Controller does not report Power Good` | The device did not confirm its power in time, so the negotiation starts again: the phone restarts in a loop | Another cable, another phone, then escalate with the log |
+| `PD removed` | The phone was unplugged, or now runs on its own power adapter | None if it is expected; otherwise read the message next to it |
+
+### Dark phone: one port or all of them?
+
+| Scope | Order of the checks |
+|---|---|
+| **One port** | The phone on another port, then the port state (`shutdown`, `err-disabled`, `power inline never`), then the cable (100 m at most, patch cords included), then the phone connected without the patch panel, then the budget |
+| **All ports, or a group of neighbouring ports** | The power supplies first (`show environment all`), then the log. If the data links still work but nothing is powered, the PoE part of a power supply or of the switch may be defective: escalate |
 
 > [!TIP]
 > A phone that reboots when its expansion module is plugged in, or several phones that go dark when a new access point is connected, point to the PoE budget, not to the phones.
