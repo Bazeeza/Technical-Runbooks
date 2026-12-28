@@ -133,6 +133,25 @@ show power inline GigabitEthernet1/0/7 detail
 | `faulty` | The detection failed, or the powered device is in a faulty state | The same phone on another port, then another phone on this port |
 | `power-deny` | A device was detected, but the switch gives it no power | The `Remaining` column of `show power inline`: the budget is used up |
 
+### What the switch log says
+
+`show logging | include ILPOWER` gives the reason that the state alone does not. The messages that Cisco explains for its Catalyst 9000 switches, and that matter for a phone:
+
+| Text of the message | Meaning | First action |
+|---|---|---|
+| `inline power denied. Reason: insufficient power` | No budget left on the switch | Compare the used and available power; more power supplies are a network team decision |
+| `Power Controller reports power Imax error detected` | The device draws more than it negotiated | Try a known-good phone on the port: if only one model fails, check that it follows the IEEE standard |
+| `Power Controller reports power Tstart error detected` | The current at startup was too high, often after a quick unplug and replug | Unplug the phone, wait for the *link down* or *removed* message, plug it back in; check the cable length, patch cords included |
+| `Power given, but Power Controller does not report Power Good` | The device did not confirm its power in time, so the negotiation starts again: the phone restarts in a loop | Another cable, another phone, then escalate with the log |
+| `PD removed` | The phone was unplugged, or now runs on its own power adapter | None if it is expected; otherwise read the message next to it |
+
+### Dark phone: one port or all of them?
+
+| Scope | Order of the checks |
+|---|---|
+| **One port** | The phone on another port, then the port state (`shutdown`, `err-disabled`, `power inline never`), then the cable (100 m at most, patch cords included), then the phone connected without the patch panel, then the budget |
+| **All ports, or a group of neighbouring ports** | The power supplies first (`show environment all`), then the log. If the data links still work but nothing is powered, the PoE part of a power supply or of the switch may be defective: escalate |
+
 > [!TIP]
 > A phone that reboots when its expansion module is plugged in, or several phones that go dark when a new access point is connected, point to the PoE budget, not to the phones.
 

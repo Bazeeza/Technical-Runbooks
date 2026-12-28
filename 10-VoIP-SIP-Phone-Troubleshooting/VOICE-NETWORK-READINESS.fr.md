@@ -133,6 +133,25 @@ show power inline GigabitEthernet1/0/7 detail
 | `faulty` | La détection a échoué, ou l'appareil alimenté est en défaut | Le même téléphone sur un autre port, puis un autre téléphone sur ce port |
 | `power-deny` | Un appareil a été détecté, mais le commutateur ne lui donne pas de courant | La colonne `Remaining` de `show power inline` : le budget est épuisé |
 
+### Ce que dit le journal du commutateur
+
+`show logging | include ILPOWER` donne la raison que l'état seul ne donne pas. Voici les messages que Cisco explique pour ses commutateurs Catalyst 9000, et qui comptent pour un téléphone :
+
+| Texte du message | Signification | Première action |
+|---|---|---|
+| `inline power denied. Reason: insufficient power` | Plus de budget sur le commutateur | Comparer la puissance utilisée et disponible ; ajouter des blocs d'alimentation est une décision de l'équipe réseau |
+| `Power Controller reports power Imax error detected` | L'appareil consomme plus que ce qu'il a négocié | Essayer un téléphone reconnu fonctionnel sur le port : si un seul modèle échoue, vérifier qu'il respecte la norme IEEE |
+| `Power Controller reports power Tstart error detected` | Le courant au démarrage était trop élevé, souvent après un débranchement et un rebranchement rapides | Débrancher le téléphone, attendre le message *link down* ou *removed*, puis le rebrancher ; vérifier la longueur du câble, cordons compris |
+| `Power given, but Power Controller does not report Power Good` | L'appareil n'a pas confirmé son alimentation à temps, la négociation recommence donc : le téléphone redémarre en boucle | Un autre câble, un autre téléphone, puis escalader avec le journal |
+| `PD removed` | Le téléphone a été débranché, ou fonctionne maintenant avec son propre bloc d'alimentation | Aucune si c'est prévu ; sinon, lire le message voisin |
+
+### Téléphone éteint : un seul port ou tous ?
+
+| Portée | Ordre des vérifications |
+|---|---|
+| **Un seul port** | Le téléphone sur un autre port, puis l'état du port (`shutdown`, `err-disabled`, `power inline never`), puis le câble (100 m au maximum, cordons compris), puis le téléphone branché sans passer par le panneau de brassage, puis le budget |
+| **Tous les ports, ou un groupe de ports voisins** | Les blocs d'alimentation d'abord (`show environment all`), puis le journal. Si les liens de données fonctionnent encore mais que rien n'est alimenté, la partie PoE d'un bloc d'alimentation ou du commutateur est peut-être défectueuse : escalader |
+
 > [!TIP]
 > Un téléphone qui redémarre quand on branche son module d'extension, ou plusieurs téléphones qui s'éteignent quand un nouveau point d'accès est branché, désignent le budget PoE, pas les téléphones.
 
