@@ -16,7 +16,7 @@
 | **Récepteur** | Techniciens terrain et techniciens du soutien technique qui déploient des téléphones IP, étudiants en télécommunications. |
 | **Canal** | Dépôt GitHub `Bazeeza/Technical-Runbooks` |
 | **Code** | Français, rédaction technique (traduction de l'original anglais) · commandes `show` de Cisco IOS, options DHCP, CLI Asterisk · les exemples utilisent un PBX SIP générique et des adresses privées d'exemple |
-| **Référence** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Grandstream: SIP device provisioning guide](https://documentation.grandstream.com/knowledge-base/sip-device-provisioning-guide/) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) |
+| **Référence** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Grandstream: SIP device provisioning guide](https://documentation.grandstream.com/knowledge-base/sip-device-provisioning-guide/) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) · CRTC, décisions de télécom 2010-387 et 2011-72 (adresse d'urgence des clients VoIP) |
 
 ---
 
@@ -174,6 +174,23 @@ Ensuite, tester avec l'utilisateur, ou avec un collègue à l'autre bout :
 - Consigner dans l'inventaire des actifs : modèle du téléphone, adresse MAC, numéro de série, poste, utilisateur, emplacement et port du commutateur.
 - Montrer à l'utilisateur les fonctions de base qu'il a demandées (messagerie vocale, transfert, touches de ligne) ou l'orienter vers le guide rapide du site.
 - Fermer le billet avec les vérifications de l'étape 5.
+
+## Déplacer, remplacer ou retirer un téléphone
+
+Les mêmes étapes servent pour le reste de la vie du téléphone, mais elles ne sont pas toutes nécessaires chaque fois :
+
+| Demande | Ce qui change | Étapes à faire |
+|---|---|---|
+| **Déplacer** vers un autre bureau | Le port, et l'emplacement dans les dossiers | Étape 2 sur le nouveau port, puis étapes 5 et 6. Le poste et le fichier restent les mêmes, car ils suivent l'adresse MAC |
+| **Remplacer** un téléphone brisé | L'adresse MAC | Étape 1 : associer la nouvelle adresse MAC au **même** poste et retirer l'ancienne ; puis étapes 4 à 6 |
+| **Donner à un autre utilisateur** | Le poste | Réinitialisation aux paramètres d'usine, puis étape 1 avec le nouveau poste ; puis étapes 4 à 6 |
+| **Retirer** | Rien ne doit rester actif | Désactiver le poste, retirer le fichier et l'association, réinitialiser aux paramètres d'usine, mettre l'inventaire à jour |
+
+> [!CAUTION]
+> **Un déplacement peut envoyer le 9-1-1 au mauvais endroit.** L'adresse connue du service d'urgence vient des dossiers du fournisseur de téléphonie ou du PBX, pas de la position du téléphone. Quand un téléphone change d'étage, de bâtiment ou part à domicile, demander à l'équipe téléphonie de mettre à jour son adresse d'urgence **avant** qu'il y soit utilisé. Ne jamais faire d'appel de test au 9-1-1 sans une entente avec l'équipe téléphonie.
+
+> [!WARNING]
+> Un téléphone qui quitte le site sans réinitialisation aux paramètres d'usine contient encore le secret SIP de son dernier utilisateur. S'il est perdu ou volé, faire changer immédiatement le secret du poste.
 
 ---
 

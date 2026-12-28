@@ -16,7 +16,7 @@
 | **Receiver** | Field and help desk technicians who deploy IP phones, telecommunication students. |
 | **Channel** | GitHub repository `Bazeeza/Technical-Runbooks` |
 | **Code** | English, technical writing · Cisco IOS `show` commands, DHCP options, Asterisk CLI · examples use a generic SIP PBX and private example addresses |
-| **Reference** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Grandstream: SIP device provisioning guide](https://documentation.grandstream.com/knowledge-base/sip-device-provisioning-guide/) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) |
+| **Reference** | [Cisco: Configuring Power over Ethernet (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-11/configuration_guide/int_hw/b_1711_int_and_hw_9300_cg/configuring_poe.html) · [Cisco: Voice VLAN configuration example](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-2950-series-switches/113260-voice-vlan-00.html) · [Cisco: Configuring LLDP and LLDP-MED (Catalyst 9300)](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html) · [RFC 2132: DHCP options](https://datatracker.ietf.org/doc/html/rfc2132) · [Cisco Unified CME: network parameters, DHCP option 150](https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucme/admin/configuration/manual/cmeadm/cmenetwk.html) · [Grandstream: SIP device provisioning guide](https://documentation.grandstream.com/knowledge-base/sip-device-provisioning-guide/) · [Asterisk: res_pjsip options, qualify_frequency](https://docs.asterisk.org/Latest_API/API_Documentation/Module_Configuration/res_pjsip/) · CRTC, Telecom Decisions 2010-387 and 2011-72 (emergency address of VoIP customers) |
 
 ---
 
@@ -174,6 +174,23 @@ Then test with the user, or with a colleague at the other end:
 - Record in the asset inventory: phone model, MAC address, serial number, extension, user, location and switch port.
 - Show the user the basics they asked for (voicemail, transfer, line keys) or point them to the site's quick guide.
 - Close the ticket with the checks of step 5.
+
+## Move, replace or withdraw a phone
+
+The same steps serve for the rest of the phone's life, but not all of them are needed each time:
+
+| Request | What changes | Steps to do |
+|---|---|---|
+| **Move** to another desk | The port, and the location in the records | Step 2 on the new port, then steps 5 and 6. The extension and the file stay the same, because they follow the MAC address |
+| **Replace** a broken phone | The MAC address | Step 1: assign the new MAC address to the **same** extension and remove the old one; then steps 4 to 6 |
+| **Give to another user** | The extension | Factory reset, then step 1 with the new extension; then steps 4 to 6 |
+| **Withdraw** | Nothing may stay active | Disable the extension, remove the file and the assignment, factory reset, update the inventory |
+
+> [!CAUTION]
+> **A move can send 9-1-1 to the wrong place.** The address known to the emergency service comes from the records of the telephone provider or of the PBX, not from the position of the phone. When a phone moves to another floor, another building or a home, ask the telephony team to update its emergency address **before** the phone is used there. Never make a test call to 9-1-1 without an agreement with the telephony team.
+
+> [!WARNING]
+> A phone that leaves the site without a factory reset still holds the SIP secret of its last user. If it is lost or stolen, have the secret of the extension changed at once.
 
 ---
 
