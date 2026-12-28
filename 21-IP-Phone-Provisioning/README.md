@@ -70,7 +70,7 @@ flowchart TD
 
 1. **Create the extension** on the PBX with the user's name and number, or check that it exists and is not used by another phone. Let the PBX generate a long random secret.
 2. **Assign the phone in the provisioning tool**: most PBXs and phone vendors provide one (an endpoint manager module, a vendor provisioning portal). Enter the phone's **MAC address**, the model and the extension. The tool writes the configuration file the phone will download, with the extension, the secret, the PBX address, the time zone and the line keys.
-3. **Check the file exists** on the provisioning server, under the name the model expects (often the MAC address in lowercase, without separators, with an extension such as `.cfg` or `.xml`, depending on the vendor). Grandstream phones, for example, ask for `cfg` followed by the MAC address, such as `cfg000b820102ab.xml`, then for a file named after the model, then for `cfg.xml`: a phone that receives only general settings, without its extension, has probably missed its own file.
+3. **Check the file exists** on the provisioning server, under the name the model expects (often the MAC address in lowercase, without separators, with an extension such as `.cfg` or `.xml`, depending on the vendor). Grandstream phones, for example, ask for `cfg` followed by the MAC address, such as `cfg000b820102ab.xml`, then for a file named after the model, then for `cfg.xml`: a phone that receives only general settings, without its extension, has probably missed its own file. The names for Cisco, Grandstream and Yealink, and a test of the server that never shows the secret, are in [Provisioning files](PROVISIONING-FILES.md).
 
 **Expected result:** an extension ready on the PBX, and a configuration file for that MAC address on the provisioning server.
 
@@ -136,7 +136,7 @@ show mac address-table interface GigabitEthernet1/0/7
 | Screen stays dark | No PoE, or not enough | `show power inline`; another port; PoE class ([runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.md#step-1--check-power-and-network)) |
 | Address in the data subnet | Voice VLAN not learned | CDP or `lldp run` on the switch; voice VLAN on the port |
 | No address | Voice scope full, missing, or relay missing on the voice VLAN | Step 3 |
-| "Provisioning failed", "TFTP timeout", or stays on its factory settings | Option 66 or 150 missing or wrong, server unreachable, or no file for this MAC | Step 3, then step 1 (file name and MAC address) |
+| "Provisioning failed", "TFTP timeout", or stays on its factory settings | Option 66 or 150 missing or wrong, server unreachable, or no file for this MAC | Step 3, then step 1 (file name and MAC address); [ask the server for the file](PROVISIONING-FILES.md#step-4--ask-the-server-for-the-file-like-the-phone-does) |
 | Downloads, then "No service" or "Unregistered" | Extension, secret or PBX address wrong in the file | [Runbook 10, step 3](../10-VoIP-SIP-Phone-Troubleshooting/README.md#step-3--fix-a-phone-that-does-not-register) |
 
 ## Step 5 — Check the registration and the calls

@@ -70,7 +70,7 @@ flowchart TD
 
 1. **Créer le poste** dans le PBX avec le nom et le numéro de l'utilisateur, ou vérifier qu'il existe et qu'aucun autre téléphone ne l'utilise. Laisser le PBX générer un secret long et aléatoire.
 2. **Associer le téléphone dans l'outil de provisionnement** : la plupart des PBX et des fabricants de téléphones en fournissent un (un module de gestion des terminaux, un portail de provisionnement du fabricant). Saisir l'**adresse MAC** du téléphone, le modèle et le poste. L'outil écrit le fichier de configuration que le téléphone téléchargera, avec le poste, le secret, l'adresse du PBX, le fuseau horaire et les touches de ligne.
-3. **Vérifier que le fichier existe** sur le serveur de provisionnement, sous le nom attendu par le modèle (souvent l'adresse MAC en minuscules, sans séparateurs, avec une extension de fichier comme `.cfg` ou `.xml`, selon le fabricant). Les téléphones Grandstream, par exemple, demandent `cfg` suivi de l'adresse MAC, comme `cfg000b820102ab.xml`, puis un fichier au nom du modèle, puis `cfg.xml` : un téléphone qui reçoit seulement des réglages généraux, sans son poste, a probablement manqué son propre fichier.
+3. **Vérifier que le fichier existe** sur le serveur de provisionnement, sous le nom attendu par le modèle (souvent l'adresse MAC en minuscules, sans séparateurs, avec une extension de fichier comme `.cfg` ou `.xml`, selon le fabricant). Les téléphones Grandstream, par exemple, demandent `cfg` suivi de l'adresse MAC, comme `cfg000b820102ab.xml`, puis un fichier au nom du modèle, puis `cfg.xml` : un téléphone qui reçoit seulement des réglages généraux, sans son poste, a probablement manqué son propre fichier. Les noms pour Cisco, Grandstream et Yealink, et un test du serveur qui ne montre jamais le secret, sont dans [Fichiers de provisionnement](PROVISIONING-FILES.fr.md).
 
 **Résultat attendu :** un poste prêt dans le PBX, et un fichier de configuration pour cette adresse MAC sur le serveur de provisionnement.
 
@@ -136,7 +136,7 @@ show mac address-table interface GigabitEthernet1/0/7
 | L'écran reste noir | Pas de PoE, ou pas assez | `show power inline` ; un autre port ; classe PoE ([runbook 10](../10-VoIP-SIP-Phone-Troubleshooting/README.fr.md#étape-1--vérifier-lalimentation-et-le-réseau)) |
 | Adresse dans le sous-réseau de données | VLAN voix non appris | CDP ou `lldp run` sur le commutateur ; VLAN voix sur le port |
 | Aucune adresse | Étendue voix pleine ou absente, ou relais absent sur le VLAN voix | Étape 3 |
-| « Provisioning failed », « TFTP timeout », ou le téléphone garde ses paramètres d'usine | Option 66 ou 150 absente ou erronée, serveur injoignable, ou aucun fichier pour cette adresse MAC | Étape 3, puis étape 1 (nom du fichier et adresse MAC) |
+| « Provisioning failed », « TFTP timeout », ou le téléphone garde ses paramètres d'usine | Option 66 ou 150 absente ou erronée, serveur injoignable, ou aucun fichier pour cette adresse MAC | Étape 3, puis étape 1 (nom du fichier et adresse MAC) ; [demander le fichier au serveur](PROVISIONING-FILES.fr.md#étape-4--demander-le-fichier-au-serveur-comme-le-fait-le-téléphone) |
 | Le téléphone télécharge, puis affiche « No service » ou « Unregistered » | Poste, secret ou adresse du PBX erroné dans le fichier | [Runbook 10, étape 3](../10-VoIP-SIP-Phone-Troubleshooting/README.fr.md#étape-3--réparer-un-téléphone-qui-ne-senregistre-pas) |
 
 ## Étape 5 — Vérifier l'enregistrement et les appels
