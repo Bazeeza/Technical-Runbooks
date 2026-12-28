@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - 21 IP Phone Provisioning Checklist: the move, replacement, reuse and withdrawal of a phone, with its 9-1-1 address and the SIP secret left in its memory.
 - 10 VoIP / SIP Phone Troubleshooting, voice network guide: the PoE messages of the switch log, the order of the checks for one dark port or for all of them, and why a phone that sends no LLDP-MED never learns the voice VLAN.
 - 11 Cisco Switch Baseline: an optional `lldp run` line for phones of brands other than Cisco.
+- 22 New Employee Workstation Onboarding: licenses given by a group, and the limits of a Temporary Access Pass (shown once, 10 minutes to register a passwordless method with a single-use pass, roles, two error messages).
 - 20 Fiber Optic Basics: `CONNECTOR-CLEANING.md`, a guide to recognize what is on an end face, clean a cord or a port with the right tool, and decide whether to replace or accept a connector.
 - 20 Fiber Optic Basics: `OPTICAL-READINGS.md`, a guide to read the Tx and Rx power of both ends: the flags, how to turn the monitoring on, the `THRESHOLD_VIOLATION` messages and a decision table for the two fibers.
 - 20 Fiber Optic Basics: `Compare-OpticalPower.ps1`, an offline comparison of the optical power of both ends from two text files, with 19 Pester tests on made-up sample text.
