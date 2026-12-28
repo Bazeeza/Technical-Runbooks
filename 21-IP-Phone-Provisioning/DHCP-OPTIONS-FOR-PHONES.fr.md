@@ -62,6 +62,9 @@ Trois faits de la RFC 5859 aident quand les deux options existent, ou quand l'op
 - Les adresses sont listées par ordre de préférence, et le téléphone les essaie l'une après l'autre.
 - Chaque adresse est essayée quatre fois, avec une attente de quatre secondes. Un premier serveur en panne n'arrête donc pas le téléphone, mais retarde chaque démarrage d'environ 16 secondes.
 
+> [!IMPORTANT]
+> Le guide du fabricant passe avant la règle générale. Le guide de CallManager de Cisco dit de **ne pas utiliser l'option 66 avec l'option 150** : sur un site qui a des téléphones Cisco et des téléphones d'une autre marque, donner à chaque marque sa propre option avec une stratégie DHCP, comme décrit [plus bas](#tester-dabord-une-nouvelle-valeur-sur-un-seul-téléphone), au lieu d'envoyer les deux à tout le monde. Les téléphones Yealink lisent aussi l'option 43 quand l'option 66 ne donne rien : vérifier qu'une option 43 destinée à d'autres équipements, comme des points d'accès, ne leur est pas envoyée. L'ordre complet pour chaque marque est dans [Fichiers de provisionnement, étape 3](PROVISIONING-FILES.fr.md#étape-3--trouver-quel-serveur-le-téléphone-utilise).
+
 ## Sur un serveur DHCP Windows
 
 ### Lire les options de l'étendue voix
@@ -149,7 +152,7 @@ ip dhcp pool VOICE
  option 150 ip 192.168.1.20
 ```
 
-Pour les téléphones qui lisent l'option 66, utiliser une valeur texte à la place de l'option 150, ou en plus de celle-ci, selon les modèles du site :
+Pour les téléphones qui lisent l'option 66, utiliser une valeur texte à la place de l'option 150 (pas en plus de celle-ci quand des téléphones Cisco partagent le pool, voir [les options](#les-options)) :
 
 ```text
 ip dhcp pool VOICE
