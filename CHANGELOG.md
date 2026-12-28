@@ -10,6 +10,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- 21 IP Phone Provisioning Checklist: `PROVISIONING-FILES.md`, a guide to the configuration file that Cisco, Grandstream and Yealink phones ask for, the order in which they look for their server, and a server test that asks only for the header of the file.
+- 21 IP Phone Provisioning Checklist: `MULTI-PHONE-DEPLOYMENT.md`, a guide to deploy a floor of phones: list, PoE budget by class, free addresses, port check, pilot phone and batches.
+- 21 IP Phone Provisioning Checklist: `Test-PhonePortConfig.ps1`, an offline check of the switch ports of a saved configuration, with 22 Pester tests on made-up sample text, and `Test-PhoneList.ps1`, a check of a phone list that gives the file name of each phone, with 18 Pester tests.
+- 21 IP Phone Provisioning Checklist: the move, replacement, reuse and withdrawal of a phone, with its 9-1-1 address and the SIP secret left in its memory.
+- 10 VoIP / SIP Phone Troubleshooting, voice network guide: the PoE messages of the switch log, the order of the checks for one dark port or for all of them, and why a phone that sends no LLDP-MED never learns the voice VLAN.
+- 11 Cisco Switch Baseline: an optional `lldp run` line for phones of brands other than Cisco.
 - 20 Fiber Optic Basics: `CONNECTOR-CLEANING.md`, a guide to recognize what is on an end face, clean a cord or a port with the right tool, and decide whether to replace or accept a connector.
 - 20 Fiber Optic Basics: `OPTICAL-READINGS.md`, a guide to read the Tx and Rx power of both ends: the flags, how to turn the monitoring on, the `THRESHOLD_VIOLATION` messages and a decision table for the two fibers.
 - 20 Fiber Optic Basics: `Compare-OpticalPower.ps1`, an offline comparison of the optical power of both ends from two text files, with 19 Pester tests on made-up sample text.
@@ -70,6 +76,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- 10 VoIP / SIP Phone Troubleshooting, voice network guide, said that the PoE states `off`, `faulty` and `power-deny` all mean that the device asked for too much power. Only `power-deny` points to the budget: each state now has its own meaning and checks.
+- 21 IP Phone Provisioning Checklist, DHCP options guide, suggested that options 66 and 150 can be sent together. Cisco's CallManager guide advises against it: the guide now gives each brand its own option.
 - 20 Fiber Optic Basics said that any speck of dust can block most of the light. Cisco gives figures by size: up to 1% for 1 µm, a complete block for 9 µm. The cleaning step also went to alcohol after one dry cleaning: Cisco repeats the dry cleaning first.
 - 20 Fiber Optic Basics said that a link between modules of different speeds can come up at 1 Gb/s. Such a link stays down; a 10 Gb/s port runs at 1 Gb/s when both ends hold 1 Gb/s modules.
 - 19 BitLocker Recovery Procedure sent the reader to the BitLocker Management log to see when a PC went into recovery. The events of a startup with a recovery key, and their reasons, are in the System log: step 6 now says so.

@@ -10,6 +10,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 
 ### Ajouté
 
+- 21 Liste de contrôle pour le provisionnement d'un téléphone IP : `PROVISIONING-FILES.fr.md`, un guide du fichier de configuration que demandent les téléphones Cisco, Grandstream et Yealink, de l'ordre dans lequel ils cherchent leur serveur, et d'un test du serveur qui demande seulement l'en-tête du fichier.
+- 21 Liste de contrôle pour le provisionnement d'un téléphone IP : `MULTI-PHONE-DEPLOYMENT.fr.md`, un guide pour déployer un étage de téléphones : liste, budget PoE par classe, adresses libres, vérification des ports, téléphone pilote et lots.
+- 21 Liste de contrôle pour le provisionnement d'un téléphone IP : `Test-PhonePortConfig.ps1`, une vérification hors ligne des ports de commutateur d'une configuration enregistrée, avec 22 tests Pester sur des exemples de texte inventés, et `Test-PhoneList.ps1`, une vérification d'une liste de téléphones qui donne le nom du fichier de chacun, avec 18 tests Pester.
+- 21 Liste de contrôle pour le provisionnement d'un téléphone IP : le déplacement, le remplacement, la réutilisation et le retrait d'un téléphone, avec son adresse 9-1-1 et le secret SIP resté dans sa mémoire.
+- 10 Dépannage des téléphones VoIP / SIP, guide du réseau pour la voix : les messages PoE du journal du commutateur, l'ordre des vérifications pour un seul port éteint ou pour tous, et pourquoi un téléphone qui n'envoie pas de LLDP-MED n'apprend jamais le VLAN voix.
+- 11 Configuration de base d'un commutateur Cisco : une ligne facultative `lldp run` pour les téléphones d'autres marques que Cisco.
 - 20 Notions de base sur la fibre optique : `CONNECTOR-CLEANING.fr.md`, un guide pour reconnaître ce qui se trouve sur une face d'extrémité, nettoyer un cordon ou un port avec le bon outil, et décider de remplacer ou d'accepter un connecteur.
 - 20 Notions de base sur la fibre optique : `OPTICAL-READINGS.fr.md`, un guide pour lire la puissance Tx et Rx des deux extrémités : les indicateurs, l'activation de la surveillance, les messages `THRESHOLD_VIOLATION` et un tableau de décision pour les deux fibres.
 - 20 Notions de base sur la fibre optique : `Compare-OpticalPower.ps1`, une comparaison hors ligne de la puissance optique des deux extrémités à partir de deux fichiers texte, avec 19 tests Pester sur des exemples de texte inventés.
@@ -70,6 +76,8 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), et les 
 
 ### Corrigé
 
+- Le guide du réseau pour la voix du runbook 10 (Dépannage des téléphones VoIP / SIP) disait que les états PoE `off`, `faulty` et `power-deny` signifient tous que l'appareil a demandé trop de puissance. Seul `power-deny` désigne le budget : chaque état a maintenant sa signification et ses vérifications.
+- Le guide des options DHCP du runbook 21 (Liste de contrôle pour le provisionnement d'un téléphone IP) laissait entendre que les options 66 et 150 peuvent être envoyées ensemble. Le guide de CallManager de Cisco le déconseille : le guide donne maintenant à chaque marque sa propre option.
 - Le runbook 20 (Notions de base sur la fibre optique) disait que n'importe quel grain de poussière peut bloquer la plus grande partie de la lumière. Cisco donne des chiffres selon la taille : jusqu'à 1 % pour 1 µm, un blocage complet pour 9 µm. L'étape de nettoyage passait aussi à l'alcool après un seul nettoyage à sec : Cisco répète d'abord le nettoyage à sec.
 - Le runbook 20 disait qu'un lien entre des modules de vitesses différentes peut monter à 1 Gb/s. Un tel lien reste en panne ; un port 10 Gb/s fonctionne à 1 Gb/s quand les deux extrémités ont des modules 1 Gb/s.
 - Le runbook 19 (Procédure de récupération BitLocker) envoyait le lecteur au journal BitLocker Management pour voir quand un PC était passé en récupération. Les événements d'un démarrage avec une clé de récupération, et leurs raisons, sont dans le journal System : l'étape 6 le dit maintenant.
