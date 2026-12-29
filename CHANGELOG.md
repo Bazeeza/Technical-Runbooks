@@ -10,6 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- 22 New Employee Workstation Onboarding: `WORKSTATION-PREPARATION.md`, a guide to choose the preparation method, prove that an Autopilot device has its profile, reuse the PC of a former employee and check the Windows LAPS password without showing it.
+- 22 New Employee Workstation Onboarding: `Get-WorkstationReadiness.ps1`, a read-only check of a PC before the handover (eleven checks), with 22 Pester tests on made-up data, and `Compare-RoleAccess.ps1`, an offline comparison of the groups of a user with those of their role, with 9 Pester tests.
+- 22 New Employee Workstation Onboarding: why a temporary password can work in Windows and fail in Microsoft 365, the first opening of OneDrive with MFA, the end of the 14-day delay to register MFA, the change of job, a message to send before the first day, the expiration date that does not reach Microsoft 365, and the 30-day limits of a departure.
+- 05 Active Directory User Management: contracts with an end date, and the delay before a disabled account is closed in Microsoft 365, with the revocation of its sessions.
+- 02 Windows 11 Clean Installation, post-installation checklist: the Windows LAPS password and the readiness script.
 - 21 IP Phone Provisioning Checklist: `PROVISIONING-FILES.md`, a guide to the configuration file that Cisco, Grandstream and Yealink phones ask for, the order in which they look for their server, and a server test that asks only for the header of the file.
 - 21 IP Phone Provisioning Checklist: `MULTI-PHONE-DEPLOYMENT.md`, a guide to deploy a floor of phones: list, PoE budget by class, free addresses, port check, pilot phone and batches.
 - 21 IP Phone Provisioning Checklist: `Test-PhonePortConfig.ps1`, an offline check of the switch ports of a saved configuration, with 22 Pester tests on made-up sample text, and `Test-PhoneList.ps1`, a check of a phone list that gives the file name of each phone, with 18 Pester tests.
