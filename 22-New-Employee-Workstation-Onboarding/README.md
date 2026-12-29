@@ -84,6 +84,11 @@ flowchart LR
 
 **Active Directory.** Create the account as in [runbook 05, case 3](../05-Active-Directory-User-Management/README.md#case-3--new-employee): from the approved request, in the right organizational unit, with a temporary password and **User must change password at next logon** (`-ChangePasswordAtLogon $true`). If the account is synchronized to Microsoft Entra ID, wait until it appears in the Microsoft 365 admin center before the next step.
 
+By default, Microsoft Entra Connect synchronizes every 30 minutes ([Microsoft Learn: scheduler](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler)). If the account cannot wait, the team that manages the synchronization can run `Start-ADSyncSyncCycle -PolicyType Delta` on the synchronization server.
+
+> [!IMPORTANT]
+> **A temporary password may work in Windows and fail in Microsoft 365.** With password hash synchronization, a password marked *User must change password at next logon* is sent to Microsoft Entra ID only if the organization turned on a feature for it (`UserForcePasswordChangeOnLogonEnabled`). Without it, the user cannot sign in to Microsoft 365 until they have changed the password on a PC of the domain and the new one is synchronized, a process that runs every 2 minutes ([Microsoft Learn: temporary passwords](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)). This is why step 6 starts with the Windows sign-in. If the first sign-in is in the cloud (Autopilot PC, remote employee), ask the identity team **before** the first day how the user will sign in.
+
 **Cloud-only account.** In the **Microsoft 365 admin center** › **Users** › **Active users** › **Add a user**, the wizard asks for the basics (name, user name, password settings), then the **location** and the **license**, then optional settings. Keep the default **Require this user to change their password when they first sign in**.
 
 **License.** For a synchronized account, assign the license in **Users** › **Active users** › select the user › **Licenses and apps** › **Licenses**, then **Save changes**. The same with Microsoft Graph PowerShell:
@@ -197,6 +202,7 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 |---|---|---|
 | The license cannot be assigned | No usage location on the account, or no license left | `Update-MgUser -UsageLocation`; compare `ConsumedUnits` with the purchased units and ask for a license purchase |
 | The account is not in the Microsoft 365 admin center | The synchronization has not run yet, or the account is in an organizational unit that is not synchronized | Wait for the next synchronization; check the OU with the team that manages the synchronization |
+| The temporary password works in Windows, but Microsoft 365 answers "Your account or password is incorrect" | The temporary password was not synchronized to Microsoft Entra ID (step 2) | The user changes the password on a PC of the domain, waits a few minutes and tries again. If it still fails, escalate to the team that manages the synchronization |
 | Outlook says the mailbox does not exist | License assigned too recently, or without the Exchange service plan | [Runbook 15, step 1](../15-Microsoft-365-Outlook-Basics/README.md#step-1--check-the-account-and-its-license) |
 | The user is asked for MFA but has no method yet | Expected at the first sign-in when MFA is required | Register the method together (step 6); with a Temporary Access Pass if the user cannot complete the first sign-in |
 | The Temporary Access Pass is refused | Expired, already used (one-time), or the method is not enabled for this user in the policy | Create a new one; check the Authentication methods policy |
