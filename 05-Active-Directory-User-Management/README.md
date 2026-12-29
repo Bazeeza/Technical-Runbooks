@@ -185,6 +185,9 @@ Get-ADPrincipalGroupMembership jdoe | Where-Object Name -ne 'Domain Users' |
 Move-ADObject -Identity (Get-ADUser jdoe).DistinguishedName -TargetPath 'OU=Disabled,DC=corp,DC=example,DC=com'
 ```
 
+> [!IMPORTANT]
+> **For an account synchronized to Microsoft 365**, disabling it in Active Directory reaches Microsoft Entra ID only at the next synchronization, every 30 minutes by default, and sessions that are already open continue. When the departure is urgent, ask the team that manages the synchronization for an immediate cycle, then revoke the sessions: `Revoke-MgUserSignInSession -UserId 'jdoe@corp.example.com'` ([runbook 14, list C](../14-Phishing-Report-and-First-Response/FIRST-RESPONSE-CHECKLIST.md#list-c--typed-a-password-or-approved-an-unexpected-mfa-prompt)). Even then, an application can stay open until its access token expires, 1 hour by default ([Microsoft Learn: revoke user access](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access)).
+
 Then follow the organization's process: mailbox, files, devices returned, deletion after the retention period. Remove the user's permissions on shared mailboxes the same day ([runbook 15](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-4--remove-access-when-it-is-no-longer-needed)).
 
 ---
