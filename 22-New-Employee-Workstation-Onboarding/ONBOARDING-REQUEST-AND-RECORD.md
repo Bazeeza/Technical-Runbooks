@@ -191,8 +191,19 @@ Every line of the record is something the departure has to undo:
 | Role groups | Exported to CSV, then removed | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
 | Shared mailboxes | Permissions removed the same day | [Shared mailboxes, step 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-4--remove-access-when-it-is-no-longer-needed) |
 | License | Removed once the mailbox is handled (converted to a shared mailbox or kept as the retention rules say), so it is free for the next employee. A mailbox without a license is deleted after a grace period | Microsoft 365 admin center › **Users** › **Active users** › the user › **Licenses and apps** |
+| OneDrive files | Another employee receives access before the account is deleted | See the deadlines below |
 | Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled | [Runbook 02](../02-Windows-11-Clean-Installation/README.md) |
 | Desk phone and extension | Extension disabled or reassigned by the telephony team, phone reset | [Runbook 21, rollback](../21-IP-Phone-Provisioning/README.md#rollback) |
+
+Three actions start a countdown. Without a retention policy or a hold, the data is lost at the end:
+
+| Action | What Microsoft keeps by default |
+|---|---|
+| License removed | E-mail, contacts and calendar for 30 days, then deleted permanently |
+| Account deleted | Mailbox and OneDrive content for 30 days; the account can be restored during this time |
+| Device deleted from Microsoft Entra ID | Nothing: the local administrator password saved by Windows LAPS is lost at once |
+
+Blocking the sign-in starts no countdown. This is why the order is: block first, save or hand over the data, then remove the license, and delete the account last ([Microsoft Learn: remove a former employee](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee), [OneDrive retention](https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion)).
 
 ---
 

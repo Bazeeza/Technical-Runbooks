@@ -197,8 +197,19 @@ Chaque ligne de la fiche est une chose que le départ doit défaire :
 | Groupes de rôle | Exportés en CSV, puis retirés | [Runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé) |
 | Boîtes aux lettres partagées | Permissions retirées le jour même | [Boîtes aux lettres partagées, étape 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-4--retirer-laccès-quand-il-nest-plus-nécessaire) |
 | Licence | Retirée une fois la boîte aux lettres traitée (convertie en boîte aux lettres partagée ou conservée selon les règles de rétention), pour qu'elle soit libre pour le prochain employé. Une boîte aux lettres sans licence est supprimée après une période de grâce | Centre d'administration Microsoft 365 › **Users** › **Active users** › l'utilisateur › **Licenses and apps** |
+| Fichiers OneDrive | Un autre employé reçoit l'accès avant la suppression du compte | Voir les délais ci-dessous |
 | Poste de travail et matériel | Retournés, vérifiés d'après les numéros d'inventaire, données traitées selon la procédure de départ, puis réinstallés | [Runbook 02](../02-Windows-11-Clean-Installation/README.fr.md) |
 | Téléphone de bureau et poste | Poste désactivé ou réattribué par l'équipe téléphonie, téléphone réinitialisé | [Runbook 21, retour arrière](../21-IP-Phone-Provisioning/README.fr.md#retour-arrière) |
+
+Trois actions lancent un compte à rebours. Sans stratégie de rétention ni conservation, les données sont perdues à la fin :
+
+| Action | Ce que Microsoft garde par défaut |
+|---|---|
+| Licence retirée | Courriel, contacts et calendrier pendant 30 jours, puis suppression définitive |
+| Compte supprimé | Contenu de la boîte aux lettres et de OneDrive pendant 30 jours ; le compte peut être restauré pendant ce temps |
+| Appareil supprimé de Microsoft Entra ID | Rien : le mot de passe d'administrateur local sauvegardé par Windows LAPS est perdu immédiatement |
+
+Bloquer la connexion ne lance aucun compte à rebours. C'est pourquoi l'ordre est le suivant : bloquer d'abord, sauvegarder ou transmettre les données, retirer ensuite la licence, et supprimer le compte en dernier ([Microsoft Learn: remove a former employee](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee), [OneDrive retention](https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion)).
 
 ---
 
