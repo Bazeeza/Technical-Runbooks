@@ -107,6 +107,54 @@ Why groups and not direct rights:
 - **Visible**: `Get-ADPrincipalGroupMembership` lists everything a user has; a right given directly on a folder does not appear there.
 - **Removable**: at the departure, removing the groups removes the access, as in [runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure).
 
+## Compare the groups with the role
+
+[`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) compares the groups of a user with those of their role. It needs a file that describes the roles, kept by the team that manages the accounts:
+
+```text
+Role,Group
+Finance,GRP-Finance
+Finance,GRP-Finance-Mailbox
+Reception,GRP-Reception
+AllStaff,GRP-AllStaff
+```
+
+```powershell
+# Export the groups of the user, then compare them with the role in the request
+Get-ADPrincipalGroupMembership jdoe | Select-Object Name | Export-Csv .\jdoe.csv -NoTypeInformation -Encoding UTF8
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Finance, AllStaff -GroupPath .\jdoe.csv
+```
+
+| Status | Meaning | What to do |
+|---|---|---|
+| `OK` | The role gives this group and the user has it | Nothing |
+| `Missing` | The role gives this group and the user does not have it | Add the user to the group |
+| `Extra` | No role of the user gives this group | Remove it, or find its approval. `GivenBy` shows which other role gives it |
+
+A line with `Privileged` at `True` is an administration group of Active Directory: treat it first. The script reads two files and changes nothing. It sees direct memberships only, not a group received through another group.
+
+## When the employee changes job
+
+A change of job is an arrival and a departure on the same day. The new access is always requested, because the employee needs it. The old access is often forgotten, because nobody misses it: after a few moves, one account can open the folders of several departments.
+
+1. **Start from an approved request**, as for an arrival: new role, date, new manager. Ask the former manager until when the old access is needed, if a handover is planned.
+2. **Compare** the current groups with the **new** role. The `Extra` groups are those of the previous job:
+
+```powershell
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Reception, AllStaff -GroupPath .\jdoe.csv | Where-Object Status -ne 'OK'
+```
+
+3. **Add** the `Missing` groups, then **remove** the `Extra` groups on the agreed date. Keep `jdoe.csv` in the ticket: it makes a rollback possible.
+4. **Update the account**: title, department and manager, and the organizational unit if the rules of the site depend on it.
+5. **Check what does not follow the groups**: permissions given directly on a shared mailbox, the license, the applications of the old role, the desk phone.
+6. **Update the onboarding record**, so the final departure starts from the right list. The user signs out and in again to receive the new groups.
+
+```powershell
+Set-ADUser -Identity jdoe -Title 'Receptionist' -Department 'Reception' -Manager 'slee'
+```
+
+**Expected result:** a second comparison, with a new export, shows only `OK`.
+
 ## The onboarding record
 
 Fill it in at step 7 of [runbook 22](README.md#step-7--record-and-follow-up) and attach it to the ticket. Do not write passwords, Temporary Access Passes or recovery keys in it.
@@ -160,6 +208,7 @@ Every line of the record is something the departure has to undo:
 |---|---|---|
 | The manager cannot say which groups are needed | No role groups defined for that team yet | Ask what the person must open on day one; create or document the role group with the team lead, not a one-off direct right |
 | A new employee has more access than colleagues in the same job | Groups copied from another user | Compare with `Get-ADGroupMember` on the role group; remove the extra groups and note it in the ticket |
+| An employee still opens the folders of a previous department | The groups of the old role were not removed at the change of job | [Compare the groups with the current role](#compare-the-groups-with-the-role) and remove the `Extra` ones |
 | A departure leaves access behind | Access given outside the groups, or not written in the record | Check the record and the folder permissions; move the right to a role group for the next person |
 
 ## Rollback

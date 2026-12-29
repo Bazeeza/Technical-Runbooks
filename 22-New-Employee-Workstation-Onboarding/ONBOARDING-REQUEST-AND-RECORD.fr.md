@@ -111,6 +111,56 @@ Pourquoi des groupes et non des droits directs :
 - **Visible** : `Get-ADPrincipalGroupMembership` liste tout ce qu'un utilisateur possède ; un droit accordé directement sur un dossier n'y apparaît pas.
 - **Révocable** : au départ, retirer les groupes retire les accès, comme dans le [runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé).
 
+## Comparer les groupes avec le rôle
+
+[`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) compare les groupes d'un utilisateur avec ceux de son rôle. Il a besoin d'un fichier qui décrit les rôles, tenu par l'équipe qui gère les comptes :
+
+```text
+Role,Group
+Finance,GRP-Finance
+Finance,GRP-Finance-Mailbox
+Reception,GRP-Reception
+AllStaff,GRP-AllStaff
+```
+
+```powershell
+# Export the groups of the user, then compare them with the role in the request
+Get-ADPrincipalGroupMembership jdoe | Select-Object Name | Export-Csv .\jdoe.csv -NoTypeInformation -Encoding UTF8
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Finance, AllStaff -GroupPath .\jdoe.csv
+```
+
+Le commentaire signifie : exporter les groupes de l'utilisateur, puis les comparer avec le rôle de la demande.
+
+| Statut | Signification | Que faire |
+|---|---|---|
+| `OK` | Le rôle donne ce groupe et l'utilisateur l'a | Rien |
+| `Missing` | Le rôle donne ce groupe et l'utilisateur ne l'a pas | Ajouter l'utilisateur au groupe |
+| `Extra` | Aucun rôle de l'utilisateur ne donne ce groupe | Le retirer, ou trouver son approbation. `GivenBy` montre quel autre rôle le donne |
+
+Une ligne où `Privileged` vaut `True` est un groupe d'administration d'Active Directory : traitez-la en premier. Le script lit deux fichiers et ne change rien. Il voit seulement les appartenances directes, pas un groupe reçu par un autre groupe.
+
+## Quand l'employé change de poste
+
+Un changement de poste, c'est une arrivée et un départ le même jour. Les nouveaux accès sont toujours demandés, parce que l'employé en a besoin. Les anciens sont souvent oubliés, parce qu'ils ne manquent à personne : après quelques changements, un seul compte peut ouvrir les dossiers de plusieurs services.
+
+1. **Partez d'une demande approuvée**, comme pour une arrivée : nouveau rôle, date, nouveau gestionnaire. Demandez à l'ancien gestionnaire jusqu'à quand les anciens accès sont nécessaires, si une passation est prévue.
+2. **Comparez** les groupes actuels avec le **nouveau** rôle. Les groupes `Extra` sont ceux du poste précédent :
+
+```powershell
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Reception, AllStaff -GroupPath .\jdoe.csv | Where-Object Status -ne 'OK'
+```
+
+3. **Ajoutez** les groupes `Missing`, puis **retirez** les groupes `Extra` à la date convenue. Gardez `jdoe.csv` dans le billet : il rend un retour arrière possible.
+4. **Mettez le compte à jour** : titre, service et gestionnaire, et l'unité d'organisation si les règles du site en dépendent.
+5. **Vérifiez ce qui ne suit pas les groupes** : les permissions données directement sur une boîte aux lettres partagée, la licence, les applications de l'ancien rôle, le téléphone de bureau.
+6. **Mettez à jour la fiche d'accueil**, pour que le départ définitif commence avec la bonne liste. L'utilisateur ferme sa session et la rouvre pour recevoir les nouveaux groupes.
+
+```powershell
+Set-ADUser -Identity jdoe -Title 'Receptionist' -Department 'Reception' -Manager 'slee'
+```
+
+**Résultat attendu :** une deuxième comparaison, avec une nouvelle exportation, n'affiche que `OK`.
+
 ## La fiche d'accueil
 
 Remplissez-la à l'étape 7 du [runbook 22](README.fr.md#étape-7--consigner-et-faire-le-suivi) et joignez-la au billet. N'y inscrivez ni mot de passe, ni passe d'accès temporaire (Temporary Access Pass), ni clé de récupération.
@@ -164,6 +214,7 @@ Chaque ligne de la fiche est une chose que le départ doit défaire :
 |---|---|---|
 | Le gestionnaire ne sait pas dire quels groupes sont nécessaires | Aucun groupe de rôle n'est encore défini pour cette équipe | Demander ce que la personne doit ouvrir le premier jour ; créer ou documenter le groupe de rôle avec le chef d'équipe, plutôt qu'un droit direct ponctuel |
 | Un nouvel employé a plus d'accès que ses collègues qui occupent le même poste | Groupes copiés d'un autre utilisateur | Comparer avec `Get-ADGroupMember` sur le groupe de rôle ; retirer les groupes en trop et le noter dans le billet |
+| Un employé ouvre encore les dossiers d'un ancien service | Les groupes de l'ancien rôle n'ont pas été retirés au changement de poste | [Comparer les groupes avec le rôle actuel](#comparer-les-groupes-avec-le-rôle) et retirer les groupes `Extra` |
 | Un départ laisse des accès derrière lui | Accès accordé en dehors des groupes, ou non inscrit dans la fiche | Vérifier la fiche et les permissions du dossier ; déplacer le droit vers un groupe de rôle pour la prochaine personne |
 
 ## Retour arrière
