@@ -116,6 +116,7 @@ manage-bde -status C:
 ```
 
 - [ ] Le compte d'usage quotidien est un **utilisateur standard**, pas un administrateur local (principe du moindre privilège).
+- [ ] Le mot de passe de l'administrateur local est propre à ce PC et sauvegardé dans l'annuaire, si l'organisation utilise Windows LAPS ([comment le vérifier](../22-New-Employee-Workstation-Onboarding/WORKSTATION-PREPARATION.fr.md#étape-4--vérifier-le-mot-de-passe-de-ladministrateur-local-windows-laps)).
 - [ ] Retirer les logiciels préinstallés non voulus (antivirus d'essai, jeux).
 
 ## 5. Applications et configuration de l'utilisateur
@@ -131,6 +132,7 @@ Pour un PC préparé pour un nouvel employé, les éléments de cette section qu
 ## 6. Vérification finale
 
 - [ ] Redémarrer une dernière fois : le PC démarre sans erreur
+- [ ] [`Get-WorkstationReadiness.ps1`](../22-New-Employee-Workstation-Onboarding/Get-WorkstationReadiness.ps1), lancé en administrateur, ne renvoie aucune ligne `Fix` : il relit en une commande le nom, la jonction, BitLocker, le pare-feu, l'antivirus et les périphériques ([comment le lire](../22-New-Employee-Workstation-Onboarding/WORKSTATION-PREPARATION.fr.md#étape-5--lancer-le-contrôle-final))
 - [ ] Réseau, Internet et ressources internes accessibles (voir le [runbook 04](../04-Network-Troubleshooting/README.fr.md))
 - [ ] Son, caméra, Wi-Fi, Bluetooth et station d'accueil testés
 - [ ] Billet mis à jour avec le travail fait, puis fermé avec la confirmation de l'utilisateur
