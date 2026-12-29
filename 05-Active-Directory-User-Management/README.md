@@ -162,6 +162,9 @@ Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 
 For the whole onboarding (license, workstation, desk, first-day session with the MFA registration), follow [runbook 22](../22-New-Employee-Workstation-Onboarding/README.md); its [role groups](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md#role-groups) give an example of groups by job.
 
+- **Contract with an end date:** add `AccountExpirationDate`, with the day **after** the last working day, because the account expires at the start of the date given. This date is [not sent to Microsoft 365](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md#the-request): case 4 is still needed on the last day.
+- **Change of job:** compare the groups with the new role and remove those of the old one ([when the employee changes job](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.md#when-the-employee-changes-job)).
+
 ## Case 4 — Employee departure
 
 Disable first, delete later: a disabled account can be restored if needed, a deleted one is much harder to recover.

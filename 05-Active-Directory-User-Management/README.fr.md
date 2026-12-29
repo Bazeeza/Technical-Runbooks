@@ -166,6 +166,9 @@ Le commentaire signifie : les accès sont donnés par des groupes, jamais direct
 
 Pour tout l'accueil (licence, poste de travail, bureau, séance du premier jour avec l'inscription à la MFA), suivez le [runbook 22](../22-New-Employee-Workstation-Onboarding/README.fr.md) ; ses [groupes de rôle](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#groupes-de-rôle) donnent un exemple de groupes par poste.
 
+- **Contrat avec une date de fin :** ajouter `AccountExpirationDate`, avec le **lendemain** du dernier jour de travail, car le compte expire au début de la date donnée. Cette date [n'est pas envoyée à Microsoft 365](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#la-demande) : le cas 4 reste nécessaire le dernier jour.
+- **Changement de poste :** comparer les groupes avec le nouveau rôle et retirer ceux de l'ancien ([quand l'employé change de poste](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#quand-lemployé-change-de-poste)).
+
 ## Cas 4 — Départ d'un employé
 
 Désactiver d'abord, supprimer plus tard : un compte désactivé peut être rétabli au besoin, un compte supprimé est beaucoup plus difficile à récupérer.
