@@ -161,6 +161,31 @@ Set-ADUser -Identity jdoe -Title 'Receptionist' -Department 'Reception' -Manager
 
 **Résultat attendu :** une deuxième comparaison, avec une nouvelle exportation, n'affiche que `OK`.
 
+## Le message avant la première journée
+
+L'employé n'a pas encore de boîte aux lettres de l'entreprise : le message passe donc par le gestionnaire ou les RH. Il dit quoi apporter et ce qui va se passer, et il ne contient aucun mot de passe. Le nom d'utilisateur n'y est pas non plus : il est donné à la séance, après la vérification d'identité.
+
+```text
+Objet : Votre première journée - poste de travail et comptes
+
+Bonjour,
+
+Votre poste de travail sera prêt pour votre première journée, le <DATE>.
+Un technicien vous rencontrera à <HEURE>, à <LIEU>, pendant 20 à 30 minutes.
+
+Veuillez apporter :
+- une pièce d'identité avec photo ;
+- votre téléphone cellulaire, chargé : il servira à protéger votre compte.
+
+Le technicien vous donnera votre mot de passe en personne. Le soutien technique
+ne demande jamais un mot de passe par courriel, par texto ou par téléphone.
+
+Questions avant cette journée : <TÉLÉPHONE OU PORTAIL DU SOUTIEN TECHNIQUE>
+```
+
+> [!TIP]
+> Si l'employé n'a pas de téléphone intelligent ou ne veut pas utiliser son téléphone personnel pour le travail, il faut le savoir **avant** la première journée : le gestionnaire et l'équipe des identités peuvent alors prévoir une autre méthode permise par la politique, comme une clé de sécurité.
+
 ## La fiche d'accueil
 
 Remplissez-la à l'étape 7 du [runbook 22](README.fr.md#étape-7--consigner-et-faire-le-suivi) et joignez-la au billet. N'y inscrivez ni mot de passe, ni passe d'accès temporaire (Temporary Access Pass), ni clé de récupération.

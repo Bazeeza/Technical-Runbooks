@@ -155,6 +155,31 @@ Set-ADUser -Identity jdoe -Title 'Receptionist' -Department 'Reception' -Manager
 
 **Expected result:** a second comparison, with a new export, shows only `OK`.
 
+## The message before the first day
+
+The employee has no company mailbox yet, so the message goes through the manager or HR. It says what to bring and what will happen, and it contains no password. The user name is not in it either: it is given at the session, after the identity check.
+
+```text
+Subject: Your first day - workstation and accounts
+
+Hello,
+
+Your workstation will be ready on your first day, <DATE>.
+A technician will meet you at <TIME>, at <PLACE>, for 20 to 30 minutes.
+
+Please bring:
+- a photo ID card;
+- your mobile phone, charged: you will use it to protect your account.
+
+The technician will give you your password in person. The help desk never asks
+for a password by e-mail, by text message or by phone.
+
+Questions before that day: <HELP DESK PHONE OR PORTAL>
+```
+
+> [!TIP]
+> If the employee has no smartphone or does not want to use a personal one for work, find out **before** the first day: the manager and the identity team can then plan another method that the policy allows, such as a security key.
+
 ## The onboarding record
 
 Fill it in at step 7 of [runbook 22](README.md#step-7--record-and-follow-up) and attach it to the ticket. Do not write passwords, Temporary Access Passes or recovery keys in it.
