@@ -132,6 +132,8 @@ Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 
 Le commentaire signifie : vérifier ce que le compte a reçu, pour le coller dans le billet.
 
+Quand les rôles sont décrits dans un fichier, [`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) trouve pour vous les groupes manquants et les groupes en trop ([comment l'utiliser](ONBOARDING-REQUEST-AND-RECORD.fr.md#comparer-les-groupes-avec-le-rôle)). Il sert aussi plus tard, [quand l'employé change de poste](ONBOARDING-REQUEST-AND-RECORD.fr.md#quand-lemployé-change-de-poste).
+
 **Résultat attendu :** la liste des groupes correspond au rôle indiqué dans la demande, plus `Domain Users` que tout compte possède, et à rien d'autre.
 
 ## Étape 4 — Préparer le poste de travail

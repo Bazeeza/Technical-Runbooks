@@ -128,6 +128,8 @@ Then check the license and the mailbox with [runbook 15, step 1](../15-Microsoft
 Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 ```
 
+When the roles are described in a file, [`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) finds the missing and extra groups for you ([how to use it](ONBOARDING-REQUEST-AND-RECORD.md#compare-the-groups-with-the-role)). It also serves later, [when the employee changes job](ONBOARDING-REQUEST-AND-RECORD.md#when-the-employee-changes-job).
+
 **Expected result:** the group list matches the role in the request, plus `Domain Users` that every account has, and nothing else.
 
 ## Step 4 — Prepare the workstation
