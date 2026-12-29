@@ -54,6 +54,19 @@ La demande est rédigée par les RH ou le gestionnaire, et approuvée avant la c
 > [!TIP]
 > Demandez le **rôle**, pas une personne à copier. « Mêmes accès qu'Alex » copie tous les groupes qu'Alex a accumulés au fil des ans, y compris ceux d'un ancien poste.
 
+> [!WARNING]
+> **La date d'expiration d'Active Directory ne se rend pas à Microsoft 365.** Avec la synchronisation du hachage des mots de passe, un compte expiré dans Active Directory reste actif dans Microsoft Entra ID : le courriel et les fichiers restent donc ouverts ([Microsoft Learn: account expiration](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)). Microsoft recommande de désactiver les comptes expirés avec un script planifié. Dans tous les cas, ouvrez un billet de départ pour la date de fin dès le début du contrat.
+
+```powershell
+# Accounts that expire in the next 30 days, to plan the departures
+Search-ADAccount -AccountExpiring -TimeSpan 30.00:00:00 -UsersOnly | Select-Object Name, SamAccountName, AccountExpirationDate
+
+# Expired accounts that are still enabled: disable them with runbook 05, case 4
+Search-ADAccount -AccountExpired -UsersOnly | Where-Object Enabled | Select-Object Name, SamAccountName, AccountExpirationDate
+```
+
+Les commentaires signifient : les comptes qui expirent dans les 30 prochains jours, pour planifier les départs ; les comptes expirés qui sont encore activés, à désactiver avec le runbook 05, cas 4.
+
 ## Groupes de rôle
 
 Un groupe de rôle regroupe tous les accès dont un poste a besoin. L'utilisateur est ajouté à un ou deux groupes de rôle, et ce sont les groupes de rôle qui reçoivent les droits (dossiers, applications, imprimantes, boîtes aux lettres partagées). Exemple pour un petit bureau :

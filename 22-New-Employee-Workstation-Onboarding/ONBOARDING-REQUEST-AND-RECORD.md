@@ -54,6 +54,17 @@ The request is written by HR or the manager and approved before any account is c
 > [!TIP]
 > Ask for the **role**, not for a person to copy. "Same access as Alex" copies every group Alex collected over the years, including the ones from a previous job.
 
+> [!WARNING]
+> **The expiration date of Active Directory does not reach Microsoft 365.** With password hash synchronization, an account that has expired in Active Directory stays active in Microsoft Entra ID, so mail and files stay open ([Microsoft Learn: account expiration](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)). Microsoft recommends disabling the expired accounts with a scheduled script. In every case, open a departure ticket for the end date when the contract starts.
+
+```powershell
+# Accounts that expire in the next 30 days, to plan the departures
+Search-ADAccount -AccountExpiring -TimeSpan 30.00:00:00 -UsersOnly | Select-Object Name, SamAccountName, AccountExpirationDate
+
+# Expired accounts that are still enabled: disable them with runbook 05, case 4
+Search-ADAccount -AccountExpired -UsersOnly | Where-Object Enabled | Select-Object Name, SamAccountName, AccountExpirationDate
+```
+
 ## Role groups
 
 A role group gathers every access one job needs. The user is added to one or two role groups, and the role groups are the ones that receive the rights (folders, applications, printers, shared mailboxes). Example for a small office:
