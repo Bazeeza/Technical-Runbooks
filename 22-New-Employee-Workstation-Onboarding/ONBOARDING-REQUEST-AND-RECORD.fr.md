@@ -54,6 +54,19 @@ La demande est rédigée par les RH ou le gestionnaire, et approuvée avant la c
 > [!TIP]
 > Demandez le **rôle**, pas une personne à copier. « Mêmes accès qu'Alex » copie tous les groupes qu'Alex a accumulés au fil des ans, y compris ceux d'un ancien poste.
 
+> [!WARNING]
+> **La date d'expiration d'Active Directory ne se rend pas à Microsoft 365.** Avec la synchronisation du hachage des mots de passe, un compte expiré dans Active Directory reste actif dans Microsoft Entra ID : le courriel et les fichiers restent donc ouverts ([Microsoft Learn: account expiration](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)). Microsoft recommande de désactiver les comptes expirés avec un script planifié. Dans tous les cas, ouvrez un billet de départ pour la date de fin dès le début du contrat.
+
+```powershell
+# Accounts that expire in the next 30 days, to plan the departures
+Search-ADAccount -AccountExpiring -TimeSpan 30.00:00:00 -UsersOnly | Select-Object Name, SamAccountName, AccountExpirationDate
+
+# Expired accounts that are still enabled: disable them with runbook 05, case 4
+Search-ADAccount -AccountExpired -UsersOnly | Where-Object Enabled | Select-Object Name, SamAccountName, AccountExpirationDate
+```
+
+Les commentaires signifient : les comptes qui expirent dans les 30 prochains jours, pour planifier les départs ; les comptes expirés qui sont encore activés, à désactiver avec le runbook 05, cas 4.
+
 ## Groupes de rôle
 
 Un groupe de rôle regroupe tous les accès dont un poste a besoin. L'utilisateur est ajouté à un ou deux groupes de rôle, et ce sont les groupes de rôle qui reçoivent les droits (dossiers, applications, imprimantes, boîtes aux lettres partagées). Exemple pour un petit bureau :
@@ -98,6 +111,81 @@ Pourquoi des groupes et non des droits directs :
 - **Visible** : `Get-ADPrincipalGroupMembership` liste tout ce qu'un utilisateur possède ; un droit accordé directement sur un dossier n'y apparaît pas.
 - **Révocable** : au départ, retirer les groupes retire les accès, comme dans le [runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé).
 
+## Comparer les groupes avec le rôle
+
+[`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) compare les groupes d'un utilisateur avec ceux de son rôle. Il a besoin d'un fichier qui décrit les rôles, tenu par l'équipe qui gère les comptes :
+
+```text
+Role,Group
+Finance,GRP-Finance
+Finance,GRP-Finance-Mailbox
+Reception,GRP-Reception
+AllStaff,GRP-AllStaff
+```
+
+```powershell
+# Export the groups of the user, then compare them with the role in the request
+Get-ADPrincipalGroupMembership jdoe | Select-Object Name | Export-Csv .\jdoe.csv -NoTypeInformation -Encoding UTF8
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Finance, AllStaff -GroupPath .\jdoe.csv
+```
+
+Le commentaire signifie : exporter les groupes de l'utilisateur, puis les comparer avec le rôle de la demande.
+
+| Statut | Signification | Que faire |
+|---|---|---|
+| `OK` | Le rôle donne ce groupe et l'utilisateur l'a | Rien |
+| `Missing` | Le rôle donne ce groupe et l'utilisateur ne l'a pas | Ajouter l'utilisateur au groupe |
+| `Extra` | Aucun rôle de l'utilisateur ne donne ce groupe | Le retirer, ou trouver son approbation. `GivenBy` montre quel autre rôle le donne |
+
+Une ligne où `Privileged` vaut `True` est un groupe d'administration d'Active Directory : traitez-la en premier. Le script lit deux fichiers et ne change rien. Il voit seulement les appartenances directes, pas un groupe reçu par un autre groupe.
+
+## Quand l'employé change de poste
+
+Un changement de poste, c'est une arrivée et un départ le même jour. Les nouveaux accès sont toujours demandés, parce que l'employé en a besoin. Les anciens sont souvent oubliés, parce qu'ils ne manquent à personne : après quelques changements, un seul compte peut ouvrir les dossiers de plusieurs services.
+
+1. **Partez d'une demande approuvée**, comme pour une arrivée : nouveau rôle, date, nouveau gestionnaire. Demandez à l'ancien gestionnaire jusqu'à quand les anciens accès sont nécessaires, si une passation est prévue.
+2. **Comparez** les groupes actuels avec le **nouveau** rôle. Les groupes `Extra` sont ceux du poste précédent :
+
+```powershell
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Reception, AllStaff -GroupPath .\jdoe.csv | Where-Object Status -ne 'OK'
+```
+
+3. **Ajoutez** les groupes `Missing`, puis **retirez** les groupes `Extra` à la date convenue. Gardez `jdoe.csv` dans le billet : il rend un retour arrière possible.
+4. **Mettez le compte à jour** : titre, service et gestionnaire, et l'unité d'organisation si les règles du site en dépendent.
+5. **Vérifiez ce qui ne suit pas les groupes** : les permissions données directement sur une boîte aux lettres partagée, la licence, les applications de l'ancien rôle, le téléphone de bureau.
+6. **Mettez à jour la fiche d'accueil**, pour que le départ définitif commence avec la bonne liste. L'utilisateur ferme sa session et la rouvre pour recevoir les nouveaux groupes.
+
+```powershell
+Set-ADUser -Identity jdoe -Title 'Receptionist' -Department 'Reception' -Manager 'slee'
+```
+
+**Résultat attendu :** une deuxième comparaison, avec une nouvelle exportation, n'affiche que `OK`.
+
+## Le message avant la première journée
+
+L'employé n'a pas encore de boîte aux lettres de l'entreprise : le message passe donc par le gestionnaire ou les RH. Il dit quoi apporter et ce qui va se passer, et il ne contient aucun mot de passe. Le nom d'utilisateur n'y est pas non plus : il est donné à la séance, après la vérification d'identité.
+
+```text
+Objet : Votre première journée - poste de travail et comptes
+
+Bonjour,
+
+Votre poste de travail sera prêt pour votre première journée, le <DATE>.
+Un technicien vous rencontrera à <HEURE>, à <LIEU>, pendant 20 à 30 minutes.
+
+Veuillez apporter :
+- une pièce d'identité avec photo ;
+- votre téléphone cellulaire, chargé : il servira à protéger votre compte.
+
+Le technicien vous donnera votre mot de passe en personne. Le soutien technique
+ne demande jamais un mot de passe par courriel, par texto ou par téléphone.
+
+Questions avant cette journée : <TÉLÉPHONE OU PORTAIL DU SOUTIEN TECHNIQUE>
+```
+
+> [!TIP]
+> Si l'employé n'a pas de téléphone intelligent ou ne veut pas utiliser son téléphone personnel pour le travail, il faut le savoir **avant** la première journée : le gestionnaire et l'équipe des identités peuvent alors prévoir une autre méthode permise par la politique, comme une clé de sécurité.
+
 ## La fiche d'accueil
 
 Remplissez-la à l'étape 7 du [runbook 22](README.fr.md#étape-7--consigner-et-faire-le-suivi) et joignez-la au billet. N'y inscrivez ni mot de passe, ni passe d'accès temporaire (Temporary Access Pass), ni clé de récupération.
@@ -117,6 +205,9 @@ Boîtes aux lettres partagées et permission        : finance@ (Full Access, Sen
 Applications installées pour le rôle              :
 Poste de travail : modèle / inventaire / nom      :
 Mot de passe de récupération BitLocker sauvegardé : oui (AD / Entra ID)
+Mot de passe admin local sauvegardé (LAPS)        : oui (AD / Entra ID) / non utilisé ici
+Méthode de préparation                            : installation propre / Autopilot / Autopilot Reset
+Contrôle final : date / lignes à corriger         : 2027-01-08 / aucune
 Bureau : prise / port du commutateur / poste      :
 Autre matériel et numéros d'inventaire            :
 Identité vérifiée le premier jour par             :
@@ -134,8 +225,19 @@ Chaque ligne de la fiche est une chose que le départ doit défaire :
 | Groupes de rôle | Exportés en CSV, puis retirés | [Runbook 05, cas 4](../05-Active-Directory-User-Management/README.fr.md#cas-4--départ-dun-employé) |
 | Boîtes aux lettres partagées | Permissions retirées le jour même | [Boîtes aux lettres partagées, étape 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-4--retirer-laccès-quand-il-nest-plus-nécessaire) |
 | Licence | Retirée une fois la boîte aux lettres traitée (convertie en boîte aux lettres partagée ou conservée selon les règles de rétention), pour qu'elle soit libre pour le prochain employé. Une boîte aux lettres sans licence est supprimée après une période de grâce | Centre d'administration Microsoft 365 › **Users** › **Active users** › l'utilisateur › **Licenses and apps** |
-| Poste de travail et matériel | Retournés, vérifiés d'après les numéros d'inventaire, données traitées selon la procédure de départ, puis réinstallés | [Runbook 02](../02-Windows-11-Clean-Installation/README.fr.md) |
+| Fichiers OneDrive | Un autre employé reçoit l'accès avant la suppression du compte | Voir les délais ci-dessous |
+| Poste de travail et matériel | Retournés, vérifiés d'après les numéros d'inventaire, données traitées selon la procédure de départ, puis réinstallés ou réinitialisés. Un PC qui quitte l'organisation est aussi retiré d'Autopilot | [Réutiliser le PC d'un ancien employé](WORKSTATION-PREPARATION.fr.md#étape-3--réutiliser-le-pc-dun-ancien-employé), [runbook 02](../02-Windows-11-Clean-Installation/README.fr.md) |
 | Téléphone de bureau et poste | Poste désactivé ou réattribué par l'équipe téléphonie, téléphone réinitialisé | [Runbook 21, retour arrière](../21-IP-Phone-Provisioning/README.fr.md#retour-arrière) |
+
+Trois actions lancent un compte à rebours. Sans stratégie de rétention ni conservation, les données sont perdues à la fin :
+
+| Action | Ce que Microsoft garde par défaut |
+|---|---|
+| Licence retirée | Courriel, contacts et calendrier pendant 30 jours, puis suppression définitive |
+| Compte supprimé | Contenu de la boîte aux lettres et de OneDrive pendant 30 jours ; le compte peut être restauré pendant ce temps |
+| Appareil supprimé de Microsoft Entra ID | Rien : le mot de passe d'administrateur local sauvegardé par Windows LAPS est perdu immédiatement |
+
+Bloquer la connexion ne lance aucun compte à rebours. C'est pourquoi l'ordre est le suivant : bloquer d'abord, sauvegarder ou transmettre les données, retirer ensuite la licence, et supprimer le compte en dernier ([Microsoft Learn: remove a former employee](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee), [OneDrive retention](https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion)).
 
 ---
 
@@ -151,6 +253,7 @@ Chaque ligne de la fiche est une chose que le départ doit défaire :
 |---|---|---|
 | Le gestionnaire ne sait pas dire quels groupes sont nécessaires | Aucun groupe de rôle n'est encore défini pour cette équipe | Demander ce que la personne doit ouvrir le premier jour ; créer ou documenter le groupe de rôle avec le chef d'équipe, plutôt qu'un droit direct ponctuel |
 | Un nouvel employé a plus d'accès que ses collègues qui occupent le même poste | Groupes copiés d'un autre utilisateur | Comparer avec `Get-ADGroupMember` sur le groupe de rôle ; retirer les groupes en trop et le noter dans le billet |
+| Un employé ouvre encore les dossiers d'un ancien service | Les groupes de l'ancien rôle n'ont pas été retirés au changement de poste | [Comparer les groupes avec le rôle actuel](#comparer-les-groupes-avec-le-rôle) et retirer les groupes `Extra` |
 | Un départ laisse des accès derrière lui | Accès accordé en dehors des groupes, ou non inscrit dans la fiche | Vérifier la fiche et les permissions du dossier ; déplacer le droit vers un groupe de rôle pour la prochaine personne |
 
 ## Retour arrière

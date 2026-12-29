@@ -84,6 +84,11 @@ flowchart LR
 
 **Active Directory.** Créez le compte comme dans le [runbook 05, cas 3](../05-Active-Directory-User-Management/README.fr.md#cas-3--nouvel-employé) : à partir de la demande approuvée, dans la bonne unité d'organisation, avec un mot de passe temporaire et **User must change password at next logon** (`-ChangePasswordAtLogon $true`). Si le compte est synchronisé vers Microsoft Entra ID, attendez qu'il apparaisse dans le centre d'administration Microsoft 365 avant de passer à l'étape suivante.
 
+Par défaut, Microsoft Entra Connect synchronise toutes les 30 minutes ([Microsoft Learn: scheduler](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler)). Si le compte ne peut pas attendre, l'équipe qui gère la synchronisation peut lancer `Start-ADSyncSyncCycle -PolicyType Delta` sur le serveur de synchronisation.
+
+> [!IMPORTANT]
+> **Un mot de passe temporaire peut fonctionner dans Windows et échouer dans Microsoft 365.** Avec la synchronisation du hachage des mots de passe, un mot de passe marqué *User must change password at next logon* est envoyé à Microsoft Entra ID seulement si l'organisation a activé une fonction pour cela (`UserForcePasswordChangeOnLogonEnabled`). Sans elle, l'utilisateur ne peut pas se connecter à Microsoft 365 tant qu'il n'a pas changé le mot de passe sur un PC du domaine et que le nouveau n'est pas synchronisé, ce qui se fait toutes les 2 minutes ([Microsoft Learn: temporary passwords](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)). C'est pourquoi l'étape 6 commence par la connexion à Windows. Si la première connexion se fait dans le nuage (PC Autopilot, employé à distance), demandez à l'équipe des identités **avant** la première journée comment l'utilisateur se connectera.
+
 **Compte infonuagique seulement.** Dans le **centre d'administration Microsoft 365** › **Users** › **Active users** › **Add a user**, l'assistant demande les informations de base (nom, nom d'utilisateur, paramètres du mot de passe), puis l'**emplacement** (location) et la **licence**, puis des paramètres facultatifs. Gardez l'option par défaut **Require this user to change their password when they first sign in**.
 
 **Licence.** Pour un compte synchronisé, attribuez la licence dans **Users** › **Active users** › sélectionnez l'utilisateur › **Licenses and apps** › **Licenses**, puis **Save changes**. La même chose avec Microsoft Graph PowerShell :
@@ -127,6 +132,8 @@ Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 
 Le commentaire signifie : vérifier ce que le compte a reçu, pour le coller dans le billet.
 
+Quand les rôles sont décrits dans un fichier, [`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) trouve pour vous les groupes manquants et les groupes en trop ([comment l'utiliser](ONBOARDING-REQUEST-AND-RECORD.fr.md#comparer-les-groupes-avec-le-rôle)). Il sert aussi plus tard, [quand l'employé change de poste](ONBOARDING-REQUEST-AND-RECORD.fr.md#quand-lemployé-change-de-poste).
+
 **Résultat attendu :** la liste des groupes correspond au rôle indiqué dans la demande, plus `Domain Users` que tout compte possède, et à rien d'autre.
 
 ## Étape 4 — Préparer le poste de travail
@@ -144,6 +151,10 @@ Dans tous les cas, avant que le PC quitte l'établi :
 3. **BitLocker activé**, avec le mot de passe de récupération **sauvegardé** dans Active Directory ou Microsoft Entra ID ([vérifier la sauvegarde](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.fr.md#vérifier-que-le-mot-de-passe-de-récupération-est-sauvegardé)). Une clé qui n'est pas sauvegardée transforme le premier écran de récupération en données perdues.
 4. **Nom et domaine** selon la règle de nommage du site ([liste de vérification après l'installation, identité](../02-Windows-11-Clean-Installation/POST-INSTALL-CHECKLIST.fr.md#3-identité-du-poste)).
 5. **Connexion de test** avec un compte de technicien ou de test : le réseau, les lecteurs réseau et les imprimantes par GPO apparaissent, puis fermez la session.
+6. **Mot de passe de l'administrateur local** sauvegardé dans l'annuaire, si l'organisation utilise Windows LAPS ([le vérifier sans l'afficher](WORKSTATION-PREPARATION.fr.md#étape-4--vérifier-le-mot-de-passe-de-ladministrateur-local-windows-laps)).
+7. **Contrôle final** avec [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1), en administrateur : aucune ligne marquée `Fix` ([comment le lire](WORKSTATION-PREPARATION.fr.md#étape-5--lancer-le-contrôle-final)).
+
+Le guide [Préparer le poste de travail](WORKSTATION-PREPARATION.fr.md) donne le détail des trois situations : comment prouver qu'un appareil Autopilot a son profil, et quelle réinitialisation choisir pour le PC d'un ancien employé.
 
 **Résultat attendu :** un poste de travail à jour, chiffré, nommé, avec les applications standard, et son numéro d'inventaire consigné au nom du nouvel utilisateur.
 
@@ -162,10 +173,14 @@ Prévoyez de 20 à 30 minutes avec l'utilisateur, en personne si possible. Pour 
 1. **Vérifiez l'identité** selon la procédure de l'organisation (en personne avec le gestionnaire, ou une pièce d'identité avec photo), **avant** de donner un mot de passe. Inscrivez dans le billet comment l'identité a été vérifiée.
 2. **Première connexion.** Donnez le mot de passe temporaire de vive voix ou dans une enveloppe scellée, jamais par courriel. L'utilisateur se connecte à Windows et **choisit son propre mot de passe** immédiatement.
 3. **Inscrivez la MFA.** L'utilisateur ouvre [Security info](https://mysignins.microsoft.com/security-info) (Informations de sécurité) et ajoute ses méthodes (l'application Microsoft Authenticator, puis une deuxième méthode si la politique le permet). Si l'organisation utilise un **Temporary Access Pass** (la méthode doit être activée dans la politique Authentication methods), un Authentication Administrator le crée dans le **centre d'administration Microsoft Entra** › **Entra ID** › **Users** › sélectionnez l'utilisateur › **Authentication methods** › **Add authentication method**. Sa durée de vie est choisie à la création, entre le minimum et le maximum de la politique (1 heure par défaut), et il peut être limité à une seule utilisation si la politique ne l'impose pas déjà. Restez avec l'utilisateur jusqu'à la fin de l'inscription.
+   - Ne comptez pas sur un délai : avec les paramètres de sécurité par défaut (security defaults) de Microsoft Entra ID, la période de grâce de 14 jours pour s'inscrire a été supprimée en juillet 2024 ([Microsoft Learn: security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults)). L'utilisateur a besoin de son téléphone dès le premier matin : dites-le dans le [message avant la première journée](ONBOARDING-REQUEST-AND-RECORD.fr.md#le-message-avant-la-première-journée).
    - La valeur est affichée **une seule fois**, à la création du passe : personne ne peut la relire ensuite. Si elle est perdue, créez un nouveau passe ; un utilisateur n'en a qu'un à la fois, et le nouveau remplace l'ancien.
    - Avec un passe à **usage unique**, une méthode sans mot de passe (clé de sécurité, connexion par téléphone) doit être inscrite **dans les 10 minutes** qui suivent la connexion. Ayez le téléphone ou la clé en main avant que l'utilisateur se connecte.
    - Un Authentication Administrator peut créer un passe pour un utilisateur standard, pas pour un administrateur : il faut alors un Privileged Authentication Administrator. Personne ne peut en créer un pour soi-même.
 4. **Ouvrez les outils quotidiens** avec l'utilisateur : Outlook (la boîte aux lettres et les boîtes aux lettres partagées), Teams, OneDrive. Si l'organisation redirige les dossiers connus vers OneDrive, vérifiez que Bureau et Documents affichent l'état de synchronisation de OneDrive.
+   - Le OneDrive est créé la première fois que l'utilisateur l'ouvre : ouvrez-le pendant la séance, pas avant.
+   - Si l'organisation configure OneDrive automatiquement, la connexion automatique ne fonctionne pas pour un utilisateur qui doit utiliser la MFA ([Microsoft Learn: silent account configuration](https://learn.microsoft.com/en-us/sharepoint/use-silent-account-configuration)). Si la fenêtre **Set up OneDrive** apparaît, ce n'est pas une panne : l'utilisateur se connecte une fois, avec sa méthode MFA.
+   - L'icône de la zone de notification donne le résultat : un nuage bleu signifie que OneDrive est connecté, un nuage gris barré que personne n'est connecté, un cercle rouge avec une croix blanche qu'un fichier ne peut pas être synchronisé ([Microsoft Support: OneDrive icons](https://support.microsoft.com/en-us/office/what-do-the-onedrive-icons-mean-11143026-8000-44f8-aaa9-67c985aa49b3)).
 5. **Testez le bureau** : imprimer une page de test, faire un appel depuis le téléphone de bureau, et en recevoir un.
 6. **Trois habitudes** à expliquer en deux minutes :
    - Signaler un courriel suspect avec le bouton **Report** dans Outlook ([runbook 14, étape 2](../14-Phishing-Report-and-First-Response/README.fr.md#étape-2--le-signaler-de-la-bonne-façon)), et ne jamais approuver une demande MFA qu'on n'a pas lancée soi-même.
@@ -191,6 +206,7 @@ Prévoyez de 20 à 30 minutes avec l'utilisateur, en personne si possible. Pour 
 - [ ] Le compte est activé, a un emplacement d'utilisation et une licence, et la boîte aux lettres s'ouvre dans Outlook sur le web
 - [ ] La liste des groupes correspond au rôle, sans aucun groupe d'administrateurs
 - [ ] Le poste de travail est à jour, BitLocker est activé et son mot de passe de récupération est sauvegardé
+- [ ] `Get-WorkstationReadiness.ps1` ne renvoie aucune ligne `Fix`
 - [ ] L'utilisateur a changé le mot de passe temporaire et inscrit sa propre méthode MFA
 - [ ] Le courriel, Teams, OneDrive, l'impression et le téléphone de bureau ont été testés avec l'utilisateur
 - [ ] La fiche d'accueil est remplie
@@ -201,11 +217,13 @@ Prévoyez de 20 à 30 minutes avec l'utilisateur, en personne si possible. Pour 
 |---|---|---|
 | La licence ne peut pas être attribuée | Aucun emplacement d'utilisation sur le compte, ou plus aucune licence disponible | `Update-MgUser -UsageLocation` ; comparer `ConsumedUnits` aux unités achetées et demander l'achat d'une licence |
 | Le compte n'apparaît pas dans le centre d'administration Microsoft 365 | La synchronisation n'a pas encore eu lieu, ou le compte est dans une unité d'organisation qui n'est pas synchronisée | Attendre la prochaine synchronisation ; vérifier l'OU avec l'équipe qui gère la synchronisation |
+| Le mot de passe temporaire fonctionne dans Windows, mais Microsoft 365 répond « Your account or password is incorrect » | Le mot de passe temporaire n'a pas été synchronisé vers Microsoft Entra ID (étape 2) | L'utilisateur change le mot de passe sur un PC du domaine, attend quelques minutes et réessaie. Si l'échec continue, escalader à l'équipe qui gère la synchronisation |
 | Outlook indique que la boîte aux lettres n'existe pas | Licence attribuée trop récemment, ou sans le plan de service Exchange | [Runbook 15, étape 1](../15-Microsoft-365-Outlook-Basics/README.fr.md#étape-1--vérifier-le-compte-et-sa-licence) |
 | La MFA est demandée à l'utilisateur, mais il n'a encore aucune méthode | Normal à la première connexion quand la MFA est exigée | Inscrire la méthode ensemble (étape 6) ; avec un Temporary Access Pass si l'utilisateur ne peut pas terminer la première connexion |
 | Le Temporary Access Pass est refusé | Expiré, déjà utilisé (usage unique), ou méthode non activée pour cet utilisateur dans la politique | En créer un nouveau ; vérifier la politique Authentication methods |
 | « Temporary Access Pass sign in was blocked due to User Credential Policy » | L'utilisateur n'est pas visé par la politique, le passe est utilisable plusieurs fois alors que la politique impose l'usage unique, ou un passe à usage unique a déjà servi | Vérifier qui est visé par la politique, puis créer un passe conforme |
 | « Temporary Access Pass cannot be added to an external guest user » | Le compte est un invité d'une autre organisation ; seuls les invités internes peuvent recevoir un passe | L'invité se connecte avec les méthodes de sa propre organisation |
+| Bureau et Documents ne sont pas sauvegardés dans OneDrive | OneDrive n'est pas connecté, ou les dossiers sont déjà redirigés par une ancienne stratégie Windows Folder Redirection, ce qui empêche le déplacement vers OneDrive | Se connecter d'abord à OneDrive ; si les dossiers pointent vers un serveur de fichiers, escalader à l'équipe qui gère les stratégies de groupe ([Microsoft Learn: known folders](https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders)) |
 | Une imprimante manque | Le groupe du service n'est pas celui que cible la GPO, ou le PC n'a pas encore appliqué la stratégie | `gpupdate /force`, fermer la session puis la rouvrir ; [imprimantes par GPO](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.fr.md#dépannage) |
 | Le PC demande la clé de récupération BitLocker le premier matin | Une modification du firmware ou du démarrage après le chiffrement | [Runbook 19](../19-BitLocker-Recovery/README.fr.md) |
 
@@ -231,6 +249,7 @@ Actions déjà faites                     :
 ## Travaux liés
 
 - [Demande d'accueil, accès et fiche](ONBOARDING-REQUEST-AND-RECORD.fr.md) : champs de la demande, groupes de rôle, la fiche d'accueil et son utilisation au départ
+- [Préparer le poste de travail](WORKSTATION-PREPARATION.fr.md) : Autopilot, PC réutilisé, Windows LAPS et le contrôle final avec [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1)
 - [05 Gestion des comptes d'utilisateurs Active Directory](../05-Active-Directory-User-Management/README.fr.md) : créer le compte, et le désactiver au départ
 - [02 Installation propre de Windows 11](../02-Windows-11-Clean-Installation/README.fr.md) et [03 Déploiement de logiciels](../03-Software-Deployment/README.fr.md) : le poste de travail
 - [15 Notions de base de Microsoft 365 et d'Outlook](../15-Microsoft-365-Outlook-Basics/README.fr.md) : licence, boîte aux lettres, MFA et boîtes aux lettres partagées

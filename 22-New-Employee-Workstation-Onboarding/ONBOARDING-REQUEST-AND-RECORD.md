@@ -54,6 +54,17 @@ The request is written by HR or the manager and approved before any account is c
 > [!TIP]
 > Ask for the **role**, not for a person to copy. "Same access as Alex" copies every group Alex collected over the years, including the ones from a previous job.
 
+> [!WARNING]
+> **The expiration date of Active Directory does not reach Microsoft 365.** With password hash synchronization, an account that has expired in Active Directory stays active in Microsoft Entra ID, so mail and files stay open ([Microsoft Learn: account expiration](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)). Microsoft recommends disabling the expired accounts with a scheduled script. In every case, open a departure ticket for the end date when the contract starts.
+
+```powershell
+# Accounts that expire in the next 30 days, to plan the departures
+Search-ADAccount -AccountExpiring -TimeSpan 30.00:00:00 -UsersOnly | Select-Object Name, SamAccountName, AccountExpirationDate
+
+# Expired accounts that are still enabled: disable them with runbook 05, case 4
+Search-ADAccount -AccountExpired -UsersOnly | Where-Object Enabled | Select-Object Name, SamAccountName, AccountExpirationDate
+```
+
 ## Role groups
 
 A role group gathers every access one job needs. The user is added to one or two role groups, and the role groups are the ones that receive the rights (folders, applications, printers, shared mailboxes). Example for a small office:
@@ -96,6 +107,79 @@ Why groups and not direct rights:
 - **Visible**: `Get-ADPrincipalGroupMembership` lists everything a user has; a right given directly on a folder does not appear there.
 - **Removable**: at the departure, removing the groups removes the access, as in [runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure).
 
+## Compare the groups with the role
+
+[`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) compares the groups of a user with those of their role. It needs a file that describes the roles, kept by the team that manages the accounts:
+
+```text
+Role,Group
+Finance,GRP-Finance
+Finance,GRP-Finance-Mailbox
+Reception,GRP-Reception
+AllStaff,GRP-AllStaff
+```
+
+```powershell
+# Export the groups of the user, then compare them with the role in the request
+Get-ADPrincipalGroupMembership jdoe | Select-Object Name | Export-Csv .\jdoe.csv -NoTypeInformation -Encoding UTF8
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Finance, AllStaff -GroupPath .\jdoe.csv
+```
+
+| Status | Meaning | What to do |
+|---|---|---|
+| `OK` | The role gives this group and the user has it | Nothing |
+| `Missing` | The role gives this group and the user does not have it | Add the user to the group |
+| `Extra` | No role of the user gives this group | Remove it, or find its approval. `GivenBy` shows which other role gives it |
+
+A line with `Privileged` at `True` is an administration group of Active Directory: treat it first. The script reads two files and changes nothing. It sees direct memberships only, not a group received through another group.
+
+## When the employee changes job
+
+A change of job is an arrival and a departure on the same day. The new access is always requested, because the employee needs it. The old access is often forgotten, because nobody misses it: after a few moves, one account can open the folders of several departments.
+
+1. **Start from an approved request**, as for an arrival: new role, date, new manager. Ask the former manager until when the old access is needed, if a handover is planned.
+2. **Compare** the current groups with the **new** role. The `Extra` groups are those of the previous job:
+
+```powershell
+.\Compare-RoleAccess.ps1 -RolePath .\roles.csv -Role Reception, AllStaff -GroupPath .\jdoe.csv | Where-Object Status -ne 'OK'
+```
+
+3. **Add** the `Missing` groups, then **remove** the `Extra` groups on the agreed date. Keep `jdoe.csv` in the ticket: it makes a rollback possible.
+4. **Update the account**: title, department and manager, and the organizational unit if the rules of the site depend on it.
+5. **Check what does not follow the groups**: permissions given directly on a shared mailbox, the license, the applications of the old role, the desk phone.
+6. **Update the onboarding record**, so the final departure starts from the right list. The user signs out and in again to receive the new groups.
+
+```powershell
+Set-ADUser -Identity jdoe -Title 'Receptionist' -Department 'Reception' -Manager 'slee'
+```
+
+**Expected result:** a second comparison, with a new export, shows only `OK`.
+
+## The message before the first day
+
+The employee has no company mailbox yet, so the message goes through the manager or HR. It says what to bring and what will happen, and it contains no password. The user name is not in it either: it is given at the session, after the identity check.
+
+```text
+Subject: Your first day - workstation and accounts
+
+Hello,
+
+Your workstation will be ready on your first day, <DATE>.
+A technician will meet you at <TIME>, at <PLACE>, for 20 to 30 minutes.
+
+Please bring:
+- a photo ID card;
+- your mobile phone, charged: you will use it to protect your account.
+
+The technician will give you your password in person. The help desk never asks
+for a password by e-mail, by text message or by phone.
+
+Questions before that day: <HELP DESK PHONE OR PORTAL>
+```
+
+> [!TIP]
+> If the employee has no smartphone or does not want to use a personal one for work, find out **before** the first day: the manager and the identity team can then plan another method that the policy allows, such as a security key.
+
 ## The onboarding record
 
 Fill it in at step 7 of [runbook 22](README.md#step-7--record-and-follow-up) and attach it to the ticket. Do not write passwords, Temporary Access Passes or recovery keys in it.
@@ -115,6 +199,9 @@ Shared mailboxes and permission       : finance@ (Full Access, Send As, through 
 Applications installed for the role   :
 Workstation: model / asset / name     :
 BitLocker recovery password backed up : yes (AD / Entra ID)
+Local admin password saved (LAPS)     : yes (AD / Entra ID) / not used here
+Preparation method                    : clean install / Autopilot / Autopilot Reset
+Readiness check: date / lines to fix  : 2027-01-08 / none
 Desk: jack / switch port / extension  :
 Other equipment and asset numbers     :
 Identity checked on the first day by  :
@@ -132,8 +219,19 @@ Every line of the record is something the departure has to undo:
 | Role groups | Exported to CSV, then removed | [Runbook 05, case 4](../05-Active-Directory-User-Management/README.md#case-4--employee-departure) |
 | Shared mailboxes | Permissions removed the same day | [Shared mailboxes, step 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-4--remove-access-when-it-is-no-longer-needed) |
 | License | Removed once the mailbox is handled (converted to a shared mailbox or kept as the retention rules say), so it is free for the next employee. A mailbox without a license is deleted after a grace period | Microsoft 365 admin center › **Users** › **Active users** › the user › **Licenses and apps** |
-| Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled | [Runbook 02](../02-Windows-11-Clean-Installation/README.md) |
+| OneDrive files | Another employee receives access before the account is deleted | See the deadlines below |
+| Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled or reset. A PC that leaves the organization is also removed from Autopilot | [Reuse the PC of a former employee](WORKSTATION-PREPARATION.md#step-3--reuse-the-pc-of-a-former-employee), [runbook 02](../02-Windows-11-Clean-Installation/README.md) |
 | Desk phone and extension | Extension disabled or reassigned by the telephony team, phone reset | [Runbook 21, rollback](../21-IP-Phone-Provisioning/README.md#rollback) |
+
+Three actions start a countdown. Without a retention policy or a hold, the data is lost at the end:
+
+| Action | What Microsoft keeps by default |
+|---|---|
+| License removed | E-mail, contacts and calendar for 30 days, then deleted permanently |
+| Account deleted | Mailbox and OneDrive content for 30 days; the account can be restored during this time |
+| Device deleted from Microsoft Entra ID | Nothing: the local administrator password saved by Windows LAPS is lost at once |
+
+Blocking the sign-in starts no countdown. This is why the order is: block first, save or hand over the data, then remove the license, and delete the account last ([Microsoft Learn: remove a former employee](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/remove-former-employee), [OneDrive retention](https://learn.microsoft.com/en-us/sharepoint/retention-and-deletion)).
 
 ---
 
@@ -149,6 +247,7 @@ Every line of the record is something the departure has to undo:
 |---|---|---|
 | The manager cannot say which groups are needed | No role groups defined for that team yet | Ask what the person must open on day one; create or document the role group with the team lead, not a one-off direct right |
 | A new employee has more access than colleagues in the same job | Groups copied from another user | Compare with `Get-ADGroupMember` on the role group; remove the extra groups and note it in the ticket |
+| An employee still opens the folders of a previous department | The groups of the old role were not removed at the change of job | [Compare the groups with the current role](#compare-the-groups-with-the-role) and remove the `Extra` ones |
 | A departure leaves access behind | Access given outside the groups, or not written in the record | Check the record and the folder permissions; move the right to a role group for the next person |
 
 ## Rollback

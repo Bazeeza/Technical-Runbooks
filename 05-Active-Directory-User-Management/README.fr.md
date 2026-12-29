@@ -166,6 +166,9 @@ Le commentaire signifie : les accès sont donnés par des groupes, jamais direct
 
 Pour tout l'accueil (licence, poste de travail, bureau, séance du premier jour avec l'inscription à la MFA), suivez le [runbook 22](../22-New-Employee-Workstation-Onboarding/README.fr.md) ; ses [groupes de rôle](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#groupes-de-rôle) donnent un exemple de groupes par poste.
 
+- **Contrat avec une date de fin :** ajouter `AccountExpirationDate`, avec le **lendemain** du dernier jour de travail, car le compte expire au début de la date donnée. Cette date [n'est pas envoyée à Microsoft 365](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#la-demande) : le cas 4 reste nécessaire le dernier jour.
+- **Changement de poste :** comparer les groupes avec le nouveau rôle et retirer ceux de l'ancien ([quand l'employé change de poste](../22-New-Employee-Workstation-Onboarding/ONBOARDING-REQUEST-AND-RECORD.fr.md#quand-lemployé-change-de-poste)).
+
 ## Cas 4 — Départ d'un employé
 
 Désactiver d'abord, supprimer plus tard : un compte désactivé peut être rétabli au besoin, un compte supprimé est beaucoup plus difficile à récupérer.
@@ -190,6 +193,9 @@ Move-ADObject -Identity (Get-ADUser jdoe).DistinguishedName -TargetPath 'OU=Disa
 ```
 
 Les commentaires signifient, dans l'ordre : enregistrer d'abord les appartenances aux groupes, car c'est ce fichier qui rend un retour arrière possible ; ensuite les retirer (sauf Domain Users) et joindre le fichier CSV au billet.
+
+> [!IMPORTANT]
+> **Pour un compte synchronisé avec Microsoft 365**, la désactivation dans Active Directory n'arrive à Microsoft Entra ID qu'à la prochaine synchronisation, toutes les 30 minutes par défaut, et les sessions déjà ouvertes continuent. Quand le départ est urgent, demandez un cycle immédiat à l'équipe qui gère la synchronisation, puis révoquez les sessions : `Revoke-MgUserSignInSession -UserId 'jdoe@corp.example.com'` ([liste C du runbook 14](../14-Phishing-Report-and-First-Response/FIRST-RESPONSE-CHECKLIST.fr.md#liste-c--a-tapé-un-mot-de-passe-ou-approuvé-une-demande-mfa-inattendue)). Même alors, une application peut rester ouverte jusqu'à l'expiration de son jeton d'accès, 1 heure par défaut ([Microsoft Learn: revoke user access](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access)).
 
 Ensuite, suivre le processus de l'organisation : boîte aux lettres, fichiers, appareils rendus, suppression après la période de conservation. Retirer le jour même les permissions de l'utilisateur sur les boîtes aux lettres partagées ([runbook 15](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-4--retirer-laccès-quand-il-nest-plus-nécessaire)).
 

@@ -110,6 +110,7 @@ manage-bde -status C:
 ```
 
 - [ ] The daily-use account is a **standard user**, not a local administrator (principle of least privilege).
+- [ ] The local administrator password is unique to this PC and saved in the directory, if the organization uses Windows LAPS ([how to check it](../22-New-Employee-Workstation-Onboarding/WORKSTATION-PREPARATION.md#step-4--check-the-local-administrator-password-windows-laps)).
 - [ ] Remove unwanted pre-installed software (trial antivirus, games).
 
 ## 5. Applications and user setup
@@ -125,6 +126,7 @@ For a PC prepared for a new employee, the user items of this section (mailbox, M
 ## 6. Final verification
 
 - [ ] Restart once more: the PC starts without error
+- [ ] [`Get-WorkstationReadiness.ps1`](../22-New-Employee-Workstation-Onboarding/Get-WorkstationReadiness.ps1), run as administrator, returns no `Fix` line: it reads again in one command the name, the join, BitLocker, the firewall, the antivirus and the devices ([how to read it](../22-New-Employee-Workstation-Onboarding/WORKSTATION-PREPARATION.md#step-5--run-the-final-check))
 - [ ] Network, Internet and internal resources reachable (see [runbook 04](../04-Network-Troubleshooting/README.md))
 - [ ] Sound, camera, Wi-Fi, Bluetooth, docking station tested
 - [ ] Ticket updated with the work done, then closed with the user's confirmation

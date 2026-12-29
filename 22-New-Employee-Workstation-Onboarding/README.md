@@ -84,6 +84,11 @@ flowchart LR
 
 **Active Directory.** Create the account as in [runbook 05, case 3](../05-Active-Directory-User-Management/README.md#case-3--new-employee): from the approved request, in the right organizational unit, with a temporary password and **User must change password at next logon** (`-ChangePasswordAtLogon $true`). If the account is synchronized to Microsoft Entra ID, wait until it appears in the Microsoft 365 admin center before the next step.
 
+By default, Microsoft Entra Connect synchronizes every 30 minutes ([Microsoft Learn: scheduler](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler)). If the account cannot wait, the team that manages the synchronization can run `Start-ADSyncSyncCycle -PolicyType Delta` on the synchronization server.
+
+> [!IMPORTANT]
+> **A temporary password may work in Windows and fail in Microsoft 365.** With password hash synchronization, a password marked *User must change password at next logon* is sent to Microsoft Entra ID only if the organization turned on a feature for it (`UserForcePasswordChangeOnLogonEnabled`). Without it, the user cannot sign in to Microsoft 365 until they have changed the password on a PC of the domain and the new one is synchronized, a process that runs every 2 minutes ([Microsoft Learn: temporary passwords](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)). This is why step 6 starts with the Windows sign-in. If the first sign-in is in the cloud (Autopilot PC, remote employee), ask the identity team **before** the first day how the user will sign in.
+
 **Cloud-only account.** In the **Microsoft 365 admin center** › **Users** › **Active users** › **Add a user**, the wizard asks for the basics (name, user name, password settings), then the **location** and the **license**, then optional settings. Keep the default **Require this user to change their password when they first sign in**.
 
 **License.** For a synchronized account, assign the license in **Users** › **Active users** › select the user › **Licenses and apps** › **Licenses**, then **Save changes**. The same with Microsoft Graph PowerShell:
@@ -123,6 +128,8 @@ Then check the license and the mailbox with [runbook 15, step 1](../15-Microsoft
 Get-ADPrincipalGroupMembership jdoe | Select-Object Name
 ```
 
+When the roles are described in a file, [`Compare-RoleAccess.ps1`](Compare-RoleAccess.ps1) finds the missing and extra groups for you ([how to use it](ONBOARDING-REQUEST-AND-RECORD.md#compare-the-groups-with-the-role)). It also serves later, [when the employee changes job](ONBOARDING-REQUEST-AND-RECORD.md#when-the-employee-changes-job).
+
 **Expected result:** the group list matches the role in the request, plus `Domain Users` that every account has, and nothing else.
 
 ## Step 4 — Prepare the workstation
@@ -140,6 +147,10 @@ In every case, before the PC leaves the bench:
 3. **BitLocker on**, with the recovery password **backed up** to Active Directory or Microsoft Entra ID ([check the backup](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md#check-that-the-recovery-password-is-backed-up)). A key that is not backed up turns the first recovery screen into lost data.
 4. **Name and domain** as the site's naming rule says ([post-installation checklist, identity](../02-Windows-11-Clean-Installation/POST-INSTALL-CHECKLIST.md#3-identity-of-the-workstation)).
 5. **Test sign-in** with a technician or test account: network, mapped drives and printers by GPO come up, then sign out.
+6. **Local administrator password** saved in the directory, if the organization uses Windows LAPS ([check it without showing it](WORKSTATION-PREPARATION.md#step-4--check-the-local-administrator-password-windows-laps)).
+7. **Final check** with [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1), as administrator: no line marked `Fix` ([how to read it](WORKSTATION-PREPARATION.md#step-5--run-the-final-check)).
+
+The guide [Preparing the workstation](WORKSTATION-PREPARATION.md) gives the details of the three situations: how to prove that an Autopilot device has its profile, and which reset to choose for the PC of a former employee.
 
 **Expected result:** an updated, encrypted, named workstation with the standard applications, its asset number recorded against the new user.
 
@@ -158,10 +169,14 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 1. **Check the identity** as the organization's procedure says (in person with the manager, or a photo ID), **before** giving any password. Write in the ticket how identity was checked.
 2. **First sign-in.** Give the temporary password orally or in a sealed envelope, never by e-mail. The user signs in to Windows and **chooses their own password** at once.
 3. **Register MFA.** The user opens [Security info](https://mysignins.microsoft.com/security-info) and adds their methods (the Microsoft Authenticator app, then a second method if the policy allows it). If the organization uses a **Temporary Access Pass** (the method must be enabled in the Authentication methods policy), an Authentication Administrator creates it in the **Microsoft Entra admin center** › **Entra ID** › **Users** › select the user › **Authentication methods** › **Add authentication method**. Its lifetime is chosen when it is created, between the minimum and maximum of the policy (1 hour by default), and it can be limited to a single use unless the policy already requires it. Stay with the user until the registration is finished.
+   - Do not count on a delay: with the security defaults of Microsoft Entra ID, the 14-day grace period to register was removed in July 2024 ([Microsoft Learn: security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults)). The user needs their phone on the first morning: say so in the [message before the first day](ONBOARDING-REQUEST-AND-RECORD.md#the-message-before-the-first-day).
    - The value is shown **only once**, when the pass is created: nobody can read it again later. If it is lost, create a new pass; a user has only one at a time, and the new one replaces the old one.
    - With a **single-use** pass, a passwordless method (security key, phone sign-in) must be registered **within 10 minutes** of the sign-in. Have the phone or the key in hand before the user signs in.
    - An Authentication Administrator can create a pass for a standard user, not for an administrator: that needs a Privileged Authentication Administrator. Nobody can create one for themselves.
 4. **Open the daily tools** with the user: Outlook (the mailbox and the shared mailboxes), Teams, OneDrive. If the organization redirects known folders to OneDrive, check that Desktop and Documents show the OneDrive sync status.
+   - OneDrive is created the first time the user opens it: open it during the session, not before.
+   - If the organization configures OneDrive automatically, the automatic sign-in does not work for a user who must use MFA ([Microsoft Learn: silent account configuration](https://learn.microsoft.com/en-us/sharepoint/use-silent-account-configuration)). If the **Set up OneDrive** window appears, it is not a fault: the user signs in once, with their MFA method.
+   - The icon in the notification area tells the result: a blue cloud means that OneDrive is signed in, a gray cloud with a line through it that nobody is signed in, a red circle with a white cross that a file cannot be synchronized ([Microsoft Support: OneDrive icons](https://support.microsoft.com/en-us/office/what-do-the-onedrive-icons-mean-11143026-8000-44f8-aaa9-67c985aa49b3)).
 5. **Test the desk**: print a test page, make a call from the desk phone, and receive one.
 6. **Three habits** to explain in two minutes:
    - Report a suspicious e-mail with the **Report** button in Outlook ([runbook 14, step 2](../14-Phishing-Report-and-First-Response/README.md#step-2--report-it-the-right-way)), and never approve an MFA request they did not start.
@@ -187,6 +202,7 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 - [ ] The account is enabled, has a usage location and a license, and the mailbox opens in Outlook on the web
 - [ ] The group list matches the role, with no administrator group
 - [ ] The workstation is updated, BitLocker is on and its recovery password is backed up
+- [ ] `Get-WorkstationReadiness.ps1` returns no `Fix` line
 - [ ] The user changed the temporary password and registered their own MFA method
 - [ ] Mail, Teams, OneDrive, printing and the desk phone were tested with the user
 - [ ] The onboarding record is filled in
@@ -197,11 +213,13 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 |---|---|---|
 | The license cannot be assigned | No usage location on the account, or no license left | `Update-MgUser -UsageLocation`; compare `ConsumedUnits` with the purchased units and ask for a license purchase |
 | The account is not in the Microsoft 365 admin center | The synchronization has not run yet, or the account is in an organizational unit that is not synchronized | Wait for the next synchronization; check the OU with the team that manages the synchronization |
+| The temporary password works in Windows, but Microsoft 365 answers "Your account or password is incorrect" | The temporary password was not synchronized to Microsoft Entra ID (step 2) | The user changes the password on a PC of the domain, waits a few minutes and tries again. If it still fails, escalate to the team that manages the synchronization |
 | Outlook says the mailbox does not exist | License assigned too recently, or without the Exchange service plan | [Runbook 15, step 1](../15-Microsoft-365-Outlook-Basics/README.md#step-1--check-the-account-and-its-license) |
 | The user is asked for MFA but has no method yet | Expected at the first sign-in when MFA is required | Register the method together (step 6); with a Temporary Access Pass if the user cannot complete the first sign-in |
 | The Temporary Access Pass is refused | Expired, already used (one-time), or the method is not enabled for this user in the policy | Create a new one; check the Authentication methods policy |
 | "Temporary Access Pass sign in was blocked due to User Credential Policy" | The user is not in the scope of the policy, the pass can be used several times while the policy requires a single use, or a single-use pass was already used | Check the scope of the policy, then create a pass that follows it |
 | "Temporary Access Pass cannot be added to an external guest user" | The account is a guest from another organization; only internal guests can receive a pass | The guest signs in with the methods of their own organization |
+| Desktop and Documents are not saved in OneDrive | OneDrive is not signed in, or the folders are already redirected by an older Windows Folder Redirection policy, which prevents the move to OneDrive | Sign in to OneDrive first; if the folders point to a file server, escalate to the team that manages Group Policy ([Microsoft Learn: known folders](https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders)) |
 | A printer is missing | The department group is not the one targeted by the GPO, or the PC has not applied the policy yet | `gpupdate /force`, sign out and in; [printers by GPO](../06-Printer-Troubleshooting/GPO-DEPLOYMENT.md#troubleshooting) |
 | The PC asks for the BitLocker recovery key on the first morning | A firmware or boot change after the encryption | [Runbook 19](../19-BitLocker-Recovery/README.md) |
 
@@ -227,6 +245,7 @@ Actions already done                  :
 ## Related work
 
 - [Onboarding request, access and record](ONBOARDING-REQUEST-AND-RECORD.md): request fields, role groups, the onboarding record and its use at the departure
+- [Preparing the workstation](WORKSTATION-PREPARATION.md): Autopilot, reused PC, Windows LAPS and the final check with [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1)
 - [05 Active Directory User Management](../05-Active-Directory-User-Management/README.md): create the account, and disable it at the departure
 - [02 Windows 11 Clean Installation](../02-Windows-11-Clean-Installation/README.md) and [03 Software Deployment](../03-Software-Deployment/README.md): the workstation
 - [15 Microsoft 365 and Outlook Basics](../15-Microsoft-365-Outlook-Basics/README.md): license, mailbox, MFA and shared mailboxes
