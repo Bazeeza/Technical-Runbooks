@@ -199,6 +199,9 @@ Shared mailboxes and permission       : finance@ (Full Access, Send As, through 
 Applications installed for the role   :
 Workstation: model / asset / name     :
 BitLocker recovery password backed up : yes (AD / Entra ID)
+Local admin password saved (LAPS)     : yes (AD / Entra ID) / not used here
+Preparation method                    : clean install / Autopilot / Autopilot Reset
+Readiness check: date / lines to fix  : 2027-01-08 / none
 Desk: jack / switch port / extension  :
 Other equipment and asset numbers     :
 Identity checked on the first day by  :
@@ -217,7 +220,7 @@ Every line of the record is something the departure has to undo:
 | Shared mailboxes | Permissions removed the same day | [Shared mailboxes, step 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.md#step-4--remove-access-when-it-is-no-longer-needed) |
 | License | Removed once the mailbox is handled (converted to a shared mailbox or kept as the retention rules say), so it is free for the next employee. A mailbox without a license is deleted after a grace period | Microsoft 365 admin center › **Users** › **Active users** › the user › **Licenses and apps** |
 | OneDrive files | Another employee receives access before the account is deleted | See the deadlines below |
-| Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled | [Runbook 02](../02-Windows-11-Clean-Installation/README.md) |
+| Workstation and equipment | Returned, checked against the asset numbers, data handled as the departure procedure says, then reinstalled or reset. A PC that leaves the organization is also removed from Autopilot | [Reuse the PC of a former employee](WORKSTATION-PREPARATION.md#step-3--reuse-the-pc-of-a-former-employee), [runbook 02](../02-Windows-11-Clean-Installation/README.md) |
 | Desk phone and extension | Extension disabled or reassigned by the telephony team, phone reset | [Runbook 21, rollback](../21-IP-Phone-Provisioning/README.md#rollback) |
 
 Three actions start a countdown. Without a retention policy or a hold, the data is lost at the end:

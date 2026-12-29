@@ -205,6 +205,9 @@ Boîtes aux lettres partagées et permission        : finance@ (Full Access, Sen
 Applications installées pour le rôle              :
 Poste de travail : modèle / inventaire / nom      :
 Mot de passe de récupération BitLocker sauvegardé : oui (AD / Entra ID)
+Mot de passe admin local sauvegardé (LAPS)        : oui (AD / Entra ID) / non utilisé ici
+Méthode de préparation                            : installation propre / Autopilot / Autopilot Reset
+Contrôle final : date / lignes à corriger         : 2027-01-08 / aucune
 Bureau : prise / port du commutateur / poste      :
 Autre matériel et numéros d'inventaire            :
 Identité vérifiée le premier jour par             :
@@ -223,7 +226,7 @@ Chaque ligne de la fiche est une chose que le départ doit défaire :
 | Boîtes aux lettres partagées | Permissions retirées le jour même | [Boîtes aux lettres partagées, étape 4](../15-Microsoft-365-Outlook-Basics/SHARED-MAILBOXES-AND-PERMISSIONS.fr.md#étape-4--retirer-laccès-quand-il-nest-plus-nécessaire) |
 | Licence | Retirée une fois la boîte aux lettres traitée (convertie en boîte aux lettres partagée ou conservée selon les règles de rétention), pour qu'elle soit libre pour le prochain employé. Une boîte aux lettres sans licence est supprimée après une période de grâce | Centre d'administration Microsoft 365 › **Users** › **Active users** › l'utilisateur › **Licenses and apps** |
 | Fichiers OneDrive | Un autre employé reçoit l'accès avant la suppression du compte | Voir les délais ci-dessous |
-| Poste de travail et matériel | Retournés, vérifiés d'après les numéros d'inventaire, données traitées selon la procédure de départ, puis réinstallés | [Runbook 02](../02-Windows-11-Clean-Installation/README.fr.md) |
+| Poste de travail et matériel | Retournés, vérifiés d'après les numéros d'inventaire, données traitées selon la procédure de départ, puis réinstallés ou réinitialisés. Un PC qui quitte l'organisation est aussi retiré d'Autopilot | [Réutiliser le PC d'un ancien employé](WORKSTATION-PREPARATION.fr.md#étape-3--réutiliser-le-pc-dun-ancien-employé), [runbook 02](../02-Windows-11-Clean-Installation/README.fr.md) |
 | Téléphone de bureau et poste | Poste désactivé ou réattribué par l'équipe téléphonie, téléphone réinitialisé | [Runbook 21, retour arrière](../21-IP-Phone-Provisioning/README.fr.md#retour-arrière) |
 
 Trois actions lancent un compte à rebours. Sans stratégie de rétention ni conservation, les données sont perdues à la fin :
