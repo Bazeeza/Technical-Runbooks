@@ -145,6 +145,10 @@ In every case, before the PC leaves the bench:
 3. **BitLocker on**, with the recovery password **backed up** to Active Directory or Microsoft Entra ID ([check the backup](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.md#check-that-the-recovery-password-is-backed-up)). A key that is not backed up turns the first recovery screen into lost data.
 4. **Name and domain** as the site's naming rule says ([post-installation checklist, identity](../02-Windows-11-Clean-Installation/POST-INSTALL-CHECKLIST.md#3-identity-of-the-workstation)).
 5. **Test sign-in** with a technician or test account: network, mapped drives and printers by GPO come up, then sign out.
+6. **Local administrator password** saved in the directory, if the organization uses Windows LAPS ([check it without showing it](WORKSTATION-PREPARATION.md#step-4--check-the-local-administrator-password-windows-laps)).
+7. **Final check** with [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1), as administrator: no line marked `Fix` ([how to read it](WORKSTATION-PREPARATION.md#step-5--run-the-final-check)).
+
+The guide [Preparing the workstation](WORKSTATION-PREPARATION.md) gives the details of the three situations: how to prove that an Autopilot device has its profile, and which reset to choose for the PC of a former employee.
 
 **Expected result:** an updated, encrypted, named workstation with the standard applications, its asset number recorded against the new user.
 
@@ -192,6 +196,7 @@ Plan 20 to 30 minutes with the user, in person when possible. For an employee wh
 - [ ] The account is enabled, has a usage location and a license, and the mailbox opens in Outlook on the web
 - [ ] The group list matches the role, with no administrator group
 - [ ] The workstation is updated, BitLocker is on and its recovery password is backed up
+- [ ] `Get-WorkstationReadiness.ps1` returns no `Fix` line
 - [ ] The user changed the temporary password and registered their own MFA method
 - [ ] Mail, Teams, OneDrive, printing and the desk phone were tested with the user
 - [ ] The onboarding record is filled in
@@ -233,6 +238,7 @@ Actions already done                  :
 ## Related work
 
 - [Onboarding request, access and record](ONBOARDING-REQUEST-AND-RECORD.md): request fields, role groups, the onboarding record and its use at the departure
+- [Preparing the workstation](WORKSTATION-PREPARATION.md): Autopilot, reused PC, Windows LAPS and the final check with [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1)
 - [05 Active Directory User Management](../05-Active-Directory-User-Management/README.md): create the account, and disable it at the departure
 - [02 Windows 11 Clean Installation](../02-Windows-11-Clean-Installation/README.md) and [03 Software Deployment](../03-Software-Deployment/README.md): the workstation
 - [15 Microsoft 365 and Outlook Basics](../15-Microsoft-365-Outlook-Basics/README.md): license, mailbox, MFA and shared mailboxes

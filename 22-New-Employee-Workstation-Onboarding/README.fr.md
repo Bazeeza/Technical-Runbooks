@@ -149,6 +149,10 @@ Dans tous les cas, avant que le PC quitte l'établi :
 3. **BitLocker activé**, avec le mot de passe de récupération **sauvegardé** dans Active Directory ou Microsoft Entra ID ([vérifier la sauvegarde](../19-BitLocker-Recovery/KEY-PROTECTORS-AND-BACKUP.fr.md#vérifier-que-le-mot-de-passe-de-récupération-est-sauvegardé)). Une clé qui n'est pas sauvegardée transforme le premier écran de récupération en données perdues.
 4. **Nom et domaine** selon la règle de nommage du site ([liste de vérification après l'installation, identité](../02-Windows-11-Clean-Installation/POST-INSTALL-CHECKLIST.fr.md#3-identité-du-poste)).
 5. **Connexion de test** avec un compte de technicien ou de test : le réseau, les lecteurs réseau et les imprimantes par GPO apparaissent, puis fermez la session.
+6. **Mot de passe de l'administrateur local** sauvegardé dans l'annuaire, si l'organisation utilise Windows LAPS ([le vérifier sans l'afficher](WORKSTATION-PREPARATION.fr.md#étape-4--vérifier-le-mot-de-passe-de-ladministrateur-local-windows-laps)).
+7. **Contrôle final** avec [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1), en administrateur : aucune ligne marquée `Fix` ([comment le lire](WORKSTATION-PREPARATION.fr.md#étape-5--lancer-le-contrôle-final)).
+
+Le guide [Préparer le poste de travail](WORKSTATION-PREPARATION.fr.md) donne le détail des trois situations : comment prouver qu'un appareil Autopilot a son profil, et quelle réinitialisation choisir pour le PC d'un ancien employé.
 
 **Résultat attendu :** un poste de travail à jour, chiffré, nommé, avec les applications standard, et son numéro d'inventaire consigné au nom du nouvel utilisateur.
 
@@ -196,6 +200,7 @@ Prévoyez de 20 à 30 minutes avec l'utilisateur, en personne si possible. Pour 
 - [ ] Le compte est activé, a un emplacement d'utilisation et une licence, et la boîte aux lettres s'ouvre dans Outlook sur le web
 - [ ] La liste des groupes correspond au rôle, sans aucun groupe d'administrateurs
 - [ ] Le poste de travail est à jour, BitLocker est activé et son mot de passe de récupération est sauvegardé
+- [ ] `Get-WorkstationReadiness.ps1` ne renvoie aucune ligne `Fix`
 - [ ] L'utilisateur a changé le mot de passe temporaire et inscrit sa propre méthode MFA
 - [ ] Le courriel, Teams, OneDrive, l'impression et le téléphone de bureau ont été testés avec l'utilisateur
 - [ ] La fiche d'accueil est remplie
@@ -237,6 +242,7 @@ Actions déjà faites                     :
 ## Travaux liés
 
 - [Demande d'accueil, accès et fiche](ONBOARDING-REQUEST-AND-RECORD.fr.md) : champs de la demande, groupes de rôle, la fiche d'accueil et son utilisation au départ
+- [Préparer le poste de travail](WORKSTATION-PREPARATION.fr.md) : Autopilot, PC réutilisé, Windows LAPS et le contrôle final avec [`Get-WorkstationReadiness.ps1`](Get-WorkstationReadiness.ps1)
 - [05 Gestion des comptes d'utilisateurs Active Directory](../05-Active-Directory-User-Management/README.fr.md) : créer le compte, et le désactiver au départ
 - [02 Installation propre de Windows 11](../02-Windows-11-Clean-Installation/README.fr.md) et [03 Déploiement de logiciels](../03-Software-Deployment/README.fr.md) : le poste de travail
 - [15 Notions de base de Microsoft 365 et d'Outlook](../15-Microsoft-365-Outlook-Basics/README.fr.md) : licence, boîte aux lettres, MFA et boîtes aux lettres partagées
